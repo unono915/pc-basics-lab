@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC 기초 실습실</title>
+<meta name="claude:search" content="중·고등학생이 컴퓨터 기본 조작을 차시별로 익히는 실습 웹페이지. 화면 속 가상 컴퓨터에서 전원 끄기, 마우스, 창 관리, 복사·붙여넣기 단축키, 인터넷 점검과 스크린샷·다운로드를 직접 해 보고 미션과 확인 문제로 점검한다. 왼쪽 안내 카드를 한 장씩 넘기며 오른쪽 가상 컴퓨터로 바로 해 보는, 튜토리얼처럼 진행되는 데스크톱용 디지털 리터러시 연습장.">
+<style>
+:root{color-scheme:light;--page:#f3f5f9;--bg:#f3f5f9;--card:#fff;--ink:#1b2130;--sub:#5b6577;--line:#e2e7ef;--soft:#f5f7fb;--edge:#d3dae5;
+--c1:#e6261f;--c2:#0a5cff;--c3:#f2a900;--c4:#0f9d58;--c5:#d6338a;--blue:#2f6fed;--c:#2f6fed;--ci:#fff;--ff:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:130px}
+body{margin:0;min-width:1024px;background:var(--page);color:var(--ink);font:15.5px/1.6 var(--ff);word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:24px}
+h1,h2,h3,h4{line-height:1.3;margin:0}
+kbd{display:inline-block;min-width:1.9em;padding:.02em .45em;border:1px solid var(--edge);border-bottom-width:3px;border-radius:6px;background:#fff;font:600 .86em/1.5 var(--ff);text-align:center;color:var(--ink);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:42px;padding:0 18px;border-radius:10px;border:1.5px solid var(--c);background:var(--c);color:var(--ci);font:700 15px/1 var(--ff);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--edge)}
+.btn.ghost:hover{filter:none;border-color:var(--c);color:var(--ink);background:var(--soft)}
+.btn.wide{width:100%}
+:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+svg.i{width:17px;height:17px;flex:none}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px -6px #1b213026}
+.tr1{display:flex;align-items:center;gap:16px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;white-space:nowrap;letter-spacing:-.01em}
+.brand svg{width:26px;height:26px}
+.brand small{font-weight:500;font-size:13.5px;color:var(--sub);letter-spacing:0}
+.lsel{position:relative;display:flex;align-items:center;margin-left:8px;padding-left:20px;border-left:1px solid var(--line)}
+.lsel i{position:absolute;left:34px;width:10px;height:10px;border-radius:50%;background:var(--c);pointer-events:none}
+.lsel select{appearance:none;-webkit-appearance:none;font:700 15px var(--ff);color:var(--ink);background:#fff;border:1.5px solid var(--edge);border-radius:10px;height:42px;padding:0 40px 0 32px;cursor:pointer;min-width:290px}
+.lsel select:hover{border-color:var(--c)}
+.lsel::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.tbtns{margin-left:auto;display:flex;gap:8px}
+.tbtns button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:9px;border:1.5px solid var(--edge);background:#fff;color:var(--ink);font:600 14px var(--ff);cursor:pointer}
+.tbtns button:hover{border-color:var(--c)}
+.tbtns button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--ci)}
+.k{flex:none;width:21px;height:21px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:11.5px;font-weight:800;line-height:1}
+
+/* cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.ch{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin-bottom:10px}
+.ch::before{content:"";flex:none;width:5px;height:19px;border-radius:3px;background:var(--c)}
+.lead2{margin:0 0 12px;color:var(--sub);font-size:14.5px}
+.side{position:sticky;top:calc(var(--hh,104px) + 16px);display:grid;gap:14px}
+.flowlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.flowlist a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:var(--soft);border:1.5px solid transparent;text-decoration:none;font-weight:700;font-size:14.5px;color:#3b4456}
+.flowlist a:hover{border-color:var(--edge)}
+.flowlist a.on{border-color:var(--c);background:#fff;color:var(--ink)}
+.flowlist .st{margin-left:auto;font-size:13px;color:var(--sub);font-weight:600}
+.meter{height:8px;border-radius:4px;background:#e8ecf3;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--c4);transition:width .3s}
+.cnt{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--sub);margin:6px 0 0}
+
+/* home */
+.hhero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;margin:20px 0 16px;padding:26px 30px}
+.hhero h1{font-size:30px;letter-spacing:-.02em}
+.hhero p{margin:6px 0 0;color:var(--sub);font-size:15.5px}
+.hstat{display:flex;align-items:center;gap:20px}
+.hnum{font-size:14px;color:var(--sub);font-weight:700;margin-bottom:6px}
+.hnum b{font-size:24px;color:var(--ink)}
+.lgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.lcard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--lc);border-radius:14px;padding:16px 18px 18px;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.lcard:hover{transform:translateY(-2px);box-shadow:0 12px 26px -16px #1b213066}
+.lch{display:flex;align-items:center;gap:10px}
+.lch .badge{width:34px;height:34px;font-size:16px;background:var(--lc);color:var(--lci)}
+.lch span:last-child{font-size:13px;font-weight:700;color:var(--sub)}
+.lcard h3{font-size:17px}
+.lcard p{margin:0;color:var(--sub);font-size:13.5px;line-height:1.5;flex:1}
+.lsteps{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.lsteps span{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--sub)}
+.lsteps span.ok{background:#e3f5eb;color:#0b7a43}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin:16px 0 36px;align-items:start}
+.free #slot{height:520px;display:flex}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tips li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:14.5px;line-height:1.55;color:#3b4456}
+.tips li>span{width:28px;height:28px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--ink)}
+.tips b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{padding:5px 11px;border-radius:999px;background:var(--soft);font-size:13.5px;color:#3b4456}
+
+/* concept */
+.cgrid,.qgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;padding-bottom:40px}
+.title{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.badge{width:42px;height:42px;border-radius:50%;background:var(--c);color:var(--ci);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.title h1{font-size:26px;letter-spacing:-.01em}
+.title p{margin:0;color:var(--sub);font-size:13.5px;font-weight:700}
+.goalcard{background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:6px 14px 14px 6px;padding:16px 22px;margin-bottom:16px}
+.goalcard b{display:block;margin-bottom:4px}
+.goalcard ul{margin:0;padding-left:1.2em;color:#3b4456}
+.concept section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:16px}
+.concept h2{display:flex;align-items:center;gap:10px;font-size:19px;margin-bottom:12px}
+.concept h2::before{content:"";flex:none;width:5px;height:20px;border-radius:3px;background:var(--c)}
+.concept h3{font-size:16px;margin:20px 0 8px}
+.concept p{margin:0 0 10px}
+.concept p,.concept li{max-width:72ch}
+html.big .concept{font-size:19px}
+html.big .concept h2{font-size:24px}
+html.big .concept h3{font-size:20px}
+html.big .goalcard,html.big .side{font-size:17px}
+.demo{background:#fff8dc;border:1px solid #f3df9b;border-radius:10px;padding:11px 14px;margin:12px 0}
+.demo b:first-child{display:inline-block;background:#f2a900;color:#1b2130;border-radius:999px;padding:0 10px;font-size:12.5px;margin-right:6px}
+html.big .demo{outline:3px solid #f2a900}
+.warn{background:#fff1ef;border:1px solid #f5cdc8;border-radius:10px;padding:11px 14px;margin:12px 0}
+.warn b:first-child{color:#c41e17}
+.remember{background:var(--ink);color:#fff;border-radius:14px;padding:18px 20px;line-height:1.8}
+.remember h3{margin:0 0 6px;font-size:16px}
+.remember kbd{background:transparent;color:#fff;border-color:#ffffff66}
+.steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px;counter-reset:s}
+.steps li{position:relative;padding:11px 14px 11px 56px;min-height:48px;background:var(--soft);border-radius:10px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--c);color:var(--ci);font-weight:800;font-size:14px;display:grid;place-items:center}
+.steps li.last::before{background:var(--c1);color:#fff}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.cols>div{background:var(--soft);border-radius:10px;padding:13px 16px}
+.cols h4{margin:0 0 4px;font-size:16px}
+.cols p{margin:0;font-size:14.5px;color:var(--sub)}
+.scroll{overflow-x:auto}
+table.kt{border-collapse:collapse;width:100%;font-size:15px}
+.kt th,.kt td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+.kt th{color:var(--sub);font-weight:700;font-size:13.5px}
+.tag{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e3f5eb;color:#0b7a43;white-space:nowrap}
+.tag.v{background:#fff1cc;color:#8a5d00}
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.flow>div{background:var(--soft);border-radius:12px;padding:16px}
+.flow .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font-weight:700}
+.fbox{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.fbox svg{width:26px;height:26px}
+.fbox.gone{opacity:.35;border-style:dashed}
+
+/* mouse warm-up */
+.warm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.wz{background:var(--soft);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;position:relative;user-select:none;border:2px solid transparent}
+.wz.ok{border-color:var(--c4)}
+.wz.ok b::after{content:" ✓";color:var(--c4)}
+.wt{min-height:88px;border-radius:10px;border:2px dashed var(--edge);display:grid;place-items:center;text-align:center;padding:8px;font-size:14px;background:#fff;color:var(--ink);cursor:pointer;font-family:inherit}
+.wt.on{background:#ffd23f;color:#1b2130;border-style:solid}
+.dragbox{height:88px;border-radius:10px;border:2px dashed var(--edge);position:relative;background:#fff;touch-action:none}
+.ball{position:absolute;left:8px;top:28px;width:30px;height:30px;border-radius:50%;background:var(--c2);cursor:grab}
+.goal{position:absolute;right:8px;top:14px;width:58px;height:58px;border-radius:10px;border:3px solid var(--c4);display:grid;place-items:center;font-size:13px}
+.wlist{height:88px;overflow-y:auto;border-radius:10px;border:2px dashed var(--edge);background:#fff;padding:4px 10px;font-size:14px}
+.wmenu{position:absolute;background:#fff;color:#1b2130;border-radius:8px;box-shadow:0 6px 20px #0004;padding:4px;font-size:13px;z-index:3}
+.wmenu div{padding:4px 12px}
+
+/* lesson: guide cards + fixed practice computer */
+.lesson{display:grid;grid-template-columns:410px minmax(0,1fr);gap:16px;padding:16px 0 20px;height:640px}
+html.big .lesson{grid-template-columns:500px minmax(0,1fr)}
+.guide{background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.gsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px 18px 12px;border-bottom:1px solid var(--line)}
+.gs{background:none;border:0;padding:2px 0;text-align:left;cursor:pointer;font:700 13px var(--ff);color:var(--sub);display:grid;gap:6px}
+.gs:hover{color:var(--ink)}
+.gs i{display:block;height:6px;border-radius:3px;background:#e8ecf3;overflow:hidden}
+.gs i b{display:block;height:100%;background:var(--c4);transition:width .3s}
+.gs.on{color:var(--ink)}
+.gs.on i{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c)}
+.gbody{flex:1;overflow:auto;padding:20px 22px 22px}
+.gk{font-size:13px;font-weight:800;color:var(--sub);margin:0 0 4px}
+.gh{display:flex;align-items:center;gap:10px;font-size:21px;line-height:1.35;margin:0 0 14px}
+.gh .timer{margin-left:auto}
+html.big .gbody{font-size:18.5px}
+html.big .gh{font-size:25px}
+.gfoot{display:flex;align-items:center;gap:8px;padding:12px 14px;border-top:1px solid var(--line);background:#fcfdfe}
+.gfoot .pos{flex:1;text-align:center;font-size:13.5px;font-weight:700;color:var(--sub)}
+.gfoot .btn{min-width:118px}
+.gfoot .btn.hide{visibility:hidden}
+.howto{background:var(--soft);border-radius:12px;padding:14px 18px}
+.howto b{display:block;margin-bottom:6px}
+.howto ol{margin:0;padding-left:1.3em;color:#3b4456}
+.howto li+li{margin-top:2px}
+.gbody .concept p,.gbody .concept li{max-width:none}
+.gbody .flow{grid-template-columns:1fr}
+.gbody .warm{grid-template-columns:1fr 1fr}
+.gbody .warm .wz:last-child{grid-column:1/-1}
+.gbody .remember{margin-top:14px}
+.gbody .txtlab{grid-template-columns:1fr;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.gbody .goalcard{margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:var(--soft);border-radius:10px;padding:12px}
+.stats small{display:block;font-size:12.5px;font-weight:700;color:var(--sub)}
+.stats b{font-size:22px}
+.wsim{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;min-height:0}
+.wsim>#slot{flex:1;display:flex;min-height:0}
+.timer{font:800 20px/1 var(--ff);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--soft);padding:6px 10px;border-radius:8px}
+.now{margin:14px 0 8px;padding:13px 15px;border-radius:12px;background:#f4f7ff;background:color-mix(in srgb,var(--c) 9%,#fff);border:1.5px solid var(--c)}
+.now small{display:block;font-size:12.5px;font-weight:800;color:#3b4456;margin-bottom:3px}
+.now b{display:block;font-size:17px;line-height:1.45}
+.now span{display:block;font-size:13.5px;color:var(--sub);margin-top:5px;line-height:1.45}
+.now.done{background:#e8f7ef;border-color:var(--c4)}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.tasks li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:7px 8px;border-radius:9px;align-items:start;font-size:14.5px;line-height:1.45}
+.tasks li.grp{display:block;padding:10px 6px 2px;font-weight:800;color:var(--sub);font-size:12.5px}
+.tasks .dot{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--edge);display:grid;place-items:center;font-weight:800;font-size:12px;color:var(--sub)}
+.tasks li.cur{background:var(--soft)}
+.tasks li.cur .dot{border-color:var(--ink);color:var(--ink)}
+.tasks li.ok{color:var(--sub)}
+.tasks li.ok b{font-weight:600}
+.tasks li.ok .dot{background:var(--c4);border-color:var(--c4);color:#fff}
+.txtlab{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.txtlab h3{grid-column:1/-1;font-size:16px}
+.txtlab div{display:grid;gap:6px}
+.txtlab label{font-weight:700;font-size:14px}
+.txtlab textarea{font:16px/1.5 var(--ff);padding:10px 12px;border-radius:10px;border:1.5px solid var(--edge);background:#fff;color:var(--ink);resize:vertical;min-height:74px}
+.txtlab textarea:focus{outline:none;border-color:var(--c)}
+
+/* quiz */
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--edge);background:#fff;color:var(--ink);font:15.5px/1.4 var(--ff);cursor:pointer}
+html.big .opts button{font-size:18px}
+.opts button:hover:not(:disabled){border-color:var(--c);background:var(--soft)}
+.opts button:disabled{cursor:default;color:var(--sub)}
+.opts button.right{border-color:var(--c4);background:#e8f7ef;color:var(--ink);font-weight:700}
+.opts button.wrong{border-color:var(--c1);background:#fff1ef;color:var(--ink)}
+.why{margin:12px 0 0;padding:10px 14px;border-radius:10px;font-size:14.5px;background:#e8f7ef}
+.why.no{background:#fff1ef}
+
+/* toast + modal */
+.toast{position:fixed;left:50%;top:calc(var(--hh,104px) + 10px);transform:translateX(-50%);background:#1b2130;color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;font-size:15px;z-index:200;box-shadow:0 10px 30px #0004;max-width:calc(100vw - 32px);text-align:center;transition:opacity .25s}
+.toast.hide{opacity:0;pointer-events:none}
+.modal{position:fixed;inset:0;background:#1b213088;display:grid;place-items:center;z-index:150;padding:16px}
+.mbox{background:#fff;color:var(--ink);border-radius:16px;padding:24px 26px;width:min(620px,100%);max-height:90vh;overflow:auto;box-shadow:0 30px 60px -20px #0006}
+.mbox h2{font-size:21px;margin-bottom:10px}
+.rec{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.rec .badge{width:38px;height:38px;font-size:17px}
+.rec p{margin:0;font-size:14px;color:var(--sub)}
+.mrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.caption{font-size:14px;color:var(--sub);margin:10px 2px 0}
+footer{padding-block:18px 26px;color:#8a93a3;font-size:13px;text-align:center}
+
+/* ================= simulated PC ================= */
+.sim{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;gap:12px;outline:none;min-height:0}
+.bezel{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-height:0;background:#1b1f27;border-radius:14px;padding:8px 8px 22px;position:relative}
+.bezel::after{content:"";position:absolute;left:50%;bottom:8px;width:7px;height:7px;border-radius:50%;background:#3a4150;transform:translateX(-50%)}
+.sim:focus-within .bezel,.sim:focus .bezel{box-shadow:0 0 0 3px #2f6fed99}
+.kbadge{position:absolute;right:14px;bottom:3px;font-size:12.5px;color:#8b95a7;font-weight:600}
+.kbadge::before{content:"⌨ ";}
+.sim:focus .kbadge,.sim:focus-within .kbadge{color:#8fd0ff}
+.sim:focus .kbadge::after,.sim:focus-within .kbadge::after{content:" · 켜짐"}
+.screen{position:relative;flex:1;min-height:320px;border-radius:6px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;color:#10131a;font-size:14px;line-height:1.4;
+background:radial-gradient(120% 90% at 80% 10%,#6fb6ff 0,#2a73e8 38%,#0d3c98 75%,#082a6e 100%)}
+.screen::before{content:"";position:absolute;left:-10%;right:-10%;bottom:30px;height:46%;background:radial-gradient(60% 100% at 30% 100%,#1e5fd0 0,transparent 70%),radial-gradient(50% 90% at 85% 100%,#0f4ab8 0,transparent 70%);pointer-events:none}
+#icons{position:absolute;inset:0 0 44px 0}
+.ic{position:absolute;width:78px;padding:5px 2px 4px;text-align:center;color:#fff;font-size:13px;border-radius:6px;border:1px solid transparent;cursor:default;text-shadow:0 1px 2px #000a}
+.ic:hover{background:#ffffff1f}
+.ic.sel{background:#ffffff40;border-color:#ffffffa0}
+.ic.cut{opacity:.5}
+.ic svg,.xi svg{width:42px;height:42px;display:block;margin:0 auto 2px;pointer-events:none}
+.nm{display:block;line-height:1.25;max-height:2.6em;overflow:hidden;overflow-wrap:anywhere;pointer-events:none}
+.rn{width:100%;font:13px/1.25 var(--ff);text-align:center;border:1px solid #0a5cff;border-radius:3px;resize:none;padding:1px;color:#10131a;background:#fff;text-shadow:none;overflow:hidden}
+#wins{position:absolute;inset:0 0 44px 0;pointer-events:none}
+.win{position:absolute;pointer-events:auto;background:#f6f8fb;border:1px solid #9aa6b8;border-radius:8px;box-shadow:0 12px 30px -8px #0008;display:flex;flex-direction:column;overflow:hidden}
+.win.maxd{border-radius:0}
+.win.focus{border-color:#5b7fb8;box-shadow:0 16px 40px -8px #000a}
+.tb{height:34px;flex:none;display:flex;align-items:center;background:#e9eef5;cursor:default}
+.win.focus .tb{background:#dfe8f6}
+.ti{flex:1;display:flex;align-items:center;gap:6px;padding-left:10px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ti svg{width:18px;height:18px;flex:none}
+.ctl{display:flex;flex:none}
+.ctl button{width:42px;height:34px;border:0;background:transparent;font:15px/1 var(--ff);color:#10131a;cursor:pointer}
+.ctl button:hover{background:#0000001a}
+.ctl .x:hover{background:#e6261f;color:#fff}
+.wb{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff}
+.rz{position:absolute;z-index:2}
+.rz[data-d=n]{top:-3px;left:8px;right:8px;height:7px;cursor:ns-resize}
+.rz[data-d=s]{bottom:-3px;left:8px;right:8px;height:7px;cursor:ns-resize}
+.rz[data-d=e]{right:-3px;top:8px;bottom:8px;width:7px;cursor:ew-resize}
+.rz[data-d=w]{left:-3px;top:8px;bottom:8px;width:7px;cursor:ew-resize}
+.rz[data-d=ne]{right:-3px;top:-3px;width:12px;height:12px;cursor:nesw-resize}
+.rz[data-d=sw]{left:-3px;bottom:-3px;width:12px;height:12px;cursor:nesw-resize}
+.rz[data-d=nw]{left:-3px;top:-3px;width:12px;height:12px;cursor:nwse-resize}
+.rz[data-d=se]{right:-3px;bottom:-3px;width:14px;height:14px;cursor:nwse-resize}
+.np{flex:1;border:0;resize:none;padding:10px 12px;font:15px/1.5 "Malgun Gothic","Consolas",monospace;outline:none;color:#10131a;background:#fff}
+.npmenu,.brbar,.exbar{display:flex;gap:4px;align-items:center;padding:4px 8px;border-bottom:1px solid #e3e7ee;font-size:13px;color:#4a5263;flex:none;background:#fbfcfe}
+.npmenu span{padding:2px 6px}
+.brbar button,.exbar button{width:30px;height:28px;border:0;border-radius:6px;background:transparent;font-size:16px;cursor:pointer;color:#10131a}
+.brbar button:hover,.exbar button:hover{background:#e3e9f3}
+.brbar button:disabled,.exbar button:disabled{opacity:.35;cursor:default}
+.addr,.path{flex:1;background:#eef2f7;border-radius:999px;padding:4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#10131a}
+.path{border-radius:6px}
+.exsearch{width:120px;font:13px var(--ff);padding:4px 8px;border:1px solid #cfd6e1;border-radius:6px;color:#10131a;background:#fff}
+.brpage{flex:1;overflow:auto;padding:16px;color:#10131a}
+.brpage h3{font-size:18px;margin:0 0 8px}
+.brpage .err{text-align:center;padding-top:20px;color:#4a5263}
+.brpage .err svg{width:64px;height:64px}
+.brpage .err b{display:block;font-size:17px;color:#10131a;margin:6px 0}
+.notice{border-bottom:1px solid #e3e7ee;padding:6px 0;font-size:13px}
+.dlcard{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px;border:1px solid #cfd6e1;border-radius:10px;background:#f6f8fb}
+.dlcard svg{width:36px;height:36px;flex:none}
+.dlcard button,.dlbar button,.dlg button{min-height:32px;padding:0 12px;border-radius:6px;border:1px solid #0a5cff;background:#0a5cff;color:#fff;font:600 13px var(--ff);cursor:pointer}
+.dlbar{display:flex;gap:8px;align-items:center;padding:6px 10px;border-top:1px solid #e3e7ee;background:#eef4ff;font-size:13px;flex:none}
+.dlbar span{flex:1}
+.spin{width:34px;height:34px;border-radius:50%;border:4px solid #ffffff33;border-top-color:#fff;animation:sp 1s linear infinite;margin:0 auto 12px}
+.brpage .spin{border-color:#0a5cff33;border-top-color:#0a5cff}
+@keyframes sp{to{transform:rotate(360deg)}}
+.excols{flex:1;display:flex;min-height:0}
+.exnav{width:108px;flex:none;border-right:1px solid #e3e7ee;padding:6px 4px;overflow:auto;background:#fbfcfe}
+.exnav button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:6px 8px;border-radius:6px;font:13px var(--ff);color:#10131a;cursor:pointer}
+.exnav button.on{background:#dbe7fb;font-weight:700}
+.exitems{flex:1;overflow:auto;padding:8px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px}
+.xi{width:84px;padding:5px 2px;text-align:center;font-size:13px;border-radius:6px;border:1px solid transparent;color:#10131a}
+.xi:hover{background:#eef3fb}
+.xi.sel{background:#cfe0fb;border-color:#8db3ef}
+.xi.cut{opacity:.5}
+.xi .rn{color:#10131a}
+.empty{width:100%;text-align:center;color:#8a94a6;padding-top:30px;font-size:13px;pointer-events:none}
+.exstatus{flex:none;font-size:12.5px;padding:3px 10px;color:#4a5263;border-top:1px solid #e3e7ee;background:#fbfcfe}
+.viewer{flex:1;display:grid;place-items:center;text-align:center;color:#4a5263;padding:12px}
+.viewer svg{width:80px;height:80px}
+.shot{width:180px;height:110px;border-radius:6px;background:linear-gradient(160deg,#6fb6ff,#0d3c98);position:relative;margin:0 auto 8px;box-shadow:0 4px 12px #0003}
+.shot::after{content:"";position:absolute;left:20%;top:20%;width:46%;height:46%;background:#fff;border-radius:3px;box-shadow:0 2px 6px #0004}
+.taskbar{position:absolute;left:0;right:0;bottom:0;height:44px;background:#141c2ddb;display:flex;align-items:center;justify-content:center;gap:4px;z-index:900000}
+.taskbar>button,.tray button{position:relative;width:42px;height:38px;border:0;border-radius:6px;background:transparent;cursor:pointer;display:grid;place-items:center}
+.taskbar>button:hover,.tray button:hover{background:#ffffff1f}
+.taskbar svg{width:26px;height:26px}
+.taskbar>button.run::after{content:"";position:absolute;bottom:2px;left:50%;width:6px;height:3px;border-radius:2px;background:#9aa4b5;transform:translateX(-50%)}
+.taskbar>button.act{background:#ffffff26}
+.taskbar>button.act::after{width:16px;background:#6fb6ff}
+.tray{position:absolute;right:6px;top:0;bottom:0;display:flex;align-items:center;gap:2px;color:#fff;font-size:12.5px}
+.tray button svg{width:20px;height:20px}
+.clock{padding:0 8px;text-align:right;line-height:1.2;white-space:nowrap}
+.pop{position:absolute;background:#f6f8fb;border:1px solid #c7cfdb;border-radius:10px;box-shadow:0 16px 40px -8px #0009;z-index:900001;color:#10131a}
+.startmenu{left:50%;bottom:52px;transform:translateX(-50%);width:min(320px,90%);padding:14px}
+.startmenu h4{margin:0 0 8px;font-size:13px;color:#4a5263}
+.smapps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.smapps button{border:0;background:transparent;border-radius:8px;padding:8px 2px;font:13px var(--ff);cursor:pointer;color:#10131a}
+.smapps button:hover{background:#e3e9f3}
+.smapps svg{width:32px;height:32px;display:block;margin:0 auto 4px}
+.smfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e3e7ee;padding-top:10px;position:relative}
+.smfoot>button{display:flex;align-items:center;gap:6px;border:0;background:transparent;border-radius:8px;padding:6px 10px;font:13px var(--ff);cursor:pointer;color:#10131a}
+.smfoot>button:hover{background:#e3e9f3}
+.smfoot svg{width:20px;height:20px}
+.pmenu{position:absolute;right:0;bottom:44px;background:#fff;border:1px solid #c7cfdb;border-radius:8px;box-shadow:0 10px 24px #0004;padding:4px;min-width:140px}
+.pmenu button,.ctx button{display:flex;justify-content:space-between;gap:16px;width:100%;border:0;background:transparent;text-align:left;padding:7px 12px;border-radius:6px;font:13px var(--ff);color:#10131a;cursor:pointer;white-space:nowrap}
+.pmenu button:hover,.ctx button:hover:not(:disabled){background:#e3e9f3}
+.ctx{padding:4px;min-width:190px}
+.ctx button:disabled{color:#a0a8b6;cursor:default}
+.ctx hr{border:0;border-top:1px solid #e3e7ee;margin:3px 6px}
+.ctx em{font-style:normal;color:#8a94a6}
+.hs{position:relative}
+.sub{display:none;position:absolute;left:100%;top:-4px;background:#f6f8fb;border:1px solid #c7cfdb;border-radius:10px;box-shadow:0 10px 24px #0004;padding:4px;min-width:150px}
+.sub.left{left:auto;right:100%}
+.hs:hover>.sub,.hs.open>.sub{display:block}
+.traypanel{right:8px;bottom:52px;width:min(270px,90%);padding:12px}
+.togs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.togs button{min-height:54px;border-radius:8px;border:1px solid #c7cfdb;background:#fff;font:600 13px var(--ff);cursor:pointer;color:#10131a}
+.togs button.on{background:#0a5cff;border-color:#0a5cff;color:#fff}
+.nets{display:grid;gap:6px;font-size:13px}
+.net{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-radius:8px;background:#fff;border:1px solid #e3e7ee}
+.net button{min-height:28px;padding:0 10px;border-radius:6px;border:1px solid #0a5cff;background:#0a5cff;color:#fff;font:600 12.5px var(--ff);cursor:pointer}
+.net button:disabled{background:#e3e7ee;border-color:#e3e7ee;color:#4a5263}
+.muted{color:#4a5263;font-size:13px;margin:0}
+.offscr{position:absolute;inset:0;background:#05070b;z-index:999990;display:grid;place-items:center;color:#c9d1de;text-align:center;font-size:15px;padding:20px}
+.offscr.hide{display:none}
+.offscr .btn{margin-top:12px}
+.offscr.sleep{background:#05070bf0;cursor:pointer}
+.dlg{left:50%;top:40%;transform:translate(-50%,-50%);width:min(340px,88%);padding:16px;z-index:999995}
+.dlg h4{margin:0 0 6px;font-size:15px}
+.dlg p{margin:0 0 14px;font-size:14px}
+.dlg .row{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.dlg button.alt{background:#fff;color:#10131a;border-color:#c7cfdb}
+.stoast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#10131aee;color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;z-index:999998;max-width:90%;text-align:center;transition:opacity .25s;pointer-events:none}
+.stoast.hide{opacity:0}
+.marq{position:absolute;border:1px solid #6fb6ff;background:#6fb6ff33;z-index:5;pointer-events:none}
+.dghost{position:fixed;pointer-events:none;z-index:300;opacity:.8;width:78px;text-align:center;color:#fff;font-size:13px;text-shadow:0 1px 2px #000}
+.dghost svg{width:42px;height:42px}
+.dghost i{position:absolute;right:6px;top:0;background:#0a5cff;color:#fff;border-radius:999px;font-style:normal;padding:0 6px;font-size:12px;text-shadow:none}
+.snip{position:absolute;inset:0;background:#0007;z-index:999992;cursor:crosshair}
+.snip p{position:absolute;top:10px;left:50%;transform:translateX(-50%);margin:0;background:#fff;color:#10131a;padding:6px 12px;border-radius:8px;font-size:13px}
+.snip i{position:absolute;border:2px solid #fff;background:#ffffff26;box-shadow:0 0 0 9999px #0003}
+.flash{position:absolute;inset:0;background:#fff;z-index:999999;opacity:0;pointer-events:none;animation:fl .45s}
+@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+.switcher{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);display:flex;gap:10px;background:#141c2dee;padding:14px;border-radius:12px;z-index:999996;color:#fff;font-size:13px}
+.switcher div{width:96px;text-align:center;padding:8px;border-radius:8px;border:2px solid transparent}
+.switcher div.on{border-color:#6fb6ff;background:#ffffff1a}
+.switcher svg{width:36px;height:36px;display:block;margin:0 auto 4px}
+.tower{grid-column:2;grid-row:1;align-self:end;width:92px;height:200px;background:linear-gradient(90deg,#2a303b,#1b1f27);border-radius:10px;position:relative;flex:none;box-shadow:0 18px 40px -18px #0007}
+.tower::before{content:"";position:absolute;left:14px;right:14px;top:22px;height:4px;border-radius:2px;background:#3a4150;box-shadow:0 10px 0 #3a4150,0 20px 0 #3a4150}
+.pwr{position:absolute;left:50%;top:82px;transform:translateX(-50%);width:52px;height:52px;border-radius:50%;border:3px solid #4b5466;background:#232833;cursor:pointer;display:grid;place-items:center;touch-action:none}
+.pwr svg{width:26px;height:26px}
+.pwr.on{border-color:#2ec27e;box-shadow:0 0 12px #2ec27e88}
+.pwr.on svg{stroke:#7cf0b4}
+.ring{position:absolute;left:50%;top:76px;transform:translateX(-50%);width:64px;height:64px;border-radius:50%;pointer-events:none;background:conic-gradient(#e6261f calc(var(--p,0)*1%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%)}
+.tower small{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#9aa4b5;font-size:12.5px;line-height:1.3}
+.vkeys{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:5px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:7px 10px}
+.vkeys>b{font-size:13.5px;margin-right:6px;color:#3b4456}
+.vkeys button{min-width:42px;min-height:38px;padding:0 10px;border-radius:7px;border:1px solid var(--edge);border-bottom-width:3px;background:#fff;color:var(--ink);font:700 14px var(--ff);cursor:pointer}
+.vkeys button:hover{border-color:var(--blue)}
+.vkeys button.mod{background:#eef3ff}
+.vkeys button.held{background:var(--blue);color:#fff;border-color:#1d4fc4}
+.vkeys .vk-out{font-size:13px;color:#a2341f;font-weight:600;margin-left:auto}
+.vkeys .vk-out.hit{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="tr1">
+      <a class="brand" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="17" rx="3" fill="#2f6fed"/><rect x="6" y="8" width="20" height="11" rx="1.5" fill="#cfe3ff"/><rect x="12" y="24" width="8" height="3" fill="#1b2130"/><rect x="8" y="27" width="16" height="2.5" rx="1.2" fill="#1b2130"/></svg>PC 기초 실습실<small>중·고등학생 디지털 리터러시 · 5차시</small></a>
+      <label class="lsel"><i></i><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">차시 고르기</span><select id="lsel"></select></label>
+      <div class="tbtns">
+        <button id="recBtn" type="button"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17h14M6 14V9M10 14V5M14 14v-3"/></svg>내 기록</button>
+        <button id="demoBtn" type="button" aria-pressed="false"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="10" rx="1.5"/><path d="M7 17.5h6M10 13.5v4"/></svg>시범 모드</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="app"></main>
+<div id="park" hidden>
+  <div class="sim" id="sim" tabindex="0" aria-label="연습용 컴퓨터 화면">
+    <div class="bezel">
+      <div class="screen" id="screen">
+        <div id="icons"></div>
+        <div id="wins"></div>
+        <div class="marq" id="marq" hidden></div>
+        <div class="taskbar" id="taskbar"></div>
+        <div class="pop startmenu" id="startmenu" hidden></div>
+        <div class="pop traypanel" id="traypanel" hidden></div>
+        <div class="pop ctx" id="ctx" hidden></div>
+        <div class="pop dlg" id="simdlg" hidden></div>
+        <div class="snip" id="snip" hidden><p>캡처할 부분을 드래그하세요 (Esc: 취소)</p></div>
+        <div class="offscr hide" id="off"></div>
+        <div class="stoast hide" id="stoast"></div>
+      </div>
+      <span class="kbadge">화면을 클릭하면 키보드 연습이 켜져요</span>
+    </div>
+    <div class="tower" id="tower" hidden>
+      <div class="ring" id="ring"></div>
+      <button class="pwr" id="pwr" type="button" aria-label="본체 전원 버튼"><svg viewBox="0 0 24 24" fill="none" stroke="#9aa4b5" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button>
+      <small>본체<br>전원 버튼</small>
+    </div>
+    <div class="vkeys" id="vkeys" hidden></div>
+  </div>
+</div>
+<div class="toast hide" id="toast" role="status"></div>
+<div class="modal" id="modal" hidden><div class="mbox" id="mbox"></div></div>
+<footer>연습 화면은 실제 윈도우와 모양이 조금 다르지만 버튼의 위치와 순서는 같게 만들었어요 · 기록은 이 브라우저에만 저장됩니다</footer>
+
+<script>
+{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='pclab-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.done=S.done||{};S.best=S.best||{};S.quiz=S.quiz||{};
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- icons ---------- */
+const SV={
+folder:'<svg viewBox="0 0 48 48"><path d="M4 12a3 3 0 0 1 3-3h11l4 4h19a3 3 0 0 1 3 3v3H4z" fill="#d99a1c"/><path d="M4 18h40v19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#ffc83d"/><path d="M4 18h40v3H4z" fill="#ffdb7a"/></svg>',
+explorer:'<svg viewBox="0 0 48 48"><path d="M4 12a3 3 0 0 1 3-3h11l4 4h19a3 3 0 0 1 3 3v3H4z" fill="#d99a1c"/><path d="M4 18h40v19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#ffc83d"/><rect x="4" y="30" width="40" height="5" fill="#2f7cf6"/></svg>',
+notepad:'<svg viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="37" rx="3" fill="#fff" stroke="#8fa2bf"/><path d="M9 9a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v4H9z" fill="#3b82f6"/><path d="M14 20h20M14 26h20M14 32h13" stroke="#8fa2bf" stroke-width="2" stroke-linecap="round"/></svg>',
+browser:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="#2f7cf6"/><ellipse cx="24" cy="24" rx="7" ry="17" fill="none" stroke="#d4e6ff" stroke-width="2"/><path d="M7 24h34M10 15h28M10 33h28" stroke="#d4e6ff" stroke-width="2"/></svg>',
+trash:'<svg viewBox="0 0 48 48"><path d="M13 15h22l-2 27H15z" fill="#e6ecf3" stroke="#7d8a9c"/><rect x="10" y="10" width="28" height="5" rx="2" fill="#b8c3d1"/><path d="M20 21v16M24 21v16M28 21v16" stroke="#8a97a8" stroke-width="2"/></svg>',
+trashFull:'<svg viewBox="0 0 48 48"><path d="M16 6l9 3-3 8zM26 5l8 6-7 5z" fill="#fff" stroke="#9aa6b8"/><path d="M13 15h22l-2 27H15z" fill="#e6ecf3" stroke="#7d8a9c"/><rect x="10" y="12" width="28" height="5" rx="2" fill="#b8c3d1"/><path d="M20 22v15M24 22v15M28 22v15" stroke="#8a97a8" stroke-width="2"/></svg>',
+start:'<svg viewBox="0 0 26 26"><rect x="2" y="2" width="22" height="22" rx="6" fill="#6fb6ff"/><circle cx="9" cy="9" r="2.3" fill="#fff"/><circle cx="17" cy="9" r="2.3" fill="#fff"/><circle cx="9" cy="17" r="2.3" fill="#fff"/><circle cx="17" cy="17" r="2.3" fill="#fff"/></svg>',
+power:'<svg viewBox="0 0 24 24" fill="none" stroke="#10131a" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>',
+offline:'<svg viewBox="0 0 64 64" fill="none" stroke="#8a94a6" stroke-width="4" stroke-linecap="round"><path d="M8 26a34 34 0 0 1 48 0M16 34a22 22 0 0 1 32 0M24 42a10 10 0 0 1 16 0"/><circle cx="32" cy="50" r="2" fill="#8a94a6"/><path d="M10 10l44 44" stroke="#e6261f"/></svg>',
+broken:'<svg viewBox="0 0 64 64" fill="none" stroke="#8a94a6" stroke-width="4" stroke-linejoin="round"><path d="M14 8h26l12 12v36H14z"/><path d="M24 34l16 10M40 34L24 44" stroke="#e6261f"/></svg>'
+};
+const FT={txt:['#6b7280','TXT'],pdf:['#e5484d','PDF'],jpg:['#2f9e6a','JPG'],png:['#2f9e6a','PNG'],hwp:['#2f7cf6','HWP']};
+const fileSvg=(c,t)=>`<svg viewBox="0 0 48 48"><path d="M11 4h18l10 10v28a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#fff" stroke="#aab3c2"/><path d="M29 4v8a2 2 0 0 0 2 2h8" fill="#e8ecf2" stroke="#aab3c2"/><rect x="7" y="27" width="30" height="11" rx="2" fill="${c}"/><text x="22" y="35.5" font-size="8" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">${t}</text></svg>`;
+const wifiSvg=n=>{const on=n.wifi&&!n.air,c=on&&n.conn;if(n.air)return'<svg viewBox="0 0 24 24" fill="#fff"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';return`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="${c?1:.55}"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.8a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19" r="1" fill="#fff"/>${c?'':'<path d="M4 4l16 16" stroke="#ff6b6b"/>'}</svg>`};
+const ext=n=>{const m=/\.([^.]+)$/.exec(n||'');return m?m[1].toLowerCase():''};
+
+/* ---------- fake file system ---------- */
+const SYS={desktop:'바탕 화면',docs:'문서',downloads:'다운로드',pictures:'사진',trash:'휴지통'};
+function freshFS(){
+  const n={};
+  for(const k in SYS)n[k]={id:k,name:SYS[k],type:'sys',parent:'root'};
+  const a=(id,o)=>{n[id]=Object.assign({id},o)};
+  a('a-trash',{name:'휴지통',type:'app',app:'trash',parent:'desktop',c:0,r:0});
+  a('a-explorer',{name:'파일 탐색기',type:'app',app:'explorer',parent:'desktop',c:0,r:1});
+  a('a-notepad',{name:'메모장',type:'app',app:'notepad',parent:'desktop',c:0,r:2});
+  a('a-browser',{name:'인터넷',type:'app',app:'browser',parent:'desktop',c:0,r:3});
+  a('f1',{name:'수행평가 계획.txt',type:'file',parent:'docs',text:'1. 주제 정하기\n2. 자료 찾기\n3. 보고서 쓰기'});
+  a('f2',{name:'가을 소풍.jpg',type:'file',parent:'pictures'});
+  a('f3',{name:'12월 급식표.pdf',type:'file',parent:'downloads'});
+  return{n,seq:10,undo:[]};
+}
+let F=(S.fs&&S.fs.n)?S.fs:freshFS();S.fs=F;
+const kids=p=>Object.values(F.n).filter(x=>x.parent===p).sort((a,b)=>(a.type==='folder'?0:1)-(b.type==='folder'?0:1)||a.name.localeCompare(b.name,'ko'));
+const isUser=x=>!!x&&(x.type==='folder'||x.type==='file');
+const isAnc=(a,b)=>{let p=F.n[b];while(p){if(p.parent===a)return true;p=F.n[p.parent]}return false};
+const newId=()=>'n'+(F.seq++);
+function uniqueName(pid,name,copy,skip){
+  const taken=new Set(kids(pid).filter(x=>x.id!==skip).map(x=>x.name));
+  if(!taken.has(name))return name;
+  const dot=name.lastIndexOf('.'),hasExt=dot>0&&ext(name)!=='';
+  const b=hasExt?name.slice(0,dot):name,e=hasExt?name.slice(dot):'';
+  const base=copy?b+' - 복사본':b;
+  if(copy&&!taken.has(base+e))return base+e;
+  for(let i=2;;i++){const c=`${base} (${i})${e}`;if(!taken.has(c))return c}
+}
+const CW=84,CH=92,TB=44;
+const rows=()=>Math.max(3,Math.floor((scr.clientHeight-TB-6)/CH));
+const used=skip=>new Set(kids('desktop').filter(x=>x.id!==skip&&x.c!=null).map(x=>x.c+','+x.r));
+function freeCell(skip,c0=0,r0=0){
+  const u=used(skip),R=rows();let best=null,bd=1e9;
+  for(let c=0;c<14;c++)for(let r=0;r<R;r++){if(u.has(c+','+r))continue;const d=c0==null?c*100+r:Math.abs(c-c0)*1.2+Math.abs(r-r0);if(d<bd){bd=d;best={c,r}}}
+  return best||{c:0,r:0};
+}
+const firstFree=skip=>freeCell(skip,null);
+function changed(){S.fs=F;persist();refresh()}
+function removeTree(id){for(const k of kids(id))removeTree(k.id);delete F.n[id];D.sel.delete(id)}
+function place(x,pid){delete x.c;delete x.r;x.parent=pid;if(pid==='desktop')Object.assign(x,firstFree(x.id))}
+function opCreate(pid,type,name,cell){
+  const id=newId(),x={id,name:uniqueName(pid,name),type,parent:pid};
+  if(type==='file'&&ext(name)==='txt')x.text='';
+  F.n[id]=x;if(pid==='desktop')Object.assign(x,cell?freeCell(id,cell.c,cell.r):firstFree(id));
+  F.undo.push({t:'create',ids:[id]});changed();emit('create',{type,id});return x;
+}
+function cloneTree(id,pid,name){
+  const src=F.n[id],nid=newId(),x=Object.assign({},src,{id:nid,name:name||src.name});
+  delete x.orig;F.n[nid]=x;place(x,pid);
+  for(const k of kids(id))cloneTree(k.id,nid);
+  return nid;
+}
+function moveNodes(ids,pid,how){
+  const moves=[];
+  for(const id of ids){const x=F.n[id];if(!isUser(x)||x.parent===pid)continue;
+    if(id===pid||isAnc(id,pid)){stoast('폴더를 자기 자신 안으로는 옮길 수 없어요');return[]}
+    moves.push({id,from:x.parent,c:x.c,r:x.r,name:x.name});x.name=uniqueName(pid,x.name,false,id);place(x,pid)}
+  if(moves.length){F.undo.push({t:'move',moves});changed();emit(how,{mode:'move',dest:pid,ids:moves.map(m=>m.id)})}
+  return moves;
+}
+function opPaste(pid){
+  const cb=D.clip;if(!cb){stoast('먼저 Ctrl+C(복사)나 Ctrl+X(잘라내기)를 해야 붙여넣을 수 있어요');return}
+  const ids=cb.ids.filter(id=>F.n[id]&&F.n[id].parent!=='trash');if(!ids.length){D.clip=null;return}
+  if(pid==='trash'){stoast('휴지통에는 붙여넣을 수 없어요');return}
+  for(const id of ids)if(id===pid||isAnc(id,pid)){stoast('폴더를 자기 자신 안에 붙여넣을 수는 없어요');return}
+  if(cb.mode==='copy'){
+    const made=ids.map(id=>cloneTree(id,pid,uniqueName(pid,F.n[id].name,true)));
+    F.undo.push({t:'create',ids:made});D.sel=new Set(made);changed();emit('paste',{mode:'copy',dest:pid,ids:made});
+  }else{const keep=D.clip;D.clip=null;const m=moveNodes(ids,pid,'paste');if(!m.length){D.clip=keep;refresh();stoast('이미 이 폴더에 있어요. 옮길 폴더를 열고 그 안을 클릭한 뒤 Ctrl+V')}}
+}
+function opDelete(ids){
+  ids=ids.filter(id=>isUser(F.n[id])&&F.n[id].parent!=='trash');
+  if(!ids.length){stoast('지울 폴더나 파일을 먼저 선택하세요');return}
+  const rec=ids.map(id=>{const x=F.n[id],r={id,from:x.parent,c:x.c,r:x.r};x.orig=x.parent;place(x,'trash');return r});
+  D.sel.clear();F.undo.push({t:'delete',rec});changed();emit('delete',{ids});
+  stoast('휴지통으로 옮겼어요. 실수라면 Ctrl+Z!');
+}
+function back(m){const x=F.n[m.id];if(!x)return;delete x.orig;x.parent=m.from;delete x.c;delete x.r;if(m.name)x.name=uniqueName(m.from,m.name,false,m.id);if(m.from==='desktop'){Object.assign(x,(m.c!=null&&!used(m.id).has(m.c+','+m.r))?{c:m.c,r:m.r}:firstFree(m.id))}}
+function opUndo(){
+  const u=F.undo.pop();if(!u){stoast('되돌릴 작업이 없어요');return}
+  if(u.t==='create')u.ids.forEach(removeTree);
+  if(u.t==='move')u.moves.forEach(back);
+  if(u.t==='delete')u.rec.forEach(back);
+  if(u.t==='rename'&&F.n[u.id])F.n[u.id].name=u.old;
+  changed();emit('undo',{t:u.t});
+  stoast({create:'방금 만든 것을 없앴어요',move:'원래 자리로 돌려놨어요',delete:'지운 것을 되살렸어요',rename:'이름을 원래대로 돌려놨어요'}[u.t]);
+}
+function opRename(id,name,via){
+  const x=F.n[id];name=name.replace(/\n/g,'').trim();if(!x||!name||name===x.name)return false;
+  if(/[\\/:*?"<>|]/.test(name)){stoast('이름에는 \\ / : * ? " < > | 를 쓸 수 없어요');return false}
+  const old=x.name;x.name=uniqueName(x.parent,name,false,id);F.undo.push({t:'rename',id,old});
+  if(/^새 폴더/.test(old)&&!/^새 폴더/.test(x.name)&&x.type==='folder'&&(!F.n[S.myFolder]||(CUR&&CUR.L&&CUR.L.id==='l2')))S.myFolder=id;
+  changed();emit('rename',{id,old,name:x.name,via});return true;
+}
+function ensureMyFolder(){
+  const m=F.n[S.myFolder];
+  const inTrash=x=>{while(x){if(x.parent==='trash')return true;x=F.n[x.parent]}return false};
+  if(m&&m.type==='folder'&&!inTrash(m))return;
+  const ex=kids('desktop').find(x=>x.type==='folder'&&x.name==='내이름');
+  if(ex){S.myFolder=ex.id;return}
+  const id=newId();F.n[id]=Object.assign({id,name:uniqueName('desktop','내이름'),type:'folder',parent:'desktop'},firstFree(id));S.myFolder=id;S.fs=F;persist();
+  stoast('2차시에 만든 폴더가 없어서 "내이름" 폴더를 새로 만들어 두었어요');
+}
+
+/* ---------- simulated desktop ---------- */
+const sim=$('#sim'),scr=$('#screen'),icL=$('#icons'),wL=$('#wins'),tbar=$('#taskbar'),stm=$('#startmenu'),tray=$('#traypanel'),ctx=$('#ctx'),off=$('#off'),dlg=$('#simdlg'),stEl=$('#stoast'),snip=$('#snip'),marq=$('#marq'),vk=$('#vkeys'),tower=$('#tower'),pwr=$('#pwr'),ring=$('#ring');
+const D={power:true,wins:[],z:10,wseq:0,sel:new Set(),scope:'desktop',clip:null,ren:null,np:{text:'',dirty:false,file:null},net:{wifi:true,air:false,conn:true,glitch:false},mods:new Set(),lost:false,busy:false};
+const APPN={explorer:'파일 탐색기',browser:'인터넷',notepad:'메모장',viewer:'사진·문서 보기'};
+const iconOf=x=>{if(x.type==='app')return x.app==='trash'?(kids('trash').length?SV.trashFull:SV.trash):SV[x.app];if(x.type==='folder')return SV.folder;const e=ext(x.name),f=FT[e]||['#8a97a8',(e||'FILE').toUpperCase().slice(0,4)];return fileSvg(f[0],f[1])};
+const appIcon=a=>a==='viewer'?fileSvg('#2f9e6a','IMG'):SV[a];
+let stTimer;
+function stoast(m,ms=2600){if(!m)return;stEl.textContent=m;stEl.classList.remove('hide');clearTimeout(stTimer);stTimer=setTimeout(()=>stEl.classList.add('hide'),ms)}
+const winById=id=>D.wins.find(w=>w.id===id);
+const topWin=()=>D.wins.filter(w=>!w.min).sort((a,b)=>b.z-a.z)[0];
+const hasWin=a=>D.wins.some(w=>w.app===a);
+
+function refresh(){renderIcons();D.wins.forEach(w=>{if(w.app==='explorer')renderEx(w);if(w.app==='notepad')npTitle(w)});renderTaskbar();if(D.ren)mountRename()}
+function renderIcons(){
+  const R=rows(),u=new Set();
+  for(const x of kids('desktop')){if(x.c==null||x.r>=R||u.has(x.c+','+x.r)){delete x.c;Object.assign(x,firstFree(x.id))}u.add(x.c+','+x.r)}
+  icL.innerHTML=kids('desktop').map(x=>`<div class="ic${D.scope==='desktop'&&D.sel.has(x.id)?' sel':''}${D.clip&&D.clip.mode==='cut'&&D.clip.ids.includes(x.id)?' cut':''}" data-id="${x.id}" style="left:${x.c*CW+6}px;top:${x.r*CH+6}px">${iconOf(x)}<span class="nm">${esc(x.name)}</span></div>`).join('');
+}
+function renderSel(){
+  $$('[data-id]',scr).forEach(el=>{const a=el.closest('#icons,.exitems');const sc=a.id==='icons'?'desktop':a.dataset.w;el.classList.toggle('sel',sc===D.scope&&D.sel.has(el.dataset.id))});
+  D.wins.forEach(w=>{if(w.app==='explorer')exStatus(w)});
+}
+function selectOnly(scope,id){D.scope=scope;D.sel=new Set(id?[id]:[]);renderSel()}
+
+/* power */
+function offHTML(){return tower.hidden?'<div><p>컴퓨터가 꺼져 있어요.</p><button class="btn" type="button" data-boot>전원 켜기</button></div>':'<div><p>컴퓨터가 꺼져 있어요.<br>오른쪽 <b>본체 전원 버튼</b>을 짧게 한 번 눌러 보세요.</p></div>'}
+function setPower(on){D.power=on;pwr.classList.toggle('on',on);off.className='offscr'+(on?' hide':'');off.innerHTML=on?'':offHTML()}
+function closeAllWins(){D.wins.forEach(w=>w.el.remove());D.wins=[];hidePops();renderTaskbar()}
+function boot(){
+  if(D.busy)return;D.busy=true;pwr.classList.add('on');
+  off.className='offscr';off.innerHTML='<div><div class="spin"></div><p>시작하는 중…</p></div>';
+  setTimeout(()=>{D.busy=false;setPower(true);refresh();emit('boot');
+    if(D.lost){D.lost=false;stoast('강제로 꺼서, 저장하지 않은 메모가 모두 사라졌어요!',4200);emit('lost')}},1400);
+}
+function doOff(kind,lost){
+  hidePops();closeAllWins();D.np={text:'',dirty:false,file:null};D.busy=true;
+  off.className='offscr';off.innerHTML=`<div><div class="spin"></div><p>${kind==='restart'?'다시 시작하는 중…':'시스템 종료 중…'}</p></div>`;
+  setTimeout(()=>{D.busy=false;setPower(false);emit(kind,{lost});if(kind==='restart')boot()},1300);
+}
+function shutdown(kind){
+  hidePops();
+  if(hasWin('notepad')&&D.np.dirty&&D.np.text.trim()){
+    ask('메모장','저장하지 않은 글이 있어요. 저장할까요? 저장하지 않으면 쓴 내용이 사라져요.',[['저장','save'],['저장 안 함','no'],['취소','cancel']],r=>{
+      if(r==='cancel')return;if(r==='save')npSave();doOff(kind,r==='no')});return}
+  doOff(kind,false);
+}
+function forceOff(){
+  if(!D.power||D.busy)return;
+  const unsaved=hasWin('notepad')&&D.np.dirty&&!!D.np.text.trim();
+  D.lost=unsaved;closeAllWins();D.np={text:'',dirty:false,file:null};setPower(false);
+  stoast('전원 버튼을 길게 눌러 강제로 꺼졌어요',3000);emit('force-off',{unsaved});
+}
+function sleepMode(){hidePops();off.className='offscr sleep';off.innerHTML='<div><p>절전 중이에요.<br>화면을 클릭하면 깨어나요. 열어 둔 창은 그대로예요.</p></div>';emit('sleep')}
+off.addEventListener('click',e=>{
+  if(e.target.closest('[data-boot]')){boot();return}
+  if(off.classList.contains('sleep')){off.className='offscr hide';off.innerHTML='';emit('wake');stoast('깨어났어요. 작업하던 창이 그대로 있죠?')}
+});
+let pTimer,pStart=0,pRaf;
+pwr.addEventListener('pointerdown',e=>{
+  e.preventDefault();pwr.setPointerCapture(e.pointerId);pStart=Date.now();
+  const tick=()=>{const p=Math.min(100,(Date.now()-pStart)/40);ring.style.setProperty('--p',D.power?p:0);if(p<100)pRaf=requestAnimationFrame(tick)};tick();
+  pTimer=setTimeout(()=>{pStart=0;ring.style.setProperty('--p',0);if(D.power)forceOff()},4000);
+});
+const pEnd=()=>{clearTimeout(pTimer);cancelAnimationFrame(pRaf);ring.style.setProperty('--p',0);if(!pStart)return;const t=Date.now()-pStart;pStart=0;
+  if(t<1500){if(!D.power)boot();else stoast('켜져 있을 때는 시작 → 전원 → 시스템 종료로 끄는 게 안전해요')}else if(D.power)stoast('4초 동안 계속 눌러야 강제로 꺼져요 (실험할 때만!)')};
+pwr.addEventListener('pointerup',pEnd);pwr.addEventListener('pointercancel',pEnd);
+
+/* dialogs */
+function ask(title,msg,btns,cb){
+  dlg.innerHTML=`<h4>${esc(title)}</h4><p>${esc(msg)}</p><div class="row">${btns.map(([l,v],i)=>`<button type="button" data-v="${v}" class="${i?'alt':''}">${l}</button>`).join('')}</div>`;
+  dlg.hidden=false;dlg.onclick=e=>{const b=e.target.closest('button');if(!b)return;dlg.hidden=true;cb(b.dataset.v)};
+}
+function hidePops(){stm.hidden=true;tray.hidden=true;ctx.hidden=true}
+
+/* windows */
+function openWin(app,o={}){
+  if(app!=='explorer'&&app!=='viewer'){const ex=D.wins.find(w=>w.app===app);if(ex){if(ex.min){ex.min=false;geom(ex)}focusW(ex);if(app==='notepad'&&o.file)loadNp(ex,o.file);if(!o.silent)emit('open',{app,via:o.via});return ex}}
+  const W=scr.clientWidth,H=scr.clientHeight-TB,n=D.wins.length;
+  const size={notepad:[400,270],browser:[480,330],explorer:[470,310],viewer:[320,250]}[app];
+  const w={id:'w'+(++D.wseq),app,w:Math.min(size[0],W-20),h:Math.min(size[1],H-20),min:false,max:false,snap:null,folder:o.folder||'desktop',hist:[],q:'',file:o.file,page:null};
+  w.x=Math.max(0,Math.min(110+n*34,W-w.w-10));w.y=Math.max(0,Math.min(24+n*28,H-w.h-10));
+  const el=document.createElement('div');el.className='win';el.dataset.win=w.id;
+  el.innerHTML=`<div class="tb"><span class="ti">${appIcon(app)}<span class="tt"></span></span><span class="ctl"><button type="button" data-a="min" aria-label="최소화">—</button><button type="button" data-a="max" aria-label="최대화">□</button><button type="button" data-a="close" class="x" aria-label="닫기">✕</button></span></div><div class="wb"></div>${['n','s','e','w','ne','nw','se','sw'].map(d=>`<i class="rz" data-d="${d}"></i>`).join('')}`;
+  w.el=el;wL.appendChild(el);D.wins.push(w);
+  buildBody(w);geom(w);focusW(w);
+  if(app==='explorer'){D.scope=w.id;D.sel.clear();renderSel()}
+  if(!o.silent){emit('open',{app,via:o.via,folder:w.folder});if(app==='explorer')emit('nav',{folder:w.folder})}
+  return w;
+}
+function setTitle(w,t){w.el.querySelector('.tt').textContent=t;w.title=t}
+function geom(w){
+  if(w.min){w.el.hidden=true;return}w.el.hidden=false;
+  const W=scr.clientWidth,H=scr.clientHeight-TB;
+  const r=w.max?[0,0,W,H]:w.snap==='left'?[0,0,W/2,H]:w.snap==='right'?[W/2,0,W/2,H]:[w.x,w.y,w.w,w.h];
+  Object.assign(w.el.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'});
+  w.el.classList.toggle('maxd',w.max||!!w.snap);
+  w.el.querySelector('[data-a=max]').textContent=(w.max||w.snap)?'❐':'□';
+}
+function focusW(w){w.z=++D.z;w.el.style.zIndex=w.z;D.wins.forEach(x=>x.el.classList.toggle('focus',x===w));renderTaskbar()}
+function refocus(){const t=topWin();D.wins.forEach(x=>x.el.classList.toggle('focus',x===t));renderTaskbar()}
+function closeWin(w,via,force){
+  if(w.app==='notepad'&&D.np.dirty&&D.np.text.trim()&&!force){
+    ask('메모장','저장하지 않은 글이 있어요. 저장할까요?',[['저장','save'],['저장 안 함','no'],['취소','cancel']],r=>{if(r==='cancel')return;if(r==='save')npSave();else D.np.dirty=false;closeWin(w,via,true)});return}
+  w.el.remove();D.wins=D.wins.filter(x=>x!==w);if(w.app==='notepad')D.np={text:'',dirty:false,file:null};
+  if(D.scope===w.id){D.scope='desktop';D.sel.clear();renderSel()}
+  refocus();emit('win-close',{via,app:w.app});if(via==='altf4')emit('altf4',{app:w.app});
+}
+function minW(w,via){w.min=true;geom(w);refocus();emit('win-min',{via})}
+function toggleMax(w,via){if(w.max||w.snap){w.max=false;w.snap=null;geom(w);emit('win-unmax',{via})}else{w.max=true;geom(w);emit('win-max',{via})}}
+function snapW(w,dir,via){w.min=false;w.max=false;w.snap=dir;geom(w);focusW(w);emit('snap',{dir,via})}
+
+function buildBody(w){
+  const b=w.el.querySelector('.wb');
+  if(w.app==='notepad'){
+    b.innerHTML='<div class="npmenu"><span>파일</span><span>편집</span><span>보기</span><span style="margin-left:auto">저장: Ctrl+S</span></div><textarea class="np" spellcheck="false" aria-label="메모장 글쓰기"></textarea>';
+    const ta=b.querySelector('.np');ta.value=D.np.text;
+    ta.addEventListener('input',()=>{const first=!D.np.dirty;D.np.text=ta.value;D.np.dirty=true;npTitle(w);if(first||ta.value.length%5===0)emit('type')});
+    if(w.file)loadNp(w,w.file);npTitle(w);
+  }else if(w.app==='browser'){
+    b.innerHTML='<div class="brbar"><button type="button" disabled aria-label="뒤로">←</button><button type="button" data-a="reload" aria-label="새로 고침" title="새로 고침 (F5)">⟳</button><div class="addr">https://school.example/알림장</div></div><div class="brpage"></div><div class="dlbar" hidden></div>';
+    setTitle(w,'우리 학교 알림장 - 인터넷');
+    w.page=online()?(D.net.glitch?'error':'ok'):'offline';renderBr(w);
+  }else if(w.app==='explorer'){
+    b.innerHTML=`<div class="exbar"><button type="button" data-a="back" aria-label="뒤로">←</button><button type="button" data-a="up" aria-label="위로">↑</button><div class="path"></div><input class="exsearch" type="search" placeholder="검색" aria-label="이 폴더에서 검색"></div><div class="excols"><nav class="exnav">${Object.keys(SYS).map(k=>`<button type="button" data-nav="${k}">${SYS[k]}</button>`).join('')}</nav><div class="exitems" data-w="${w.id}"></div></div><div class="exstatus"></div>`;
+    b.querySelector('.exsearch').addEventListener('input',e=>{w.q=e.target.value.trim();renderEx(w);if(w.q&&exList(w).length)emit('search')});
+    renderEx(w);
+  }else{
+    const x=F.n[w.file]||{name:'파일'};const e=ext(x.name);
+    b.innerHTML=`<div class="viewer"><div>${e==='png'&&/스크린샷/.test(x.name)?'<div class="shot"></div>':iconOf(x)}<p><b>${esc(x.name)}</b><br>연습용 파일이라 내용은 비어 있어요.</p></div></div>`;
+    setTitle(w,x.name+' - 보기');
+  }
+}
+/* notepad */
+function npTitle(w){const f=F.n[D.np.file];setTitle(w,(D.np.dirty?'*':'')+(f?f.name:'제목 없음')+' - 메모장')}
+function loadNp(w,id){const x=F.n[id];if(!x)return;D.np={text:x.text||'',dirty:false,file:id};const ta=w.el.querySelector('.np');if(ta)ta.value=D.np.text;npTitle(w)}
+function npSave(){
+  let x=F.n[D.np.file];
+  if(!x||x.parent==='trash'){const id=newId();x=F.n[id]={id,name:uniqueName('docs','메모.txt'),type:'file',parent:'docs'};D.np.file=id;stoast(`문서 폴더에 "${x.name}"(으)로 저장했어요`)}
+  else stoast('저장했어요');
+  x.text=D.np.text;D.np.dirty=false;changed();emit('save');
+}
+/* browser */
+const online=()=>D.net.wifi&&!D.net.air&&D.net.conn;
+function renderBr(w){
+  const p=w.el.querySelector('.brpage');
+  if(w.page==='loading'){p.innerHTML='<div class="err"><div class="spin"></div>불러오는 중…</div>';return}
+  if(w.page==='offline'){p.innerHTML=`<div class="err">${SV.offline}<b>인터넷에 연결되어 있지 않아요</b>작업표시줄 오른쪽의 와이파이 아이콘과<br>비행기 모드를 확인해 보세요.</div>`;return}
+  if(w.page==='error'){p.innerHTML=`<div class="err">${SV.broken}<b>페이지를 표시할 수 없어요</b>잠깐 문제가 생겼어요. 새로 고침(F5)을 눌러 다시 불러오세요.</div>`;return}
+  p.innerHTML=`<h3>우리 학교 알림장</h3><div class="notice">12월 셋째 주 방과후 수업 안내</div><div class="notice">겨울방학 도서관 운영 시간</div><div class="notice">컴퓨터실 이용 규칙 다시 보기</div><div class="dlcard">${fileSvg('#e5484d','PDF')}<div style="flex:1"><b>가정통신문.pdf</b><br><small>245KB · 예시 파일</small></div><button type="button" data-a="dl">내려받기</button></div>`;
+}
+function reload(w,via){
+  if(!w){emit('refresh',{via,ok:false,target:'desktop'});icL.style.opacity=.3;setTimeout(()=>icL.style.opacity='',150);stoast('바탕 화면을 새로 고쳤어요. 웹페이지는 인터넷 창을 먼저 클릭하세요');return}
+  w.page='loading';renderBr(w);focusW(w);
+  setTimeout(()=>{if(online()){w.page='ok';D.net.glitch=false}else w.page='offline';renderBr(w);emit('refresh',{via,ok:w.page==='ok',target:'browser'})},650);
+}
+function download(w){
+  const id=newId(),x=F.n[id]={id,name:uniqueName('downloads','가정통신문.pdf'),type:'file',parent:'downloads'};changed();
+  const bar=w.el.querySelector('.dlbar');bar.hidden=false;
+  bar.innerHTML=`${fileSvg('#e5484d','PDF').replace('<svg','<svg width="22" height="22"')}<span>${esc(x.name)} 다운로드 완료</span><button type="button" data-a="openfolder" data-f="${id}">폴더 열기</button>`;
+  emit('download',{id});
+}
+/* explorer */
+function exList(w){
+  if(!w.q)return kids(w.folder);
+  const q=w.q.toLowerCase();
+  return Object.values(F.n).filter(x=>isUser(x)&&x.parent!=='trash'&&x.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+}
+function pathOf(id){const a=[];let p=F.n[id];while(p&&p.id!=='root'){a.unshift(p.name);p=F.n[p.parent]}return a}
+function renderEx(w){
+  if(!F.n[w.folder]||F.n[w.folder].parent==='trash')w.folder='desktop';
+  const list=exList(w),b=w.el;
+  b.querySelector('.path').textContent=(w.q?'검색 결과: ':'')+pathOf(w.folder).join(' › ');
+  b.querySelector('[data-a=back]').disabled=!w.hist.length;
+  b.querySelector('[data-a=up]').disabled=F.n[w.folder].type==='sys';
+  b.querySelectorAll('.exnav button').forEach(x=>x.classList.toggle('on',x.dataset.nav===w.folder));
+  b.querySelector('.exitems').innerHTML=list.length?list.map(x=>`<div class="xi${D.scope===w.id&&D.sel.has(x.id)?' sel':''}${D.clip&&D.clip.mode==='cut'&&D.clip.ids.includes(x.id)?' cut':''}" data-id="${x.id}">${iconOf(x)}<span class="nm">${esc(x.name)}</span></div>`).join(''):`<p class="empty">${w.q?'찾는 파일이 없어요':w.folder==='trash'?'휴지통이 비어 있어요':'이 폴더는 비어 있어요'}</p>`;
+  setTitle(w,w.folder==='trash'?'휴지통':F.n[w.folder].name+' - 파일 탐색기');
+  exStatus(w);
+}
+function exStatus(w){const n=exList(w).length,s=D.scope===w.id?D.sel.size:0;w.el.querySelector('.exstatus').textContent=`항목 ${n}개${s?` · ${s}개 선택`:''}${w.folder==='trash'&&n?' · 우클릭 → 복원으로 되살리기':''}`}
+function navTo(w,id){if(w.folder===id&&!w.q)return;w.hist.push(w.folder);w.folder=id;w.q='';w.el.querySelector('.exsearch').value='';D.sel.clear();D.scope=w.id;renderEx(w);emit('nav',{folder:id})}
+
+/* open a node */
+function openNode(id,o={}){
+  const x=F.n[id];if(!x)return;
+  if(x.parent==='trash'){stoast('휴지통에 있는 것은 먼저 복원해야 열 수 있어요');return}
+  if(x.type==='app'){x.app==='trash'?openWin('explorer',{folder:'trash',via:o.via}):openWin(x.app,{via:o.via});return}
+  if(x.type==='folder'){const w=o.scope&&o.scope!=='desktop'&&winById(o.scope);if(w)navTo(w,id);else openWin('explorer',{folder:id,via:o.via});return}
+  const e=ext(x.name);
+  if(e==='txt')openWin('notepad',{file:id,silent:true});else openWin('viewer',{file:id,silent:true});
+  emit('open',{app:e==='txt'?'notepad':'viewer',id,ext:e,via:o.via});
+}
+
+/* taskbar */
+const PIN=['explorer','browser','notepad'];
+function renderTaskbar(){
+  const t=topWin(),apps=[...PIN,...(hasWin('viewer')?['viewer']:[])];
+  tbar.innerHTML=`<button type="button" id="startbtn" aria-label="시작">${SV.start}</button>`+apps.map(a=>{const ws=D.wins.filter(w=>w.app===a);return`<button type="button" data-app="${a}" class="${ws.length?'run':''}${t&&t.app===a?' act':''}" title="${APPN[a]}" aria-label="${APPN[a]}">${appIcon(a)}</button>`}).join('')+
+  `<div class="tray"><button type="button" id="traybtn" aria-label="네트워크">${wifiSvg(D.net)}</button><div class="clock" id="clock">${clock()}</div></div>`;
+}
+function clock(){const d=new Date(),h=d.getHours();return`${h<12?'오전':'오후'} ${h%12||12}:${String(d.getMinutes()).padStart(2,'0')}<br>${d.getMonth()+1}/${d.getDate()}`}
+setInterval(()=>{const c=$('#clock');if(c)c.innerHTML=clock()},30000);
+tbar.addEventListener('click',e=>{
+  if(!D.power)return;
+  if(e.target.closest('#startbtn')){tray.hidden=true;ctx.hidden=true;stm.hidden=!stm.hidden;if(!stm.hidden)renderStart();return}
+  if(e.target.closest('#traybtn')){stm.hidden=true;ctx.hidden=true;tray.hidden=!tray.hidden;if(!tray.hidden){renderTray();emit('tray-open')}return}
+  const b=e.target.closest('[data-app]');if(!b)return;const a=b.dataset.app;hidePops();
+  const ws=D.wins.filter(w=>w.app===a).sort((x,y)=>y.z-x.z);
+  if(!ws.length){openWin(a,{via:'taskbar'});return}
+  const w=ws[0];
+  if(w.min){w.min=false;geom(w);focusW(w);emit('win-restore',{via:'taskbar'})}
+  else if(topWin()===w)minW(w,'taskbar');
+  else{focusW(w);emit('win-front',{via:'taskbar'})}
+});
+function renderStart(){
+  stm.innerHTML=`<h4>고정된 앱</h4><div class="smapps">${PIN.map(a=>`<button type="button" data-open="${a}">${SV[a]}${APPN[a]}</button>`).join('')}</div><div class="smfoot"><span style="font-size:13px;padding-left:6px">학생</span><button type="button" id="smpow" aria-label="전원">${SV.power}전원</button><div class="pmenu" id="pmenu" hidden><button type="button" data-p="sleep">절전</button><button type="button" data-p="shutdown">시스템 종료</button><button type="button" data-p="restart">다시 시작</button></div></div>`;
+  emit('start-open');
+}
+stm.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]');if(o){stm.hidden=true;openWin(o.dataset.open,{via:'start'});return}
+  if(e.target.closest('#smpow')){$('#pmenu').hidden=!$('#pmenu').hidden;emit('power-menu');return}
+  const p=e.target.closest('[data-p]');if(!p)return;stm.hidden=true;
+  if(p.dataset.p==='sleep')sleepMode();else shutdown(p.dataset.p);
+});
+function renderTray(){
+  const n=D.net;
+  tray.innerHTML=`<div class="togs"><button type="button" data-t="wifi" class="${n.wifi&&!n.air?'on':''}">Wi‑Fi<br>${n.wifi&&!n.air?'켜짐':'꺼짐'}</button><button type="button" data-t="air" class="${n.air?'on':''}">비행기 모드<br>${n.air?'켜짐':'꺼짐'}</button></div><div class="nets">${
+    n.air?'<p class="muted">비행기 모드가 켜져 있어서 무선 연결이 모두 꺼졌어요.</p>':!n.wifi?'<p class="muted">Wi‑Fi가 꺼져 있어요. 위의 Wi‑Fi 단추를 눌러 켜세요.</p>':
+    `<div class="net"><span><b>School-WiFi</b><br>${n.conn?'연결됨':'보안 · 학교 와이파이'}</span><button type="button" data-t="conn" ${n.conn?'disabled':''}>${n.conn?'연결됨':'연결'}</button></div><div class="net"><span><b>Guest-5G</b><br>보안 · 비밀번호 필요</span><button type="button" data-t="guest">연결</button></div>`}</div>`;
+}
+tray.addEventListener('click',e=>{
+  const b=e.target.closest('[data-t]');if(!b)return;const n=D.net,t=b.dataset.t;
+  if(t==='wifi'){if(n.air){stoast('비행기 모드부터 꺼야 Wi‑Fi를 켤 수 있어요');return}n.wifi=!n.wifi;if(!n.wifi)n.conn=false;emit(n.wifi?'wifi-on':'wifi-off')}
+  if(t==='air'){n.air=!n.air;if(n.air)n.conn=false;emit(n.air?'airplane-on':'airplane-off')}
+  if(t==='guest'){stoast('비밀번호를 모르는 와이파이예요. 학교 와이파이를 고르세요');return}
+  if(t==='conn'){b.textContent='연결 중…';b.disabled=true;setTimeout(()=>{n.conn=true;renderTray();renderTaskbar();emit('connect');stoast('School-WiFi에 연결됐어요. 웹페이지는 새로 고침(F5)!')},800);return}
+  renderTray();renderTaskbar();
+});
+
+/* context menu */
+let cinfo=null;
+function openCtx(cx,cy,scope,id){
+  const w=scope!=='desktop'&&winById(scope),folder=w?w.folder:'desktop';let items;
+  if(id){const x=F.n[id];
+    if(x.parent==='trash')items=[{k:'restore',l:'복원'}];
+    else if(x.type==='app')items=[{k:'open',l:'열기'}];
+    else items=[{k:'open',l:'열기'},'-',{k:'cut',l:'잘라내기',kb:'Ctrl+X'},{k:'copy',l:'복사',kb:'Ctrl+C'},'-',{k:'del',l:'삭제',kb:'Delete'},{k:'ren',l:'이름 바꾸기',kb:'F2'}];
+    emit('ctx',{where:'item'});
+  }else{
+    items=folder==='trash'?[{k:'refresh',l:'새로 고침'}]:[{l:'보기',dis:1},{l:'정렬 기준',dis:1},{k:'refresh',l:'새로 고침'},'-',{k:'paste',l:'붙여넣기',kb:'Ctrl+V',dis:!D.clip},'-',{l:'새로 만들기',sub:[{k:'newf',l:'폴더'},{k:'newt',l:'텍스트 문서'}]}];
+    emit('ctx',{where:scope==='desktop'?'desktop':'explorer'});
+  }
+  const btn=it=>`<button type="button" ${it.k?`data-k="${it.k}"`:''} ${it.dis?'disabled':''}>${it.l}${it.kb?`<em>${it.kb}</em>`:''}${it.sub?'<em>›</em>':''}</button>`;
+  ctx.innerHTML=items.map(it=>it==='-'?'<hr>':it.sub?`<div class="hs">${btn(it)}<div class="sub">${it.sub.map(btn).join('')}</div></div>`:btn(it)).join('');
+  ctx.hidden=false;stm.hidden=true;tray.hidden=true;
+  const r=scr.getBoundingClientRect();let x=cx-r.left,y=cy-r.top;
+  x=Math.min(x,r.width-ctx.offsetWidth-4);y=Math.min(y,r.height-TB-ctx.offsetHeight-4);
+  ctx.style.left=Math.max(4,x)+'px';ctx.style.top=Math.max(4,y)+'px';
+  const sub=ctx.querySelector('.sub');if(sub)sub.classList.toggle('left',x+ctx.offsetWidth+160>r.width);
+  cinfo={scope,folder,id,cx,cy};
+}
+function cellAt(cx,cy){const r=icL.getBoundingClientRect();return{c:Math.max(0,Math.floor((cx-r.left)/CW)),r:Math.max(0,Math.min(rows()-1,Math.floor((cy-r.top)/CH)))}}
+ctx.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(!b.dataset.k){b.parentElement.classList.toggle('open');return}
+  const k=b.dataset.k,c=cinfo;ctx.hidden=true;if(!c)return;
+  const ids=D.sel.size&&D.sel.has(c.id)?[...D.sel]:c.id?[c.id]:[];
+  if(k==='open')openNode(c.id,{via:'menu',scope:c.scope});
+  if(k==='cut'||k==='copy')clip(k,ids);
+  if(k==='del')opDelete(ids);
+  if(k==='ren')startRename(c.scope,c.id,'menu');
+  if(k==='paste')opPaste(c.folder);
+  if(k==='refresh')reload(null,'menu');
+  if(k==='restore'){const ms=[];ids.forEach(id=>{const x=F.n[id];if(x&&x.parent==='trash'){ms.push({id,from:'trash',name:x.name});const to=F.n[x.orig]&&F.n[x.orig].parent!=='trash'?x.orig:'desktop';delete x.orig;x.name=uniqueName(to,x.name,false,id);place(x,to)}});if(ms.length){F.undo.push({t:'move',moves:ms});D.sel.clear();changed();emit('restore');stoast('원래 자리로 복원했어요')}}
+  if(k==='newf'||k==='newt'){const x=opCreate(c.folder,k==='newf'?'folder':'file',k==='newf'?'새 폴더':'새 텍스트 문서.txt',c.folder==='desktop'?cellAt(c.cx,c.cy):null);D.scope=c.scope;D.sel=new Set([x.id]);startRename(c.scope,x.id,'new')}
+});
+function clip(mode,ids){
+  ids=ids.filter(id=>isUser(F.n[id])&&F.n[id].parent!=='trash');
+  if(!ids.length){stoast(D.sel.size?'프로그램 아이콘 말고 폴더나 파일을 골라 보세요':'먼저 폴더나 파일을 클릭해서 선택하세요');return}
+  D.clip={mode,ids};refresh();emit(mode,{ids});
+  stoast(mode==='copy'?`복사했어요 (${ids.length}개). 붙여넣을 곳에서 Ctrl+V`:`잘라냈어요 (${ids.length}개). 옮길 곳에서 Ctrl+V`);
+}
+/* rename */
+function startRename(scope,id,via){const x=F.n[id];if(!isUser(x)){stoast('폴더나 파일만 이름을 바꿀 수 있어요');return}if(x.parent==='trash')return;D.ren={id,scope,via};mountRename()}
+function mountRename(){
+  const r=D.ren,area=r.scope==='desktop'?icL:winById(r.scope)&&winById(r.scope).el.querySelector('.exitems');
+  const nm=area&&area.querySelector(`[data-id="${r.id}"] .nm`);if(!nm){D.ren=null;return}
+  const ta=document.createElement('textarea');ta.className='rn';ta.rows=2;ta.spellcheck=false;ta.value=F.n[r.id].name;ta.setAttribute('aria-label','새 이름');
+  nm.replaceWith(ta);ta.focus();const dot=ta.value.lastIndexOf('.');ta.setSelectionRange(0,F.n[r.id].type==='file'&&dot>0?dot:ta.value.length);
+  ta.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();commitRename(true)}else if(e.key==='Escape'){e.preventDefault();D.ren=null;refresh();sim.focus({preventScroll:true})}});
+  ta.addEventListener('pointerdown',e=>e.stopPropagation());
+  ta.addEventListener('blur',()=>commitRename(false));
+}
+function commitRename(enter){
+  const r=D.ren;if(!r)return;D.ren=null;const ta=scr.querySelector('.rn');const v=ta?ta.value:'';
+  if(!opRename(r.id,v,r.via))refresh();
+  if(enter)sim.focus({preventScroll:true});
+}
+
+/* pointer: icons, items, marquee, drag */
+let drag=null,mq=null,wd=null,lp=null,last={id:null,t:0},lastTb={id:null,t:0};
+scr.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('#ctx'))ctx.hidden=true;
+  if(!e.target.closest('#startmenu,#startbtn'))stm.hidden=true;
+  if(!e.target.closest('#traypanel,#traybtn'))tray.hidden=true;
+  if(D.ren&&!e.target.closest('.rn'))commitRename(false);
+},true);
+sim.addEventListener('pointerdown',e=>{if(!e.target.closest('input,textarea'))setTimeout(()=>{if(!scr.querySelector('.rn:focus'))sim.focus({preventScroll:true})},0)});
+scr.addEventListener('pointerdown',e=>{
+  if(!D.power||e.target.closest('.rn,.pop,#taskbar'))return;
+  const winEl=e.target.closest('.win');
+  if(winEl){const w=winById(winEl.dataset.win);if(w&&topWin()!==w)focusW(w)}
+  const area=e.target.closest('#icons,.exitems');
+  if(!area){
+    if(winEl){const w=winById(winEl.dataset.win);
+      const rz=e.target.closest('.rz');
+      if(rz&&!w.max&&!w.snap){wd={w,mode:'rz',d:rz.dataset.d,sx:e.clientX,sy:e.clientY,o:[w.x,w.y,w.w,w.h],moved:false};e.preventDefault();return}
+      if(e.target.closest('.tb')&&!e.target.closest('.ctl')){
+        const now=Date.now();if(lastTb.id===w.id&&now-lastTb.t<420){lastTb={};toggleMax(w,'dbl');return}lastTb={id:w.id,t:now};
+        wd={w,mode:'mv',sx:e.clientX,sy:e.clientY,o:[w.x,w.y],moved:false};e.preventDefault()}
+    }
+    return;
+  }
+  const scope=area.id==='icons'?'desktop':area.dataset.w;
+  const it=e.target.closest('[data-id]');
+  if(e.button===2){if(it&&!(D.scope===scope&&D.sel.has(it.dataset.id)))selectOnly(scope,it.dataset.id);else if(!it)selectOnly(scope,null);return}
+  if(e.button!==0)return;
+  const touch=e.pointerType!=='mouse';
+  if(it){
+    const id=it.dataset.id;
+    if(e.ctrlKey){D.scope===scope?(D.sel.has(id)?D.sel.delete(id):D.sel.add(id)):selectOnly(scope,id);D.scope=scope;renderSel();return}
+    if(!(D.scope===scope&&D.sel.has(id)))selectOnly(scope,id);
+    emit('select',{id});
+    const now=Date.now();
+    if(last.id===id&&now-last.t<480){last={};openNode(id,{via:'dbl',scope});return}
+    last={id,t:now};
+    drag={id,scope,sx:e.clientX,sy:e.clientY,moved:false};
+    if(touch)lp=setTimeout(()=>{if(drag&&!drag.moved){drag=null;openCtx(e.clientX,e.clientY,scope,id)}},600);
+  }else{
+    if(!e.ctrlKey)D.sel.clear();D.scope=scope;renderSel();
+    mq={scope,area,sx:e.clientX,sy:e.clientY,base:new Set(D.sel),moved:false};
+    if(touch)lp=setTimeout(()=>{if(mq&&!mq.moved){mq=null;openCtx(e.clientX,e.clientY,scope,null)}},600);
+  }
+});
+scr.addEventListener('contextmenu',e=>{
+  if(e.target.closest('input,textarea'))return;e.preventDefault();if(!D.power)return;
+  const area=e.target.closest('#icons,.exitems');if(!area)return;
+  const it=e.target.closest('[data-id]');openCtx(e.clientX,e.clientY,area.id==='icons'?'desktop':area.dataset.w,it&&it.dataset.id);
+});
+let ghost=null;
+window.addEventListener('pointermove',e=>{
+  if(drag){
+    if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6){drag.moved=true;clearTimeout(lp);
+      const x=F.n[drag.id],n=D.sel.size>1&&D.sel.has(drag.id)?D.sel.size:1;
+      ghost=document.createElement('div');ghost.className='dghost';ghost.innerHTML=iconOf(x)+`<div>${esc(x.name)}</div>`+(n>1?`<i>${n}</i>`:'');document.body.appendChild(ghost)}
+    if(ghost){ghost.style.left=(e.clientX-39)+'px';ghost.style.top=(e.clientY-26)+'px'}
+  }else if(mq){
+    if(!mq.moved&&Math.hypot(e.clientX-mq.sx,e.clientY-mq.sy)>6){mq.moved=true;clearTimeout(lp);marq.hidden=false}
+    if(!mq.moved)return;
+    const r=scr.getBoundingClientRect(),x1=Math.min(mq.sx,e.clientX),y1=Math.min(mq.sy,e.clientY),x2=Math.max(mq.sx,e.clientX),y2=Math.max(mq.sy,e.clientY);
+    Object.assign(marq.style,{left:x1-r.left+'px',top:y1-r.top+'px',width:x2-x1+'px',height:y2-y1+'px'});
+    D.sel=new Set(mq.base);
+    $$('[data-id]',mq.area).forEach(el=>{const b=el.getBoundingClientRect();if(b.right>x1&&b.left<x2&&b.bottom>y1&&b.top<y2)D.sel.add(el.dataset.id)});
+    renderSel();
+  }else if(wd){
+    const dx=e.clientX-wd.sx,dy=e.clientY-wd.sy,w=wd.w,W=scr.clientWidth,H=scr.clientHeight-TB;
+    if(!wd.moved&&Math.hypot(dx,dy)<4)return;
+    if(wd.mode==='mv'){
+      if(!wd.moved&&(w.max||w.snap)){const r=scr.getBoundingClientRect();w.max=false;w.snap=null;w.x=e.clientX-r.left-w.w/2;w.y=0;wd.o=[w.x,w.y];wd.sx=e.clientX;wd.sy=e.clientY}
+      wd.moved=true;
+      w.x=Math.max(60-w.w,Math.min(W-60,wd.o[0]+e.clientX-wd.sx));w.y=Math.max(0,Math.min(H-34,wd.o[1]+e.clientY-wd.sy));geom(w);
+    }else{
+      wd.moved=true;let[x,y,ww,hh]=wd.o;const d=wd.d;
+      if(d.includes('e'))ww=Math.max(220,Math.min(W-x,ww+dx));
+      if(d.includes('s'))hh=Math.max(150,Math.min(H-y,hh+dy));
+      if(d.includes('w')){const nw=Math.max(220,ww-dx);x=x+ww-nw;ww=nw}
+      if(d.includes('n')){const nh=Math.max(150,hh-dy);y=Math.max(0,y+hh-nh);hh=nh}
+      Object.assign(w,{x,y,w:ww,h:hh});geom(w);
+    }
+  }
+});
+window.addEventListener('pointerup',e=>{
+  clearTimeout(lp);
+  if(drag){const d=drag;drag=null;if(ghost){ghost.remove();ghost=null}if(d.moved)drop(d,e)}
+  if(mq){const m=mq;mq=null;marq.hidden=true;if(m.moved&&D.sel.size>1)emit('marquee',{n:D.sel.size})}
+  if(wd){const d=wd;wd=null;if(!d.moved)return;
+    if(d.mode==='mv'){const r=scr.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+      if(px<=10)snapW(d.w,'left','drag');else if(px>=r.width-10)snapW(d.w,'right','drag');else if(py<=4){d.w.max=true;geom(d.w);emit('win-max',{via:'drag'})}
+      emit('win-move')}
+    else emit('win-resize')}
+});
+function drop(d,e){
+  const el=document.elementFromPoint(e.clientX,e.clientY),src=F.n[d.id];if(!src)return;
+  const ids=D.sel.has(d.id)?[...D.sel]:[d.id];
+  const tIt=el&&el.closest('[data-id]'),tA=el&&el.closest('#icons,.exitems');
+  if(!tA||!scr.contains(tA))return;
+  const scope=tA.id==='icons'?'desktop':tA.dataset.w;
+  if(tIt&&!ids.includes(tIt.dataset.id)){const t=F.n[tIt.dataset.id];
+    if(t.type==='folder'){if(moveNodes(ids,t.id,'move-into').length)stoast(`"${t.name}" 폴더 안으로 들어갔어요. 되돌리려면 Ctrl+Z`,3200);return}
+    if(t.type==='app'&&t.app==='trash'){opDelete(ids);return}}
+  const dest=scope==='desktop'?'desktop':winById(scope).folder;
+  if(dest==='trash'){opDelete(ids);return}
+  if(dest==='desktop'&&src.parent==='desktop'){
+    const c=cellAt(e.clientX,e.clientY),dc=c.c-src.c,dr=c.r-src.r,R=rows();
+    const moving=ids.filter(id=>F.n[id].parent==='desktop');
+    const tgt=moving.map(id=>{const x=F.n[id];return[id,Math.max(0,x.c+dc),Math.max(0,Math.min(R-1,x.r+dr))]});
+    moving.forEach(id=>{delete F.n[id].c;delete F.n[id].r});
+    for(const[id,cc,rr]of tgt)Object.assign(F.n[id],freeCell(id,cc,rr));
+    S.fs=F;persist();renderIcons();emit('icon-move',{id:d.id});return;
+  }
+  if(src.parent!==dest)moveNodes(ids,dest,'move-into');
+}
+
+/* window buttons, browser, explorer clicks */
+wL.addEventListener('click',e=>{
+  const winEl=e.target.closest('.win');if(!winEl)return;const w=winById(winEl.dataset.win);if(!w)return;
+  const a=e.target.closest('[data-a]');const nav=e.target.closest('[data-nav]');
+  if(nav){navTo(w,nav.dataset.nav);return}
+  if(!a)return;const k=a.dataset.a;
+  if(k==='min')minW(w,'btn');
+  if(k==='max')toggleMax(w,'btn');
+  if(k==='close')closeWin(w,'btn');
+  if(k==='reload')reload(w,'btn');
+  if(k==='dl')download(w);
+  if(k==='openfolder'){const f=a.dataset.f;const ew=openWin('explorer',{folder:'downloads',via:'dlbar'});D.scope=ew.id;D.sel=new Set(F.n[f]&&F.n[f].parent==='downloads'?[f]:[]);renderEx(ew)}
+  if(k==='back'&&w.hist.length){w.folder=w.hist.pop();w.q='';renderEx(w);emit('nav',{folder:w.folder})}
+  if(k==='up'){const p=F.n[w.folder].parent;if(p&&p!=='root')navTo(w,p)}
+});
+
+/* virtual keys */
+const VK=[['Win','mod'],['Shift','mod'],['Alt','mod'],['Tab'],['F4'],['S'],['←'],['→'],['↑'],['↓'],['PrtSc']];
+function renderVK(){vk.innerHTML='<b>화면 키보드</b>'+VK.map(([k,m])=>`<button type="button" class="${m||''}${D.mods.has(k)?' held':''}" data-k="${k}">${k==='Win'?'⊞ Win':k}</button>`).join('')+'<span class="vk-out" id="vkout" title="진짜 키보드로 누르면 이 웹페이지 창이 움직이거나 닫혀요">⚠ Win·Alt 조합은 여기서만 눌러요</span>'}
+vk.addEventListener('click',e=>{
+  const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
+  if(['Win','Shift','Alt'].includes(k)){D.mods.has(k)?D.mods.delete(k):D.mods.add(k);renderVK();return}
+  const combo=[...['Win','Alt','Shift'].filter(m=>D.mods.has(m)),k].join('+');D.mods.clear();renderVK();
+  {const o=$('#vkout');o.textContent=combo.replace(/\+/g,' + ')+' 눌렀어요';o.classList.add('hit')}combo_(combo);
+});
+function combo_(c){
+  if(!D.power){stoast('컴퓨터가 꺼져 있어요');return}
+  const t=topWin();
+  if(c==='Win+←'||c==='Win+→'){if(!t)return stoast('먼저 창을 하나 열어 보세요');snapW(t,c.endsWith('←')?'left':'right','key');return}
+  if(c==='Win+↑'){if(!t)return stoast('먼저 창을 하나 열어 보세요');t.max=true;t.snap=null;geom(t);emit('snap',{dir:'up',via:'key'});return}
+  if(c==='Win+↓'){if(!t)return stoast('최소화할 창이 없어요');if(t.max||t.snap){t.max=false;t.snap=null;geom(t)}else{t.min=true;geom(t);refocus()}emit('snap',{dir:'down',via:'key'});return}
+  if(c==='Alt+Tab'){if(D.wins.length<2)return stoast('창이 두 개 이상 열려 있어야 바꿀 수 있어요');
+    const order=[...D.wins].sort((a,b)=>b.z-a.z),nx=order[1];
+    const sw=document.createElement('div');sw.className='switcher';sw.innerHTML=order.map(w=>`<div class="${w===nx?'on':''}">${appIcon(w.app)}${esc((w.title||'').split(' - ')[0])}</div>`).join('');scr.appendChild(sw);setTimeout(()=>sw.remove(),800);
+    nx.min=false;geom(nx);focusW(nx);emit('alttab');return}
+  if(c==='Alt+F4'){if(t){closeWin(t,'altf4');return}
+    ask('Windows 종료','컴퓨터로 무엇을 할까요?',[['시스템 종료','s'],['취소','c']],r=>{if(r==='s')shutdown('shutdown')});emit('altf4',{app:null});return}
+  if(c==='Win+Shift+S'){snipStart();return}
+  if(c==='PrtSc'){flash();stoast('화면 전체를 찍어 클립보드에 넣었어요. 붙여넣기(Ctrl+V)로 쓸 수 있어요');emit('capture',{kind:'full'});return}
+  stoast('이 조합은 이번 연습에서는 쓰지 않아요');
+}
+function flash(){const f=document.createElement('div');f.className='flash';scr.appendChild(f);setTimeout(()=>f.remove(),500)}
+let sn=null;
+function snipStart(){hidePops();snip.hidden=false;snip.querySelector('i')&&snip.querySelector('i').remove()}
+snip.addEventListener('pointerdown',e=>{e.stopPropagation();const r=scr.getBoundingClientRect();sn={x:e.clientX-r.left,y:e.clientY-r.top,el:document.createElement('i')};snip.appendChild(sn.el);snip.setPointerCapture(e.pointerId)});
+snip.addEventListener('pointermove',e=>{if(!sn)return;const r=scr.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;Object.assign(sn.el.style,{left:Math.min(x,sn.x)+'px',top:Math.min(y,sn.y)+'px',width:Math.abs(x-sn.x)+'px',height:Math.abs(y-sn.y)+'px'})});
+snip.addEventListener('pointerup',()=>{if(!sn)return;const w=sn.el.offsetWidth,h=sn.el.offsetHeight;sn.el.remove();sn=null;
+  if(w<20||h<20){stoast('조금 더 크게 드래그해 보세요');return}
+  snip.hidden=true;flash();const id=newId();F.n[id]={id,name:uniqueName('pictures','스크린샷.png'),type:'file',parent:'pictures'};changed();
+  stoast('캡처 완료! 클립보드에 복사되고 사진 폴더에 저장됐어요',3200);emit('capture',{kind:'area'})});
+
+/* keyboard */
+const inSim=()=>sim.contains(document.activeElement);
+const HG={'ㅁ':'a','ㅊ':'c','ㅍ':'v','ㅌ':'x','ㅋ':'z','ㄴ':'s'};
+const letter=e=>{if(/^Key[A-Z]$/.test(e.code||''))return e.code.slice(3).toLowerCase();const k=(e.key||'').toLowerCase();return HG[k]||(k.length===1?k:'')};
+document.addEventListener('keydown',e=>{
+  if(e.key==='F5'&&CUR&&CUR.sim){e.preventDefault();if(!D.power)return;const t=topWin();reload(t&&t.app==='browser'?t:null,'f5');return}
+  if(!CUR||!CUR.sim||!inSim()||!D.power)return;
+  const tg=e.target,inText=tg.matches('input,textarea'),ctrl=e.ctrlKey||e.metaKey,code='Key'+letter(e).toUpperCase();
+  if(e.key==='Escape'){if(!snip.hidden){snip.hidden=true;return}hidePops();return}
+  if(inText){if(tg.classList.contains('np')&&ctrl&&code==='KeyS'){e.preventDefault();npSave()}return}
+  const t=topWin(),scope=D.scope,folder=scope==='desktop'?'desktop':(winById(scope)||{}).folder||'desktop';
+  const sel=[...D.sel];
+  if(ctrl&&code==='KeyC'){e.preventDefault();clip('copy',sel)}
+  else if(ctrl&&code==='KeyX'){e.preventDefault();clip('cut',sel)}
+  else if(ctrl&&code==='KeyV'){e.preventDefault();opPaste(folder)}
+  else if(ctrl&&code==='KeyZ'){e.preventDefault();opUndo()}
+  else if(ctrl&&code==='KeyA'){e.preventDefault();const list=scope==='desktop'?kids('desktop'):exList(winById(scope)||{folder:'desktop'});D.sel=new Set(list.map(x=>x.id));renderSel();emit('selectall',{n:D.sel.size});stoast(`${D.sel.size}개를 모두 선택했어요`)}
+  else if(ctrl&&code==='KeyS'){e.preventDefault();stoast('저장은 메모장 안에서 Ctrl+S를 누르세요')}
+  else if(e.key==='Delete'){e.preventDefault();opDelete(sel)}
+  else if(e.key==='F2'){e.preventDefault();if(sel.length===1)startRename(scope,sel[0],'f2');else stoast('이름을 바꿀 폴더를 하나만 클릭해서 선택하세요')}
+  else if(e.key==='Enter'){if(sel.length===1)openNode(sel[0],{via:'enter',scope})}
+  else if(e.key==='Backspace'&&scope!=='desktop'){const w=winById(scope);if(w&&w.hist.length){w.folder=w.hist.pop();renderEx(w);emit('nav',{folder:w.folder})}}
+});
+
+/* scenario */
+function setup(sc={}){
+  closeAllWins();D.sel.clear();D.scope='desktop';D.ren=null;D.clip=null;dlg.hidden=true;snip.hidden=true;D.mods.clear();D.lost=false;D.busy=false;
+  D.np={text:'',dirty:false,file:null};D.net=Object.assign({wifi:true,air:false,conn:true,glitch:false},sc.net||{});
+  tower.hidden=!sc.tower;vk.hidden=!sc.keys;if(sc.keys)renderVK();
+  if(sc.my)ensureMyFolder();
+  setPower(sc.power!==false);refresh();
+  (sc.open||[]).forEach(a=>openWin(a,{silent:true}));
+}
+window.addEventListener('resize',()=>{if(typeof fitWork==='function')fitWork();if(CUR&&CUR.sim){D.wins.forEach(geom);renderIcons()}if(CUR)renderMetro()});
+
+/* ---------- lessons ---------- */
+const kb=s=>s.split('+').map(k=>`<kbd>${k}</kbd>`).join('+');
+const LES=[
+{id:'l1',no:1,s:'전원',c:'#e6261f',title:'컴퓨터 전원 관리',sum:'바르게 켜고, 바르게 끄기',
+goals:['본체 전원 버튼으로 컴퓨터를 켤 수 있다.','시작 → 전원 → 시스템 종료로 컴퓨터를 끌 수 있다.','강제 종료를 하면 안 되는 까닭을 말할 수 있다.'],
+concept:`<section><h2>켜기: 본체 버튼을 짧게 한 번</h2>
+<p>컴퓨터는 <b>본체</b>의 전원 버튼으로 켭니다. 모니터 버튼은 화면만 켜고 끄는 버튼이에요. 버튼을 누른 뒤에는 화면이 나올 때까지 기다리세요. 여러 번 누르면 켜지다가 다시 꺼질 수 있어요.</p>
+<div class="demo"><b>선생님 시범</b>본체 전원 버튼 위치 보여 주기 → 짧게 한 번 누르기 → 바탕화면이 나올 때까지 기다리기</div></section>
+<section><h2>끄기: 시작 → 전원 → 시스템 종료</h2>
+<ol class="steps"><li>하던 작업을 저장해요 (${kb('Ctrl+S')})</li><li>작업표시줄의 <b>시작</b> 단추를 눌러요</li><li><b>전원</b> 단추를 눌러요</li><li><b>시스템 종료</b>를 골라요. 화면이 꺼질 때까지 기다리면 끝!</li></ol>
+<h3>전원 메뉴의 세 가지</h3>
+<div class="cols"><div><h4>절전</h4><p>잠깐 쉬기. 열어 둔 창이 그대로 남고, 전기는 조금만 써요.</p></div><div><h4>시스템 종료</h4><p>완전히 끄기. 수업이 끝나면 이것을 골라요.</p></div><div><h4>다시 시작</h4><p>껐다가 바로 켜기. 컴퓨터가 느리거나 이상할 때 써요.</p></div></div>
+<div class="demo"><b>선생님 시범</b>시작 → 전원 → 시스템 종료 순서를 천천히 보여 주기. 저장 안 한 메모장이 있으면 "저장할까요?"가 뜬다는 것도 함께 보여 주기</div></section>
+<section><h2>강제 종료는 왜 하면 안 될까?</h2>
+<p>전원 버튼을 4초 넘게 꾹 누르면 컴퓨터가 <b>강제로</b> 꺼집니다. 정리할 틈 없이 전기를 끊는 것과 같아요.</p>
+<div class="warn"><b>이런 일이 생길 수 있어요</b><br>· 저장하지 않은 글과 작업이 모두 사라져요.<br>· 쓰고 있던 파일이 망가져 다시 열리지 않을 수 있어요.<br>· 업데이트 중이었다면 다음에 컴퓨터가 켜지지 않을 수도 있어요.</div>
+<h3>컴퓨터가 멈췄다면 이 순서로</h3>
+<ol class="steps"><li>30초쯤 기다려 보기. 잠깐 바쁜 것일 때가 많아요</li><li>응답 없는 창을 닫기 (${kb('Ctrl+Shift+Esc')} 작업 관리자 → 작업 끝내기)</li><li>시작 → 전원 → <b>다시 시작</b></li><li class="last">그래도 아무것도 안 될 때만 선생님께 알리고 전원 버튼 길게 누르기</li></ol></section>
+<div class="remember"><h3>오늘 기억할 것</h3>켜기는 본체 버튼 짧게 · 끄기는 시작 → 전원 → 시스템 종료 · 강제 종료는 마지막 수단</div>`,
+practice:{intro:'오른쪽 본체 전원 버튼부터 눌러 보세요. 강제 종료가 왜 위험한지 직접 실험해 봅니다.',scene:{tower:true,power:false},tasks:[
+ {id:'on',t:'본체 전원 버튼을 짧게 한 번 눌러 켜기',on:'boot'},
+ {id:'np',t:'메모장을 열고 아무 글이나 쓰기',h:'바탕화면의 메모장 아이콘을 더블클릭',on:'type'},
+ {id:'force',t:'실험: 저장하지 말고 전원 버튼을 4초 동안 꾹 누르기',h:'빨간 테두리가 다 찰 때까지 누르고 있어요',on:'force-off',ok:d=>d.unsaved},
+ {id:'lost',t:'다시 켜서 메모가 어떻게 됐는지 확인하기',on:'lost'},
+ {id:'save',t:'메모장에 다시 쓰고 Ctrl+S로 저장하기',h:'메모장 글자 칸을 클릭한 채로 Ctrl+S',on:'save'},
+ {id:'sleep',t:'시작 → 전원 → 절전, 화면을 클릭해 깨우기',on:'wake'},
+ {id:'shut',t:'시작 → 전원 → 시스템 종료로 바르게 끄기',on:'shutdown',ok:d=>!d.lost}]},
+mission:{intro:'오늘 할 일 세 줄을 메모장에 쓰고, 저장한 뒤 바르게 끄세요. 강제 종료는 금지!',scene:{tower:true,power:false},tasks:[
+ {id:'on',t:'컴퓨터 켜기',on:'boot'},
+ {id:'type',t:'메모장에 오늘 할 일 쓰기',on:'type'},
+ {id:'save',t:'Ctrl+S로 저장하기',on:'save'},
+ {id:'shut',t:'시스템 종료로 끄기 (저장 안 한 글 없이)',on:'shutdown',ok:d=>!d.lost}],nofail:'force-off'},
+quiz:[
+ {q:'컴퓨터를 끌 때 가장 올바른 방법은?',o:['본체 전원 버튼을 길게 누른다','시작 → 전원 → 시스템 종료','모니터 전원만 끈다','멀티탭 스위치를 끈다'],a:1,w:'시스템 종료는 열린 프로그램과 파일을 먼저 정리한 다음 전원을 끕니다.'},
+ {q:'강제 종료를 했을 때 생길 수 있는 일이 아닌 것은?',o:['저장하지 않은 작업이 사라진다','파일이 망가질 수 있다','컴퓨터가 더 빨라진다','업데이트 중이었다면 켜지지 않을 수 있다'],a:2,w:'강제 종료는 컴퓨터를 빠르게 만들지 않아요. 오히려 문제를 만들 수 있어요.'},
+ {q:'잠깐 자리를 비울 때, 열어 둔 창을 그대로 두고 전기를 아끼려면?',o:['절전','시스템 종료','다시 시작','강제 종료'],a:0,w:'절전은 작업 상태를 그대로 두고 잠깐 쉬는 기능이에요.'},
+ {q:'프로그램이 갑자기 멈췄어요. 가장 먼저 해 볼 것은?',o:['바로 전원 버튼을 길게 누른다','잠시 기다려 본다','키보드를 마구 누른다','모니터를 끈다'],a:1,w:'잠깐 바쁜 경우가 많아요. 그래도 안 되면 작업 관리자 → 다시 시작 순서로 해 봐요.'}]},
+
+{id:'l2',no:2,s:'마우스',c:'#0a5cff',title:'마우스 기본 사용',sum:'클릭·더블클릭·드래그·우클릭, 새 폴더와 이름 바꾸기',
+goals:['클릭, 더블클릭, 드래그, 우클릭을 구분해서 쓸 수 있다.','우클릭 메뉴로 새 폴더를 만들 수 있다.','폴더 이름을 두 가지 방법으로 바꿀 수 있다.'],
+concept:`<section><h2>마우스 다섯 가지 동작</h2>
+<div class="cols"><div><h4>클릭 (왼쪽 한 번)</h4><p>고르기. 아이콘을 누르면 선택돼요.</p></div><div><h4>더블클릭 (빠르게 두 번)</h4><p>실행하기, 열기. 프로그램을 켜고 파일을 열어요.</p></div><div><h4>드래그 (누른 채 움직이기)</h4><p>옮기기, 여러 개 고르기.</p></div><div><h4>우클릭 (오른쪽 한 번)</h4><p>메뉴 보기. "여기서 할 수 있는 일 목록"이 나와요.</p></div><div><h4>휠 (가운데 바퀴)</h4><p>화면을 위아래로 움직여요.</p></div></div>
+<h3>몸풀기: 다섯 칸을 모두 채워 보세요</h3>
+<div class="warm" id="warm">
+<div class="wz" data-z="click"><b>클릭</b><button type="button" class="wt" id="wClick">한 번 눌러 보세요</button></div>
+<div class="wz" data-z="dbl"><b>더블클릭</b><div class="wt" id="wDbl">빠르게 두 번 눌러 불 켜기</div></div>
+<div class="wz" data-z="right"><b>우클릭</b><div class="wt" id="wRight">오른쪽 버튼으로 눌러 메뉴 열기</div></div>
+<div class="wz" data-z="drag"><b>드래그</b><div class="dragbox" id="wBox"><span class="ball" id="wBall"></span><span class="goal">여기로</span></div></div>
+<div class="wz" data-z="wheel"><b>휠</b><div class="wlist" id="wList">${Array.from({length:24},(_,i)=>`<div>${i+1}번째 줄</div>`).join('')}<div><b>끝까지 왔어요!</b></div></div></div>
+</div>
+<div class="demo"><b>선생님 시범</b>바탕화면 아이콘 클릭(선택) → 더블클릭(실행) → 아이콘을 드래그해서 옮기기</div></section>
+<section><h2>우클릭 = 메뉴</h2>
+<p>우클릭은 <b>"여기서 할 수 있는 기능 목록을 보여 주는 것"</b>이에요. 바탕화면 빈 곳을 우클릭하면 새로 만들기, 정렬, 보기가 나오고, 폴더를 우클릭하면 복사, 삭제, 이름 바꾸기가 나와요.</p>
+<h3>새 폴더 만들기</h3>
+<ol class="steps"><li>바탕화면 빈 곳을 <b>우클릭</b></li><li><b>새로 만들기</b>에 마우스를 올리기</li><li><b>폴더</b> 클릭 → 새 폴더가 생겨요</li></ol>
+<p>폴더는 파일을 담는 <b>정리 상자</b>예요.</p>
+<h3>이름 바꾸기, 두 가지 방법</h3>
+<div class="cols"><div><h4>방법 1</h4><p>폴더 우클릭 → 이름 바꾸기</p></div><div><h4>방법 2 (더 빠름)</h4><p>폴더 클릭 → ${kb('F2')} → 이름 입력 → ${kb('Enter')}</p></div></div>
+<p>이름에는 <code>\\ / : * ? " &lt; &gt; |</code> 같은 기호를 쓸 수 없어요.</p></section>
+<div class="remember"><h3>오늘 기억할 것</h3>우클릭 = 메뉴 · 드래그 = 이동 · <kbd>F2</kbd> = 이름 바꾸기</div>`,
+practice:{intro:'연습 화면에서 마우스 동작을 하나씩 해 보세요. 해낸 것은 저절로 체크돼요.',scene:{},tasks:[
+ {id:'sel',t:'아이콘을 한 번 클릭해서 선택하기',h:'선택되면 아이콘 둘레가 밝아져요',on:'select'},
+ {id:'open',t:'메모장 아이콘을 더블클릭해서 실행하기',on:'open',ok:d=>d.app==='notepad'&&d.via==='dbl'},
+ {id:'move',t:'아이콘을 드래그해서 다른 자리로 옮기기',on:'icon-move'},
+ {id:'marq',t:'빈 곳에서 드래그해 아이콘 여러 개를 한꺼번에 선택하기',on:'marquee'},
+ {id:'ctx',t:'바탕화면 빈 곳을 우클릭해서 메뉴 열기',on:'ctx',ok:d=>d.where==='desktop'},
+ {id:'newf',t:'우클릭 → 새로 만들기 → 폴더',on:'create',ok:d=>d.type==='folder'},
+ {id:'ren1',t:'폴더 우클릭 → 이름 바꾸기',on:'rename',ok:d=>d.via==='menu'},
+ {id:'ren2',t:'폴더 클릭 → F2로 이름 바꾸기',h:'먼저 연습 화면을 클릭해야 키가 먹어요',on:'rename',ok:d=>d.via==='f2'}]},
+mission:{intro:'2분 안에 해 보세요. 여기서 만든 폴더는 4차시에서 다시 써요!',scene:{},tasks:[
+ {id:'newf',t:'바탕화면에 새 폴더 만들기',on:'create',ok:d=>d.type==='folder'},
+ {id:'name',t:'폴더 이름을 내 이름으로 바꾸기',on:'rename',ok:d=>/^새 폴더/.test(d.old)&&!/^새 폴더/.test(d.name)&&F.n[d.id]&&F.n[d.id].type==='folder'},
+ {id:'drag',t:'그 폴더를 드래그해서 다른 자리로 옮기기',on:'icon-move',ok:d=>d.id===S.myFolder}]},
+quiz:[
+ {q:'프로그램을 실행하거나 파일을 열 때 쓰는 동작은?',o:['클릭','더블클릭','우클릭','휠'],a:1,w:'클릭은 고르기, 더블클릭은 열기예요.'},
+ {q:'우클릭을 하면 무엇이 나올까요?',o:['그 자리에서 할 수 있는 기능 목록(메뉴)','파일이 바로 지워진다','프로그램이 실행된다','화면이 커진다'],a:0,w:'우클릭 = 메뉴! 무엇을 할 수 있는지 모를 때 우클릭해 보세요.'},
+ {q:'폴더를 클릭한 뒤 이름을 바로 바꾸는 키는?',o:['F1','F2','F5','Esc'],a:1,w:'F2는 이름 바꾸기, F5는 새로 고침이에요.'},
+ {q:'아이콘을 다른 자리로 옮길 때 쓰는 동작은?',o:['더블클릭','드래그','휠','우클릭'],a:1,w:'마우스를 누른 채로 움직이는 드래그로 옮겨요.'}]},
+
+{id:'l3',no:3,s:'창',c:'#f2a900',y:1,title:'창 관리',sum:'창 옮기기·크기·분할, 작업표시줄, Alt+Tab',
+goals:['창을 옮기고 크기를 바꿀 수 있다.','최소화·최대화·닫기 단추와 작업표시줄을 쓸 수 있다.','창 분할과 창 전환 단축키를 쓸 수 있다.'],
+concept:`<section><h2>창의 부분과 이름</h2>
+<div class="flow"><div><h4 style="margin:0 0 6px">제목 표시줄</h4><p style="margin:0">창 맨 위 막대예요. 여기를 <b>드래그</b>하면 창이 움직여요. 두 번 클릭하면 최대화돼요.</p></div>
+<div><h4 style="margin:0 0 6px">모서리와 가장자리</h4><p style="margin:0">마우스 모양이 ↔ 로 바뀌는 곳을 드래그하면 창 크기가 바뀌어요.</p></div></div>
+<h3>오른쪽 위 단추 세 개</h3>
+<div class="cols"><div><h4><kbd>—</kbd> 최소화</h4><p>창이 작업표시줄로 내려가요. 꺼진 게 아니에요!</p></div><div><h4><kbd>□</kbd> 최대화</h4><p>창이 화면 가득 커져요. 한 번 더 누르면 원래대로.</p></div><div><h4><kbd>✕</kbd> 닫기</h4><p>프로그램을 끝내요. 단축키 ${kb('Alt+F4')}</p></div></div>
+<div class="demo"><b>선생님 시범</b>크롬 열기 → 제목 표시줄 드래그 → 모서리로 크기 조절 → 최소화 후 작업표시줄에서 다시 열기 → ${kb('Alt+F4')}로 닫기</div></section>
+<section><h2>창 분할과 전환 단축키</h2>
+<div class="scroll"><table class="kt"><thead><tr><th>단축키</th><th>하는 일</th><th>여기서 연습</th></tr></thead><tbody>
+<tr><td>${kb('⊞Win+←')}</td><td>창을 화면 왼쪽 절반에</td><td><span class="tag v">화면 키보드</span></td></tr>
+<tr><td>${kb('⊞Win+→')}</td><td>창을 화면 오른쪽 절반에</td><td><span class="tag v">화면 키보드</span></td></tr>
+<tr><td>${kb('⊞Win+↑')}</td><td>최대화</td><td><span class="tag v">화면 키보드</span></td></tr>
+<tr><td>${kb('⊞Win+↓')}</td><td>원래 크기 / 최소화</td><td><span class="tag v">화면 키보드</span></td></tr>
+<tr><td>${kb('Alt+Tab')}</td><td>열린 프로그램 사이를 빠르게 이동</td><td><span class="tag v">화면 키보드</span></td></tr>
+<tr><td>${kb('Alt+F4')}</td><td>지금 창 닫기</td><td><span class="tag v">화면 키보드</span></td></tr></tbody></table></div>
+<div class="warn"><b>꼭 읽어 주세요</b><br>⊞Win 키나 ${kb('Alt+F4')}를 진짜 키보드로 누르면, 이 웹페이지가 들어 있는 브라우저 창이 움직이거나 닫혀 버려요. 그래서 이 페이지에서는 <b>화면 키보드</b>로 연습하고, 수업 시간에 실제 컴퓨터로 한 번 더 해 봐요.</div>
+<p><b>검색하면서 보고서를 쓸 때</b> 인터넷 창은 왼쪽, 메모장은 오른쪽에 두면 정말 편해요.</p>
+<div class="demo"><b>선생님 시범</b>크롬 + 메모장 열기 → ${kb('⊞Win+←')}, ${kb('⊞Win+→')}로 좌우 분할 → ${kb('Alt+Tab')}으로 오가기</div></section>
+<section><h2>작업표시줄</h2><p>화면 맨 아래 막대예요. 실행 중인 프로그램 아래에는 작은 줄이 보여요. 아이콘을 누르면 그 창으로 바뀌고, 이미 앞에 있는 창이면 최소화돼요.</p></section>
+<div class="remember"><h3>오늘 기억할 것</h3>제목 표시줄 = 이동 · ${kb('⊞Win+←')} ${kb('⊞Win+→')} = 화면 나누기 · ${kb('Alt+Tab')} = 창 바꾸기 · ${kb('Alt+F4')} = 닫기</div>`,
+practice:{intro:'인터넷과 메모장 창이 열려 있어요. 창을 마음대로 다뤄 보세요.',scene:{open:['notepad','browser'],keys:true},tasks:[
+ {id:'mv',t:'제목 표시줄을 드래그해서 창 옮기기',on:'win-move'},
+ {id:'rz',t:'창 모서리를 드래그해서 크기 바꾸기',on:'win-resize'},
+ {id:'min',t:'— 단추로 최소화하기',on:'win-min',ok:d=>d.via==='btn'},
+ {id:'rest',t:'작업표시줄 아이콘을 눌러 다시 열기',on:'win-restore'},
+ {id:'max',t:'□ 단추로 최대화했다가 되돌리기',on:'win-unmax'},
+ {id:'snap',t:'화면 키보드로 ⊞Win + ← 또는 → (화면 반쪽에 붙이기)',on:'snap',ok:d=>d.via==='key'&&(d.dir==='left'||d.dir==='right')},
+ {id:'tab',t:'화면 키보드로 Alt + Tab (창 바꾸기)',on:'alttab'},
+ {id:'x',t:'✕ 단추로 창 닫기',on:'win-close',ok:d=>d.via==='btn'}]},
+mission:{intro:'노션 수업 미션 그대로! 1분 안에 해 보세요.',scene:{keys:true},tasks:[
+ {id:'b',t:'인터넷 실행하기',on:'open',ok:d=>d.app==='browser'},
+ {id:'n',t:'메모장 실행하기',on:'open',ok:d=>d.app==='notepad'},
+ {id:'split',t:'⊞Win + ←, ⊞Win + → 로 두 창을 좌우로 나란히',on:'snap',ok:()=>D.wins.some(w=>w.snap==='left'&&!w.min)&&D.wins.some(w=>w.snap==='right'&&!w.min)},
+ {id:'tab',t:'Alt + Tab 으로 창 전환',on:'alttab'},
+ {id:'f4',t:'Alt + F4 로 창 닫기',on:'altf4',ok:d=>!!d.app}]},
+quiz:[
+ {q:'창을 옮기려면 어디를 드래그해야 할까요?',o:['창 한가운데','제목 표시줄','작업표시줄','바탕화면'],a:1,w:'창 맨 위의 제목 표시줄을 끌어야 창이 움직여요.'},
+ {q:'— (최소화) 단추를 누른 창은 어디로 갔을까요?',o:['지워졌다','작업표시줄로 내려갔다','휴지통에 들어갔다','바탕화면 아이콘이 됐다'],a:1,w:'최소화는 끈 것이 아니에요. 작업표시줄 아이콘을 누르면 다시 나와요.'},
+ {q:'창을 화면 왼쪽 절반에 붙이는 단축키는?',o:['Alt + Tab','⊞Win + ←','Alt + F4','Ctrl + ←'],a:1,w:'⊞Win + ← 는 왼쪽, ⊞Win + → 는 오른쪽이에요.'},
+ {q:'열린 프로그램 사이를 빠르게 오가는 단축키는?',o:['Alt + Tab','Alt + F4','Ctrl + Z','⊞Win + ↓'],a:0,w:'Alt를 누른 채 Tab을 누를 때마다 다음 창으로 바뀌어요.'}]},
+
+{id:'l4',no:4,s:'단축키',c:'#00a05a',title:'핵심 단축키',sum:'복사·붙여넣기·잘라내기·실행 취소·전체 선택',
+goals:['복사와 이동의 차이를 말할 수 있다.','Ctrl+C, V, X로 파일을 복사하고 옮길 수 있다.','실수했을 때 Ctrl+Z로 되돌릴 수 있다.'],
+concept:`<section><h2>복사와 이동은 다르다</h2>
+<div class="flow"><div><h4 style="margin:0">복사 ${kb('Ctrl+C')} → ${kb('Ctrl+V')}</h4><p style="margin:6px 0 0;color:var(--sub)">원본은 그대로, 같은 것이 <b>하나 더</b> 생겨요.</p><div class="row"><span class="fbox">${SV.folder}내이름</span>→<span class="fbox">${SV.folder}내이름</span><span class="fbox">${SV.folder}내이름 - 복사본</span></div></div>
+<div><h4 style="margin:0">이동 ${kb('Ctrl+X')} → ${kb('Ctrl+V')}</h4><p style="margin:6px 0 0;color:var(--sub)">개수는 그대로, <b>위치만</b> 바뀌어요.</p><div class="row"><span class="fbox gone">${SV.folder}내이름</span>→<span class="fbox">${SV.folder}테스트 › 내이름</span></div></div></div>
+<p>같은 자리에 복사해서 붙여넣으면 이름 뒤에 <b>"- 복사본"</b>이 붙어요.</p>
+<div class="demo"><b>선생님 시범</b>2차시에 만든 내이름 폴더 클릭 → ${kb('Ctrl+C')} → ${kb('Ctrl+V')} → "복사본" 확인. 이어서 ${kb('Ctrl+X')} → 테스트 폴더 열기 → ${kb('Ctrl+V')}</div></section>
+<section><h2>실행 취소 ${kb('Ctrl+Z')}: 컴퓨터 꿀기능</h2>
+<p>실수했을 때 바로 앞 상태로 되돌려요. 폴더를 지웠어도, 잘못 옮겼어도, 이름을 잘못 바꿨어도 ${kb('Ctrl+Z')}!</p>
+<div class="warn"><b>실수하면 무조건 Ctrl+Z 먼저</b><br>처음부터 다시 하지 말고, 일단 ${kb('Ctrl+Z')}를 눌러 보세요.</div></section>
+<section><h2>전체 선택 ${kb('Ctrl+A')}</h2><p>폴더 안의 파일, 문서 안의 글자를 <b>모두</b> 선택해요. 글자에서도 똑같이 ${kb('Ctrl+C')} ${kb('Ctrl+V')} ${kb('Ctrl+Z')}가 통해요.</p></section>
+<section><h2>가장 많이 하는 실수</h2><div class="cols"><div><h4>마우스로만 복사하려 한다</h4><p>단축키가 훨씬 빨라요.</p></div><div><h4>이동과 복사를 헷갈린다</h4><p>X는 옮기기, C는 하나 더 만들기.</p></div><div><h4>실수하면 처음부터 다시 한다</h4><p>Ctrl+Z 한 번이면 돼요.</p></div></div></section>
+<div class="remember"><h3>오늘 기억할 것</h3>${kb('Ctrl+C')} 복사 · ${kb('Ctrl+V')} 붙여넣기 · ${kb('Ctrl+X')} 이동 · ${kb('Ctrl+Z')} 실행 취소 · ${kb('Ctrl+A')} 전체 선택</div>`,
+practice:{intro:'먼저 연습 화면을 한 번 클릭한 뒤 단축키를 누르세요. 2차시에 만든 내 폴더가 그대로 있어요.',scene:{my:true},tasks:[
+ {g:'파일과 폴더',id:'c',t:'내이름 폴더를 클릭하고 Ctrl+C (복사)',on:'copy'},
+ {id:'v',t:'Ctrl+V로 붙여넣기 → "- 복사본"이 생겨요',on:'paste',ok:d=>d.mode==='copy'},
+ {id:'test',t:'새 폴더를 하나 더 만들고 이름을 "테스트"로',on:'rename',ok:d=>/^테스트/.test(d.name)},
+ {id:'x',t:'옮길 폴더를 클릭하고 Ctrl+X (잘라내기)',on:'cut'},
+ {id:'mv',t:'테스트 폴더를 더블클릭해 들어가서 Ctrl+V',h:'열린 창 안 빈 곳을 한 번 클릭한 뒤 Ctrl+V',on:'paste',ok:d=>d.mode==='move'&&F.n[d.dest]&&/^테스트/.test(F.n[d.dest].name)},
+ {id:'del',t:'폴더 하나를 클릭하고 Delete 키로 지우기',on:'delete'},
+ {id:'z',t:'Ctrl+Z로 지운 폴더 되살리기',on:'undo',ok:d=>d.t==='delete'},
+ {id:'a',t:'Ctrl+A로 전체 선택하기',on:'selectall'},
+ {g:'글자에서도 똑같아요 (아래 글 상자)',id:'ta',t:'원문 상자에서 Ctrl+A → Ctrl+C',on:'text',ok:d=>d.k==='c'&&d.f==='t1'},
+ {id:'tv',t:'옮겨 쓰기 상자에 Ctrl+V',on:'text',ok:d=>d.k==='v'&&d.f==='t2'},
+ {id:'tz',t:'Ctrl+Z로 방금 붙여넣은 것 되돌리기',on:'text',ok:d=>d.k==='z'}],
+ extra:`<div class="txtlab"><h3>글자 연습 상자 · 글자에서도 단축키가 똑같이 통해요</h3><div><label for="t1">원문 상자</label><textarea id="t1">컴퓨터와 친해지는 가장 빠른 방법은 단축키를 손에 익히는 것이다.</textarea></div><div><label for="t2">옮겨 쓰기 상자</label><textarea id="t2" placeholder="여기에 Ctrl+V"></textarea></div></div>`},
+mission:{intro:'1분 미션! 순서는 자유예요. 실수해도 Ctrl+Z가 있어요.',scene:{my:true},tasks:[
+ {id:'n',t:'새 폴더 만들기',on:'create',ok:d=>d.type==='folder'},
+ {id:'c',t:'폴더 복사하기 (Ctrl+C → Ctrl+V)',on:'paste',ok:d=>d.mode==='copy'},
+ {id:'x',t:'다른 폴더 안으로 옮기기 (Ctrl+X → Ctrl+V)',on:'paste',ok:d=>d.mode==='move'},
+ {id:'z',t:'실수한 척하고 Ctrl+Z로 되돌리기',on:'undo'},
+ {id:'a',t:'Ctrl+A로 전체 선택',on:'selectall'}]},
+quiz:[
+ {q:'원본은 그대로 두고 같은 것을 하나 더 만드는 방법은?',o:['Ctrl+C → Ctrl+V','Ctrl+X → Ctrl+V','Ctrl+Z','Ctrl+A'],a:0,w:'C(복사)는 하나 더, X(잘라내기)는 옮기기예요.'},
+ {q:'파일의 위치만 바꾸고 싶어요. 어떻게 할까요?',o:['Ctrl+C → Ctrl+V','Ctrl+X → Ctrl+V','Ctrl+A','F2'],a:1,w:'잘라내기(Ctrl+X) 후 원하는 곳에 붙여넣기(Ctrl+V)!'},
+ {q:'폴더를 실수로 지웠어요. 가장 먼저 눌러 볼 키는?',o:['Ctrl+Z','Ctrl+X','Alt+F4','F5'],a:0,w:'실수하면 무조건 Ctrl+Z 먼저!'},
+ {q:'폴더 안 파일을 모두 선택하는 키는?',o:['Ctrl+A','Ctrl+S','Ctrl+V','Ctrl+C'],a:0,w:'A는 All(전부)의 A예요.'},
+ {q:'"내이름" 폴더를 같은 자리에 복사해서 붙여넣으면 새 폴더의 이름은?',o:['내이름 - 복사본','내이름 (덮어써짐)','내이름2','붙여넣을 수 없다'],a:0,w:'윈도우는 같은 이름이 있으면 뒤에 "- 복사본"을 붙여 줘요.'}]},
+
+{id:'l5',no:5,s:'인터넷',c:'#d6338a',title:'인터넷·캡처·다운로드',sum:'인터넷이 안 될 때 점검, F5, 화면 캡처, 내려받은 파일 찾기',
+goals:['인터넷이 안 될 때 순서대로 점검할 수 있다.','F5로 웹페이지를 새로 고칠 수 있다.','화면을 캡처하고, 내려받은 파일을 찾을 수 있다.'],
+concept:`<section><h2>인터넷이 안 될 때 확인 순서</h2>
+<ol class="steps"><li>작업표시줄 오른쪽 <b>와이파이 아이콘</b> 보기: 빗금이 있으면 연결이 끊긴 거예요</li><li><b>비행기 모드</b>가 켜져 있지 않은지 확인</li><li>Wi‑Fi를 켜고 <b>학교 와이파이</b>에 연결</li><li>웹페이지에서 ${kb('F5')} 새로 고침</li><li class="last">옆 친구 컴퓨터도 안 되면 학교 인터넷 문제예요. 선생님께 알리기</li></ol>
+<div class="demo"><b>선생님 시범</b>와이파이 아이콘 눌러 보기 → 비행기 모드 켜고 끄기 → 연결 후 ${kb('F5')}로 새로 고침</div></section>
+<section><h2>새로 고침 ${kb('F5')}</h2><p>웹페이지가 안 열리거나 이상하게 보일 때, 페이지를 처음부터 다시 불러와요. 인터넷을 다시 연결한 뒤에도 ${kb('F5')}를 눌러야 페이지가 다시 열려요. (참고: ${kb('F2')}는 이름 바꾸기!)</p></section>
+<section><h2>화면 캡처(스크린샷)</h2>
+<div class="scroll"><table class="kt"><thead><tr><th>키</th><th>무엇을 찍나</th><th>어디로 가나</th></tr></thead><tbody>
+<tr><td><kbd>PrtSc</kbd></td><td>화면 전체</td><td>클립보드 (붙여넣기로 사용)</td></tr>
+<tr><td>${kb('⊞Win+Shift+S')}</td><td>드래그로 고른 부분만</td><td>클립보드 + 사진 › 스크린샷 폴더</td></tr></tbody></table></div>
+<p>캡처한 그림은 ${kb('Ctrl+V')}로 보고서나 채팅에 바로 붙여넣을 수 있어요.</p></section>
+<section><h2>내려받은 파일은 어디에?</h2>
+<p>인터넷에서 내려받은 파일은 기본으로 <b>다운로드</b> 폴더에 저장돼요.</p>
+<div class="cols"><div><h4>찾는 방법 1</h4><p>내려받은 뒤 나오는 "폴더 열기" 누르기</p></div><div><h4>찾는 방법 2</h4><p>파일 탐색기 → 왼쪽의 <b>다운로드</b></p></div><div><h4>찾는 방법 3</h4><p>파일 탐색기 오른쪽 위 <b>검색</b>칸에 파일 이름 일부 입력</p></div></div>
+<p>찾은 파일은 4차시에 배운 ${kb('Ctrl+X')} → ${kb('Ctrl+V')}로 내 폴더에 옮겨 정리해요.</p></section>
+<div class="remember"><h3>오늘 기억할 것</h3>와이파이 아이콘 → 비행기 모드 → 연결 → ${kb('F5')} · 캡처 ${kb('⊞Win+Shift+S')} · 내려받은 파일은 다운로드 폴더</div>`,
+practice:{intro:'인터넷이 끊긴 컴퓨터예요. 순서대로 고치고, 파일을 내려받고, 화면을 캡처해 보세요.',scene:{open:['browser'],keys:true,my:true,net:{wifi:false,conn:false}},tasks:[
+ {g:'인터넷 고치기',id:'tray',t:'작업표시줄 오른쪽 와이파이 아이콘 누르기',on:'tray-open'},
+ {id:'conn',t:'Wi‑Fi 켜고 School-WiFi에 연결하기',on:'connect'},
+ {id:'f5',t:'인터넷 창을 클릭하고 F5로 새로 고침',h:'⟳ 단추도 같은 기능이에요',on:'refresh',ok:d=>d.ok},
+ {g:'내려받고 찾기',id:'dl',t:'알림장에서 가정통신문 내려받기',on:'download'},
+ {id:'nav',t:'파일 탐색기에서 다운로드 폴더 열기',on:'nav',ok:d=>d.folder==='downloads'},
+ {id:'open',t:'내려받은 파일을 더블클릭해서 열기',on:'open',ok:d=>d.ext==='pdf'},
+ {id:'srch',t:'탐색기 검색칸에 "통신" 입력해서 찾기',on:'search'},
+ {g:'화면 캡처',id:'prt',t:'화면 키보드 PrtSc로 화면 전체 캡처',on:'capture',ok:d=>d.kind==='full'},
+ {id:'snip',t:'⊞Win + Shift + S 로 원하는 부분만 캡처',h:'Win, Shift를 누르고 S → 화면을 드래그',on:'capture',ok:d=>d.kind==='area'},
+ {id:'pic',t:'파일 탐색기 사진 폴더에서 캡처 파일 확인',on:'nav',ok:d=>d.folder==='pictures'}]},
+mission:{intro:'친구 컴퓨터가 또 인터넷이 안 된대요! 고쳐 주고, 가정통신문을 내 폴더에 정리하세요.',scene:{open:['browser'],keys:true,my:true,net:{wifi:true,air:true,conn:false,glitch:true}},tasks:[
+ {id:'air',t:'원인 찾기: 비행기 모드 끄기',on:'airplane-off'},
+ {id:'conn',t:'School-WiFi에 다시 연결',on:'connect'},
+ {id:'f5',t:'F5로 페이지 다시 불러오기',on:'refresh',ok:d=>d.ok},
+ {id:'dl',t:'가정통신문 내려받기',on:'download'},
+ {id:'mv',t:'내려받은 파일을 내 폴더로 옮기기 (Ctrl+X → Ctrl+V)',on:'paste move-into',ok:d=>d.mode!=='copy'&&d.ids.some(id=>F.n[id]&&ext(F.n[id].name)==='pdf')&&F.n[d.dest]&&F.n[d.dest].type==='folder'},
+ {id:'snip',t:'⊞Win + Shift + S 로 정리된 화면 캡처',on:'capture',ok:d=>d.kind==='area'}]},
+quiz:[
+ {q:'웹페이지가 안 열릴 때 다시 불러오는 키는?',o:['F2','F5','F12','Esc'],a:1,w:'F5 = 새로 고침. F2는 이름 바꾸기예요.'},
+ {q:'화면에서 원하는 부분만 골라 캡처하는 키는?',o:['PrtSc','⊞Win + Shift + S','Ctrl + P','Alt + Tab'],a:1,w:'PrtSc는 화면 전체, ⊞Win + Shift + S는 고른 부분만 찍어요.'},
+ {q:'인터넷이 안 될 때 가장 먼저 확인할 것은?',o:['작업표시줄의 와이파이·비행기 모드 상태','전원 버튼 길게 누르기','모니터 밝기','키보드 연결'],a:0,w:'와이파이 아이콘부터 보세요. 비행기 모드가 켜져 있는 경우도 많아요.'},
+ {q:'인터넷에서 내려받은 파일은 기본으로 어디에 저장될까요?',o:['다운로드 폴더','휴지통','사진 폴더','문서 폴더'],a:0,w:'못 찾겠으면 탐색기 → 다운로드, 또는 검색칸을 쓰세요.'},
+ {q:'내 컴퓨터도, 옆 친구 컴퓨터도 모두 인터넷이 안 된다면?',o:['내 컴퓨터가 고장났다','학교 인터넷 문제일 수 있으니 선생님께 알린다','강제 종료한다','와이파이 비밀번호를 바꾼다'],a:1,w:'여러 대가 함께 안 되면 내 컴퓨터보다 공유기나 학교망 문제일 가능성이 커요.'}]}
+];
+const TABS=[['concept','개념·시범'],['practice','따라 하기'],['mission','미션'],['quiz','확인 문제']];
+
+/* ---------- progress ---------- */
+const kp=(L,tab)=>`${L.id}.${tab}.`;
+const cnt=(L,tab)=>{const p=kp(L,tab);return[L[tab].tasks.filter(t=>S.done[p+t.id]).length,L[tab].tasks.length]};
+const ci=L=>L&&L.y?'#1b2130':'#fff';
+const qn=L=>Object.keys(S.quiz[L.id]||{}).length;
+function stepDone(L,k){if(k==='concept')return!!(S.seen||{})[L.id];if(k==='quiz')return qn(L)===L.quiz.length;const[a,b]=cnt(L,k);return a===b}
+const href=(L,k)=>'#'+L.id+(k==='concept'?'':'-'+k);
+const nextLessonHash=L=>LES[L.no]?'#'+LES[L.no].id:'#home';
+function cardsOf(L){
+  if(L._cards)return L._cards;
+  const t=document.createElement('div');t.innerHTML=L.concept;const c=[{k:'intro'}];
+  for(const s of t.querySelectorAll('section')){const h=s.querySelector('h2');const head=h?h.textContent:'';if(h)h.remove();c.push({k:'concept',h:head,html:s.innerHTML})}
+  c.push({k:'practice'},{k:'mission'});
+  L.quiz.forEach((q,i)=>c.push({k:'quiz',i}));
+  const r=t.querySelector('.remember');c.push({k:'end',rem:r?r.innerHTML:''});
+  return L._cards=c;
+}
+const GROUPS=[['개념',k=>k==='intro'||k==='concept'],['따라 하기',k=>k==='practice'],['미션',k=>k==='mission'],['확인 문제',k=>k==='quiz'||k==='end']];
+const groupOf=c=>GROUPS.findIndex(g=>g[1](c.k));
+function renderSteps(){
+  const el=$('#gsteps');if(!el||!CUR.L)return;const L=CUR.L,cs=cardsOf(L),gi=groupOf(cs[CUR.i]),pi=cs.findIndex(c=>c.k==='practice');
+  const fill=[stepDone(L,'concept')?1:Math.min(1,CUR.i/pi),...['practice','mission'].map(k=>{const[a,b]=cnt(L,k);return a/b}),qn(L)/L.quiz.length];
+  el.innerHTML=GROUPS.map(([l],j)=>`<button type="button" class="gs${j===gi?' on':''}" data-g="${j}">${l}<i><b style="width:${Math.round(fill[j]*100)}%"></b></i></button>`).join('');
+}
+function renderMetro(){
+  const sel=$('#lsel');if(sel)sel.value=CUR&&CUR.L?CUR.L.id:'home';
+  renderSteps();
+  document.documentElement.style.setProperty('--hh',$('header.top').offsetHeight+'px');
+}
+
+/* ---------- page toast ---------- */
+let tTimer;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.add('hide'),2400)}
+
+/* ---------- emit / tasks ---------- */
+let CUR=null,timerIv=null;
+function emit(type,d={}){
+  if(!CUR||!CUR.L||!(CUR.tab==='practice'||CUR.tab==='mission'))return;
+  const L=CUR.L,set=L[CUR.tab],p=kp(L,CUR.tab);let hit=false;
+  for(const t of set.tasks){if(S.done[p+t.id])continue;if(t.on.split(' ').includes(type)&&(!t.ok||t.ok(d))){S.done[p+t.id]=Date.now();hit=t}}
+  if(CUR.tab==='mission'&&set.nofail===type&&!CUR.warned){CUR.warned=true;toast('미션 중에는 강제 종료 금지! 시스템 종료로 끄세요')}
+  if(!hit)return;
+  const[a,b]=cnt(L,CUR.tab);
+  if(CUR.tab==='mission'&&a===b&&CUR.t0){const el=Date.now()-CUR.t0;S.last=S.last||{};S.last[L.id]=el;if(!S.best[L.id]||el<S.best[L.id])S.best[L.id]=el;CUR.t0=null}
+  persist();renderPanel();renderMetro();
+  toast(a===b?(CUR.tab==='mission'?'미션 완료! 정말 잘했어요':'따라 하기 완료! 이제 미션에 도전해 보세요'):'✓ '+hit.t);
+}
+const fmt=ms=>{const s=Math.round(ms/1000);return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+function renderPanel(){
+  const box=$('#tbox');if(!box||!CUR.L)return;const L=CUR.L,tab=CUR.tab,set=L[tab],p=kp(L,tab);
+  const[a,b]=cnt(L,tab),first=set.tasks.find(t=>!S.done[p+t.id]),last=(S.last||{})[L.id],best=S.best[L.id];let n=0;
+  box.innerHTML=`<p class="gk">${tab==='practice'?'따라 하기':'미션'}</p><h2 class="gh">${tab==='practice'?'오른쪽 컴퓨터에서 따라 해 봐요':'미션에 도전!'}${tab==='mission'?`<span class="timer" id="timer">${a===b?fmt(last||0):'0:00'}</span>`:''}</h2><p class="lead2">${set.intro}</p>`+
+  `<div class="meter"><i style="width:${a/b*100}%"></i></div><div class="cnt"><span>${a} / ${b} 완료</span>${tab==='mission'&&best?`<span>최고 기록 ${fmt(best)}</span>`:''}</div>`+
+  (first?`<div class="now"><small>지금 할 일 · ${set.tasks.indexOf(first)+1}번</small><b>${first.t}</b>${first.h?`<span>${first.h}</span>`:''}</div>`
+        :`<div class="now done"><small>${tab==='mission'?'미션 성공!':'모두 해냈어요!'}</small><b>${tab==='mission'?`걸린 시간 ${fmt(last||0)}`:'아래 다음 › 을 눌러 미션으로 가요'}</b></div>`)+
+  `<ol class="tasks">${set.tasks.map(t=>{const ok=S.done[p+t.id];n++;return(t.g?`<li class="grp">${t.g}</li>`:'')+`<li class="${ok?'ok':''}${t===first?' cur':''}"><span class="dot">${ok?'✓':n}</span><b>${t.t}</b></li>`}).join('')}</ol>`+
+  `<div class="mrow"><button class="btn ghost" type="button" id="again">${tab==='mission'?'다시 도전':'처음부터 다시'}</button></div>`;
+  $('#again').onclick=()=>{set.tasks.forEach(t=>delete S.done[p+t.id]);persist();CUR.warned=false;setup(set.scene);CUR.t0=tab==='mission'?Date.now():null;renderPanel();renderSteps();sim.focus({preventScroll:true})};
+}
+
+/* ---------- pages ---------- */
+const app=$('#app'),park=$('#park');
+function parkSim(){if(sim.parentElement!==park)park.appendChild(sim)}
+function fitWork(){const w=$('.lesson');if(!w)return;const top=w.getBoundingClientRect().top+scrollY;w.style.height=Math.max(560,innerHeight-top-4)+'px'}
+function homePage(){
+  CUR={L:null,tab:'home',sim:true};parkSim();clearInterval(timerIv);
+  const done=LES.reduce((s,L)=>s+TABS.filter(([k])=>stepDone(L,k)).length,0),tot=LES.length*TABS.length;
+  let resume='#l1';outer:for(const L of LES)for(const[k]of TABS)if(!stepDone(L,k)){resume=href(L,k);break outer}
+  app.innerHTML=`<div class="wrap">
+  <section class="card hhero"><div><h1>PC 기초 실습실</h1><p>컴퓨터를 켜고 끄는 법부터 단축키까지, 화면 속 컴퓨터를 직접 눌러 보며 손에 익혀요.<br>왼쪽 카드를 한 장씩 넘기면서 오른쪽 컴퓨터로 바로 해 봐요.</p></div>
+  <div class="hstat"><div><div class="hnum"><b>${done}</b> / ${tot} 단계 완료</div><div class="meter" style="width:220px"><i style="width:${done/tot*100}%"></i></div></div><a class="btn" href="${done===tot?'#l1':resume}">${done?(done===tot?'처음부터 복습':'이어서 하기'):'1차시 시작하기'} →</a></div></section>
+  <div class="lgrid">${LES.map(L=>`<a class="lcard" href="#${L.id}" style="--lc:${L.c};--lci:${ci(L)}"><div class="lch"><span class="badge">${L.no}</span><span>${L.no}차시</span></div><h3>${L.title}</h3><p>${L.sum}</p><div class="lsteps">${TABS.map(([k,l])=>`<span class="${stepDone(L,k)?'ok':''}">${stepDone(L,k)?'✓ ':''}${l}</span>`).join('')}</div></a>`).join('')}</div>
+  <div class="hrow"><section class="card free"><div class="ch">자유 실습</div><p class="lead2">아무거나 마음껏 눌러 보세요. 아이콘 더블클릭, 우클릭, 시작 단추, 아래 화면 키보드가 모두 동작해요.</p><div id="slot"></div></section>
+  <aside class="side"><section class="card"><div class="ch">수업에서 이렇게 써 보세요</div><ol class="tips">
+  <li><span>1</span><div><b>선생님 시범</b><br>위의 <b>시범 모드</b>를 켜면 안내 카드 글씨가 커져요. 카드를 띄워 두고 실제 컴퓨터로 함께 보여 주세요.</div></li>
+  <li><span>2</span><div><b>학생 실습</b><br>카드를 넘기며 개념 → 따라 하기 → 미션 → 확인 문제. 해낸 동작은 저절로 체크되고 미션은 시간이 기록돼요.</div></li>
+  <li><span>3</span><div><b>다음 반을 위해</b><br>기록은 이 브라우저에만 남아요. 다른 반이 쓰기 전에 <b>내 기록 → 모두 지우기</b>.</div></li></ol></section>
+  <section class="card"><div class="ch">다음에 이어 붙이기 좋은 주제</div><div class="chips"><span>파일 탐색기와 경로</span><span>확장자 구별하기</span><span>메모리와 저장장치</span><span>블루투스·주변기기</span><span>비밀번호와 피싱</span><span>보고서 작성 요령</span></div></section></aside></div></div>`;
+  $('#slot').appendChild(sim);setup({keys:true});
+}
+function lessonPage(i,start){
+  const L=LES[i],cs=cardsOf(L);clearInterval(timerIv);parkSim();
+  CUR={L,i:0,scene:null,tab:null,sim:true};S.pos=S.pos||{};
+  let idx=start?cs.findIndex(c=>c.k===start):(S.pos[L.id]||0);if(idx<0||idx>=cs.length)idx=0;
+  if(start)history.replaceState(null,'','#'+L.id);
+  app.innerHTML=`<div class="wrap"><div class="lesson"><section class="guide" aria-label="안내 카드"><nav class="gsteps" id="gsteps" aria-label="단계"></nav><div class="gbody" id="gbody"></div><div class="gfoot"><button class="btn ghost" type="button" id="gprev">‹ 이전</button><span class="pos" id="gpos"></span><button class="btn" type="button" id="gnext">다음 ›</button></div></section><div class="wsim"><div id="slot"></div></div></div></div>`;
+  fitWork();$('#slot').appendChild(sim);
+  $('#gsteps').onclick=e=>{const b=e.target.closest('[data-g]');if(b)go(cs.findIndex(c=>groupOf(c)===+b.dataset.g))};
+  $('#gprev').onclick=()=>go(CUR.i-1);
+  $('#gnext').onclick=()=>{if(CUR.i<cs.length-1)go(CUR.i+1);else location.hash=nextLessonHash(L)};
+  timerIv=setInterval(()=>{const t=$('#timer');if(t&&CUR.t0)t.textContent=fmt(Date.now()-CUR.t0)},500);
+  go(idx,true);window.scrollTo({top:0});
+}
+function go(i,first){
+  const L=CUR.L,cs=cardsOf(L);if(i<0||i>=cs.length)return;
+  CUR.i=i;S.pos[L.id]=i;const c=cs[i];
+  if(groupOf(c)>0){S.seen=S.seen||{};S.seen[L.id]=1}
+  persist();
+  const want=c.k==='mission'?'mission':(c.k==='quiz'||c.k==='end')&&CUR.scene?CUR.scene:'practice';
+  if(CUR.scene!==want){CUR.scene=CUR.tab=want;CUR.warned=false;setup(L[want].scene);const[a,b]=cnt(L,want);CUR.t0=want==='mission'&&a<b?Date.now():null}
+  renderCard();renderMetro();
+  if(!first&&(c.k==='practice'||c.k==='mission'))sim.focus({preventScroll:true});
+}
+function renderCard(){
+  const L=CUR.L,cs=cardsOf(L),c=cs[CUR.i],gb=$('#gbody'),last=CUR.i===cs.length-1,nC=cs.filter(x=>x.k==='concept').length;
+  if(c.k==='intro')gb.innerHTML=`<div class="title"><span class="badge">${L.no}</span><div><p>${L.no}차시</p><h1>${L.title}</h1></div></div><div class="goalcard"><b>오늘 할 수 있게 되는 것</b><ul>${L.goals.map(g=>`<li>${g}</li>`).join('')}</ul></div><div class="howto"><b>이렇게 공부해요</b><ol><li>왼쪽 카드를 읽어요</li><li>오른쪽 컴퓨터에서 바로 해 봐요</li><li>다 했으면 아래 <b style="display:inline;margin:0">다음 ›</b></li></ol></div>`;
+  else if(c.k==='concept')gb.innerHTML=`<p class="gk">개념 ${cs.slice(0,CUR.i+1).filter(x=>x.k==='concept').length} / ${nC}</p><h2 class="gh">${c.h}</h2><div class="concept">${c.html}</div>`;
+  else if(c.k==='practice'||c.k==='mission')gb.innerHTML=`<div id="tbox"></div>${c.k==='practice'&&L.practice.extra?L.practice.extra:''}`;
+  else if(c.k==='quiz')gb.innerHTML=quizCard(L,c.i);
+  else gb.innerHTML=endCard(L);
+  gb.scrollTop=0;
+  if(c.k==='practice'||c.k==='mission'){renderPanel();$$('#t1,#t2').forEach(ta=>ta.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&/^[acvxz]$/.test(letter(e)))setTimeout(()=>emit('text',{k:letter(e),f:ta.id}),0)}))}
+  if(c.k==='concept'&&$('#warm'))initWarm();
+  if(c.k==='quiz'){const ans=S.quiz[L.id]||{};
+    $$('[data-o]',gb).forEach(b=>b.onclick=()=>{ans[c.i]=+b.dataset.o;S.quiz[L.id]=ans;persist();renderCard();renderSteps()});
+    const r=$('#qretry');if(r)r.onclick=()=>{delete ans[c.i];if(Object.keys(ans).length)S.quiz[L.id]=ans;else delete S.quiz[L.id];persist();renderCard();renderSteps()}}
+  $('#gpos').textContent=`${CUR.i+1} / ${cs.length}`;
+  $('#gprev').classList.toggle('hide',CUR.i===0);
+  const n=LES[L.no];$('#gnext').textContent=last?(n?`${n.no}차시로 →`:'처음 화면 →'):'다음 ›';
+}
+function quizCard(L,i){const q=L.quiz[i],a=(S.quiz[L.id]||{})[i];
+  return`<p class="gk">확인 문제 ${i+1} / ${L.quiz.length}</p><h2 class="gh">${q.q}</h2><div class="opts">${q.o.map((o,j)=>`<button type="button" data-o="${j}" class="${a!=null?(j===q.a?'right':j===a?'wrong':''):''}" ${a!=null?'disabled':''}>${o}</button>`).join('')}</div>`+
+  (a!=null?`<p class="why${a===q.a?'':' no'}"><b>${a===q.a?'정답!':'아쉬워요.'}</b> ${q.w}</p><div class="mrow"><button class="btn ghost" type="button" id="qretry">이 문제 다시 풀기</button></div>`:'')}
+function endCard(L){const[a,b]=cnt(L,'practice'),[c,d]=cnt(L,'mission'),q=S.quiz[L.id]||{},right=L.quiz.filter((x,i)=>q[i]===x.a).length,rem=cardsOf(L).find(x=>x.k==='end').rem;
+  return`<p class="gk">정리</p><h2 class="gh">${L.no}차시 끝!</h2><div class="stats"><div><small>따라 하기</small><b>${a}/${b}</b></div><div><small>${c===d?'미션 최고 기록':'미션'}</small><b>${c===d?fmt(S.best[L.id]||0):`${c}/${d}`}</b></div><div><small>확인 문제</small><b>${right}/${L.quiz.length}</b></div></div>${rem?`<div class="remember">${rem}</div>`:''}`}
+function initWarm(){
+  const ok=z=>$(`.wz[data-z="${z}"]`).classList.add('ok');
+  $('#wClick').onclick=e=>{e.currentTarget.classList.add('on');e.currentTarget.textContent='딸깍! 선택됐어요';ok('click')};
+  $('#wDbl').ondblclick=e=>{e.currentTarget.classList.toggle('on');e.currentTarget.textContent=e.currentTarget.classList.contains('on')?'불이 켜졌어요':'다시 두 번 눌러 켜기';ok('dbl')};
+  $('#wRight').oncontextmenu=e=>{e.preventDefault();const z=e.currentTarget.parentElement;$$('.wmenu',z).forEach(m=>m.remove());const m=document.createElement('div');m.className='wmenu';m.innerHTML='<div>열기</div><div>복사</div><div>이름 바꾸기</div>';const r=z.getBoundingClientRect();m.style.left=Math.min(e.clientX-r.left,r.width-110)+'px';m.style.top=(e.clientY-r.top)+'px';z.appendChild(m);setTimeout(()=>m.remove(),1800);ok('right')};
+  const ball=$('#wBall'),box=$('#wBox');let g=null;
+  ball.onpointerdown=e=>{g={sx:e.clientX-ball.offsetLeft,sy:e.clientY-ball.offsetTop};ball.setPointerCapture(e.pointerId)};
+  ball.onpointermove=e=>{if(!g)return;ball.style.left=Math.max(0,Math.min(box.clientWidth-30,e.clientX-g.sx))+'px';ball.style.top=Math.max(0,Math.min(box.clientHeight-30,e.clientY-g.sy))+'px'};
+  ball.onpointerup=()=>{g=null;if(ball.offsetLeft+15>box.clientWidth-66){ok('drag');ball.style.background='var(--c4)'}};
+  const li=$('#wList');li.onscroll=()=>{if(li.scrollTop+li.clientHeight>=li.scrollHeight-4)ok('wheel')};
+}
+
+/* ---------- records modal ---------- */
+const modal=$('#modal'),mbox=$('#mbox');
+function openRec(){
+  mbox.innerHTML=`<h2>내 기록</h2>${LES.map(L=>{const[a,b]=cnt(L,'practice'),[c,d]=cnt(L,'mission'),q=S.quiz[L.id],qs=q?L.quiz.filter((x,i)=>q[i]===x.a).length:null;
+    return`<div class="rec" style="--c:${L.c};--ci:${ci(L)}"><span class="badge">${L.no}</span><div><b>${L.title}</b><p>따라 하기 ${a}/${b} · 미션 ${c}/${d}${S.best[L.id]?` (최고 ${fmt(S.best[L.id])})`:''} · 확인 문제 ${qs==null?'아직':qs+'/'+L.quiz.length}</p></div></div>`}).join('')}
+  <div class="mrow"><button class="btn ghost" type="button" data-m="fs">연습 컴퓨터 파일만 처음처럼</button><button class="btn ghost" type="button" data-m="all" style="color:var(--c1)">모두 지우기</button><button class="btn" type="button" data-m="close">닫기</button></div><p class="caption" id="mmsg"></p>`;
+  modal.hidden=false;mbox.querySelector('[data-m=close]').focus();
+}
+modal.addEventListener('click',e=>{
+  if(e.target===modal){modal.hidden=true;return}
+  const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
+  if(m==='close'){modal.hidden=true;return}
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 지워져요';return}
+  if(m==='fs'){F=freshFS();S.fs=F;delete S.myFolder}
+  if(m==='all'){F=freshFS();S={done:{},best:{},quiz:{},fs:F,teacher:S.teacher}}
+  persist();modal.hidden=true;route();toast(m==='all'?'모든 기록을 지웠어요':'연습 컴퓨터 파일을 처음처럼 되돌렸어요');
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)modal.hidden=true});
+$('#recBtn').onclick=openRec;
+const demoBtn=$('#demoBtn');
+const setDemo=on=>{document.documentElement.classList.toggle('big',on);demoBtn.setAttribute('aria-pressed',on);S.teacher=on;persist();if(CUR)setTimeout(()=>{fitWork();if(CUR.sim){D.wins.forEach(geom);renderIcons()}renderMetro()},50)};
+demoBtn.onclick=()=>setDemo(!S.teacher);
+setDemo(!!S.teacher);
+
+/* ---------- router ---------- */
+function route(){
+  const h=location.hash.slice(1),m=/^l([1-5])(?:-(practice|mission|quiz))?$/.exec(h);
+  const L=m?LES[+m[1]-1]:null,rs=document.documentElement.style;
+  rs.setProperty('--c',L?L.c:'#2f6fed');rs.setProperty('--ci',ci(L));
+  if(m)lessonPage(+m[1]-1,m[2]||null);else homePage();
+  renderMetro();
+}
+{const s=$('#lsel');s.innerHTML='<option value="home">처음 화면 · 차시 고르기</option>'+LES.map(L=>`<option value="${L.id}">${L.no}차시 · ${L.title}</option>`).join('');s.onchange=()=>{location.hash=s.value==='home'?'#home':'#'+s.value}}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
