@@ -360,6 +360,12 @@ background:radial-gradient(120% 90% at 80% 10%,#6fb6ff 0,#2a73e8 38%,#0d3c98 75%
 .dlg p{margin:0 0 14px;font-size:14px}
 .dlg .row{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 .dlg button.alt{background:#fff;color:#10131a;border-color:#c7cfdb}
+.dlg .sf{display:grid;gap:4px;font-size:13px;margin-bottom:12px}
+.dlg #sname{font:15px var(--ff);padding:7px 9px;border:1.5px solid #c7cfdb;border-radius:6px;color:#10131a;background:#fff}
+.dlg #sname:focus{outline:none;border-color:#0a5cff}
+.dlg .sloc{display:flex;gap:14px;align-items:center;font-size:13px;margin-bottom:6px}
+.dlg .sloc label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.dlg .serr{min-height:18px;margin:0 0 8px;font-size:12.5px;color:#c41e17}
 .stoast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#10131aee;color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;z-index:999998;max-width:90%;text-align:center;transition:opacity .25s;pointer-events:none}
 .stoast.hide{opacity:0}
 .marq{position:absolute;border:1px solid #6fb6ff;background:#6fb6ff33;z-index:5;pointer-events:none}
@@ -614,7 +620,7 @@ function shutdown(kind){
   hidePops();
   if(hasWin('notepad')&&D.np.dirty&&D.np.text.trim()){
     ask('메모장','저장하지 않은 글이 있어요. 저장할까요? 저장하지 않으면 쓴 내용이 사라져요.',[['저장','save'],['저장 안 함','no'],['취소','cancel']],r=>{
-      if(r==='cancel')return;if(r==='save')npSave();doOff(kind,r==='no')});return}
+      if(r==='cancel')return;if(r==='save'){npSave(()=>doOff(kind,false));return}doOff(kind,true)});return}
   doOff(kind,false);
 }
 function forceOff(){
@@ -673,7 +679,7 @@ function focusW(w){w.z=++D.z;w.el.style.zIndex=w.z;D.wins.forEach(x=>x.el.classL
 function refocus(){const t=topWin();D.wins.forEach(x=>x.el.classList.toggle('focus',x===t));renderTaskbar()}
 function closeWin(w,via,force){
   if(w.app==='notepad'&&D.np.dirty&&D.np.text.trim()&&!force){
-    ask('메모장','저장하지 않은 글이 있어요. 저장할까요?',[['저장','save'],['저장 안 함','no'],['취소','cancel']],r=>{if(r==='cancel')return;if(r==='save')npSave();else D.np.dirty=false;closeWin(w,via,true)});return}
+    ask('메모장','저장하지 않은 글이 있어요. 저장할까요?',[['저장','save'],['저장 안 함','no'],['취소','cancel']],r=>{if(r==='cancel')return;if(r==='save'){npSave(()=>closeWin(w,via,true));return}D.np.dirty=false;closeWin(w,via,true)});return}
   w.el.remove();D.wins=D.wins.filter(x=>x!==w);if(w.app==='notepad')D.np={text:'',dirty:false,file:null};
   if(D.scope===w.id){D.scope='desktop';D.sel.clear();renderSel()}
   refocus();emit('win-close',{via,app:w.app});if(via==='altf4')emit('altf4',{app:w.app});
@@ -706,11 +712,33 @@ function buildBody(w){
 /* notepad */
 function npTitle(w){const f=F.n[D.np.file];setTitle(w,(D.np.dirty?'*':'')+(f?f.name:'제목 없음')+' - 메모장')}
 function loadNp(w,id){const x=F.n[id];if(!x)return;D.np={text:x.text||'',dirty:false,file:id};const ta=w.el.querySelector('.np');if(ta)ta.value=D.np.text;npTitle(w)}
-function npSave(){
-  let x=F.n[D.np.file];
-  if(!x||x.parent==='trash'){const id=newId();x=F.n[id]={id,name:uniqueName('docs','메모.txt'),type:'file',parent:'docs'};D.np.file=id;stoast(`문서 폴더에 "${x.name}"(으)로 저장했어요`)}
-  else stoast('저장했어요');
-  x.text=D.np.text;D.np.dirty=false;changed();emit('save');
+function npSaved(x,first){
+  x.text=D.np.text;D.np.dirty=false;changed();
+  const w=D.wins.find(v=>v.app==='notepad');if(w)npTitle(w);
+  emit('save',{id:x.id,where:x.parent,first});
+  stoast(first?`${SYS[x.parent]}에 "${x.name}"(으)로 저장했어요. 다시 켜도 그대로 남아 있어요`:`"${x.name}"에 저장했어요`,first?4200:2600);
+}
+function npSave(after){
+  const x=F.n[D.np.file];
+  if(x&&x.type==='file'&&x.parent!=='trash'){npSaved(x,false);if(after)after();return}
+  saveAs(after);
+}
+function saveAs(after){
+  dlg.innerHTML=`<h4>다른 이름으로 저장</h4><label class="sf"><span>파일 이름</span><input id="sname" type="text" value="오늘 할 일.txt" spellcheck="false" autocomplete="off"></label><div class="sloc"><span>저장할 곳</span><label><input type="radio" name="sloc" value="desktop" checked> 바탕 화면</label><label><input type="radio" name="sloc" value="docs"> 문서</label></div><p class="serr" id="serr"></p><div class="row"><button type="button" data-v="ok">저장</button><button type="button" data-v="cancel" class="alt">취소</button></div>`;
+  dlg.hidden=false;const inp=$('#sname',dlg);inp.focus();inp.setSelectionRange(0,inp.value.lastIndexOf('.'));
+  const done=ok=>{
+    if(!ok){dlg.hidden=true;sim.focus({preventScroll:true});return}
+    let name=inp.value.trim();const err=$('#serr',dlg);
+    if(!name){err.textContent='파일 이름을 적어 주세요';inp.focus();return}
+    if(/[\\/:*?"<>|]/.test(name)){err.textContent='\\ / : * ? " < > | 는 이름에 쓸 수 없어요';inp.focus();return}
+    if(!/\.txt$/i.test(name))name+='.txt';
+    const loc=$('input[name=sloc]:checked',dlg).value,id=newId();
+    const x=F.n[id]={id,name:uniqueName(loc,name),type:'file',parent:loc};
+    if(loc==='desktop')Object.assign(x,firstFree(id));
+    D.np.file=id;dlg.hidden=true;npSaved(x,true);if(after)after();
+  };
+  inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){e.preventDefault();done(false)}else $('#serr',dlg).textContent=''};
+  dlg.onclick=e=>{const b=e.target.closest('button[data-v]');if(b)done(b.dataset.v==='ok')};
 }
 /* browser */
 const online=()=>D.net.wifi&&!D.net.air&&D.net.conn;
@@ -1080,6 +1108,8 @@ concept:`<section><h2>켜기: 본체 버튼을 짧게 한 번</h2>
 <div class="demo"><b>선생님 시범</b>본체 전원 버튼 위치 보여 주기 → 짧게 한 번 누르기 → 바탕화면이 나올 때까지 기다리기</div></section>
 <section><h2>끄기: 시작 → 전원 → 시스템 종료</h2>
 <ol class="steps"><li>하던 작업을 저장해요 (${kb('Ctrl+S')})</li><li>작업표시줄의 <b>시작</b> 단추를 눌러요</li><li><b>전원</b> 단추를 눌러요</li><li><b>시스템 종료</b>를 골라요. 화면이 꺼질 때까지 기다리면 끝!</li></ol>
+<h3>저장한 글은 어디에 있을까?</h3>
+<p>메모장에서 처음 ${kb('Ctrl+S')}를 누르면 <b>파일 이름</b>과 <b>저장할 곳</b>(바탕 화면, 문서)을 정하는 창이 떠요. 저장한 글은 <b>파일</b>이 되어 그 자리에 남기 때문에, 컴퓨터를 껐다 켜도 파일을 더블클릭하면 다시 열 수 있어요. 한 번 저장한 뒤에는 ${kb('Ctrl+S')}만 누르면 같은 파일에 덮어써요.</p>
 <h3>전원 메뉴의 세 가지</h3>
 <div class="cols"><div><h4>절전</h4><p>잠깐 쉬기. 열어 둔 창이 그대로 남고, 전기는 조금만 써요.</p></div><div><h4>시스템 종료</h4><p>완전히 끄기. 수업이 끝나면 이것을 골라요.</p></div><div><h4>다시 시작</h4><p>껐다가 바로 켜기. 컴퓨터가 느리거나 이상할 때 써요.</p></div></div>
 <div class="demo"><b>선생님 시범</b>시작 → 전원 → 시스템 종료 순서를 천천히 보여 주기. 저장 안 한 메모장이 있으면 "저장할까요?"가 뜬다는 것도 함께 보여 주기</div></section>
@@ -1094,14 +1124,16 @@ practice:{intro:'오른쪽 본체 전원 버튼부터 눌러 보세요. 강제 �
  {id:'np',t:'메모장을 열고 아무 글이나 쓰기',h:'바탕화면의 메모장 아이콘을 더블클릭',on:'type'},
  {id:'force',t:'실험: 저장하지 말고 전원 버튼을 4초 동안 꾹 누르기',h:'빨간 테두리가 다 찰 때까지 누르고 있어요',on:'force-off',ok:d=>d.unsaved},
  {id:'lost',t:'다시 켜서 메모가 어떻게 됐는지 확인하기',on:'lost'},
- {id:'save',t:'메모장에 다시 쓰고 Ctrl+S로 저장하기',h:'메모장 글자 칸을 클릭한 채로 Ctrl+S',on:'save'},
+ {id:'save',t:'메모장에 다시 쓰고 Ctrl+S로 저장하기',h:'처음 저장할 때 파일 이름과 저장할 곳(바탕 화면)을 정해요',on:'save'},
  {id:'sleep',t:'시작 → 전원 → 절전, 화면을 클릭해 깨우기',on:'wake'},
- {id:'shut',t:'시작 → 전원 → 시스템 종료로 바르게 끄기',on:'shutdown',ok:d=>!d.lost}]},
-mission:{intro:'오늘 할 일 세 줄을 메모장에 쓰고, 저장한 뒤 바르게 끄세요. 강제 종료는 금지!',scene:{tower:true,power:false},tasks:[
+ {id:'shut',t:'시작 → 전원 → 시스템 종료로 바르게 끄기',on:'shutdown',ok:d=>!d.lost},
+ {id:'reopen',t:'다시 켜서 저장한 파일을 더블클릭해 글이 남아 있는지 확인하기',h:'바탕 화면에 저장했다면 바탕 화면에, 문서에 저장했다면 파일 탐색기 → 문서에 있어요',on:'open',ok:d=>d.ext==='txt'&&!!S.done['l1.practice.shut']}]},
+mission:{intro:'오늘 할 일 세 줄을 메모장에 쓰고, 저장한 뒤 바르게 끄세요. 다시 켜서 파일이 남아 있는지 확인하면 끝! 강제 종료는 금지!',scene:{tower:true,power:false},tasks:[
  {id:'on',t:'컴퓨터 켜기',on:'boot'},
  {id:'type',t:'메모장에 오늘 할 일 쓰기',on:'type'},
- {id:'save',t:'Ctrl+S로 저장하기',on:'save'},
- {id:'shut',t:'시스템 종료로 끄기 (저장 안 한 글 없이)',on:'shutdown',ok:d=>!d.lost}],nofail:'force-off'},
+ {id:'save',t:'Ctrl+S로 바탕 화면에 저장하기',on:'save'},
+ {id:'shut',t:'시스템 종료로 끄기 (저장 안 한 글 없이)',on:'shutdown',ok:d=>!d.lost},
+ {id:'check',t:'다시 켜서 저장한 파일 열어 보기',on:'open',ok:d=>d.ext==='txt'&&!!S.done['l1.mission.shut']}],nofail:'force-off'},
 quiz:[
  {q:'컴퓨터를 끌 때 가장 올바른 방법은?',o:['본체 전원 버튼을 길게 누른다','시작 → 전원 → 시스템 종료','모니터 전원만 끈다','멀티탭 스위치를 끈다'],a:1,w:'시스템 종료는 열린 프로그램과 파일을 먼저 정리한 다음 전원을 끕니다.'},
  {q:'강제 종료를 했을 때 생길 수 있는 일이 아닌 것은?',o:['저장하지 않은 작업이 사라진다','파일이 망가질 수 있다','컴퓨터가 더 빨라진다','업데이트 중이었다면 켜지지 않을 수 있다'],a:2,w:'강제 종료는 컴퓨터를 빠르게 만들지 않아요. 오히려 문제를 만들 수 있어요.'},
