@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{color-scheme:light;--ink:#1f2350;--sub:#5d6290;--mute:#9a9ec4;--line:#e7e8f6;--edge:#dcdef0;--soft:#f4f5fd;--page:#f5f6ff;--bg:#f5f6ff;--card:#fff;
---c1:#ff6b5b;--c2:#5b72f0;--c3:#f1c95a;--c4:#4fbf92;--c5:#9aa0e6;--blue:#5b72f0;--primary:#5b72f0;--coral:#ff6b5b;--c:#7fb5ea;--ct:#e1effd;--cd:#0c447c;--ci:#fff;
+--c1:#ff6b5b;--c2:#5b72f0;--c3:#f1c95a;--c4:#4fbf92;--c5:#9aa0e6;--blue:#5b72f0;--primary:#4c62e0;--coral:#ff6b5b;--c:#7fb5ea;--ct:#e1effd;--cd:#0c447c;--ci:#fff;
 --ff:"Pretendard","Pretendard Variable","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;--mono:"Pretendard","Malgun Gothic",sans-serif;
 --sh:0 18px 40px -26px #2a2f7a66;--sh2:0 10px 22px -14px #2a2f7a55}
 *{box-sizing:border-box;min-width:0}
@@ -26,7 +26,7 @@ kbd{display:inline-block;min-width:1.9em;padding:.02em .5em;border-radius:8px;ba
 .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--primary)}
 .btn.wide{width:100%}
 .btn.lg{min-height:54px;padding:0 26px;font-size:16.5px}
-:focus-visible{outline:3px solid #ffb4a8;outline-offset:2px}
+:focus-visible{outline:3px solid #d94a38;outline-offset:2px}
 svg.i{width:16px;height:16px;flex:none}
 .pill{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:999px;font:700 12.5px/1.6 var(--ff);background:#eef0fa;color:var(--sub);white-space:nowrap}
 .pill.go{background:var(--lct,var(--ct));color:var(--lcd,var(--cd))}
@@ -265,6 +265,9 @@ background:radial-gradient(120% 90% at 80% 10%,#6fb6ff 0,#2a73e8 38%,#0d3c98 75%
 .np{flex:1;border:0;resize:none;padding:10px 12px;font:15px/1.5 "Malgun Gothic","Consolas",monospace;outline:none;color:#10131a;background:#fff}
 .npmenu,.brbar,.exbar{display:flex;gap:4px;align-items:center;padding:4px 8px;border-bottom:1px solid #e3e7ee;font-size:13px;color:#4a5263;flex:none;background:#fbfcfe}
 .npmenu span{padding:2px 6px}
+.npmenu{white-space:nowrap;overflow:hidden}
+.npmenu button{border:0;background:none;padding:2px 6px;border-radius:6px;font:inherit;color:inherit;cursor:pointer}
+.npmenu button:hover{background:#e6eafd}
 .brbar button,.exbar button{width:30px;height:28px;border:0;border-radius:6px;background:transparent;font-size:16px;cursor:pointer;color:#10131a}
 .brbar button:hover,.exbar button:hover{background:#e3e9f3}
 .brbar button:disabled,.exbar button:disabled{opacity:.35;cursor:default}
@@ -629,6 +632,36 @@ body.wide .lesson{grid-template-columns:380px minmax(0,1fr)}
 .gh-keys .gtx{min-width:2ch;padding:4px 8px;border-radius:8px;background:#fff;color:#1f2350}
 .gh-path{position:absolute;inset:0;width:100%;height:100%}
 .gh-path path{fill:none;stroke:#ff6b5b;stroke-width:3;stroke-dasharray:7 7;stroke-linecap:round}
+.thelp{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#eef1ff;font-size:13.5px;line-height:1.5}
+.thelp small{display:block;font-weight:800;color:#3f55c9;font-size:13px}
+.thelp code{display:block;margin:6px 0 8px;padding:7px 10px;border-radius:9px;background:#fff;font:700 13.5px/1.5 var(--ff);word-break:break-all}
+.thelp p{margin:0;display:flex;flex-wrap:wrap;gap:5px}
+.thelp span{padding:2px 9px;border-radius:999px;background:#fff;color:var(--sub);font-weight:800;font-size:12.5px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.thelp span.ok{background:#e1f5ee;color:#0f5c44;box-shadow:none}
+.lcard .thelp{margin:14px 0 0;background:#fff}
+.lcard .thelp code{background:#f4f5fd}
+.tnote,.lmiss{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#fff1ee;color:#a8321f;font-weight:700;font-size:14px;line-height:1.5}
+.lmiss{margin:12px 0 0}
+.lcard.done~.lmiss{display:none}
+.mbox{position:relative}
+.mx{position:sticky;top:0;float:right;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:800 15px var(--ff);cursor:pointer;z-index:1}
+/* short screens (laptops, browser zoom 125%): keep the card and the practice computer in one view */
+@media (max-height:700px){
+ .lesson{margin-top:10px}
+ .wsim{padding:10px}
+ .gsteps{margin:10px 14px 0}
+ .gs{padding:6px 0}
+ .gbody{padding:12px 18px 14px}
+ .gbody h1{font-size:23px;margin:2px 0 8px}
+ .gbody .gh{font-size:21px;margin-bottom:8px}
+ .goalcard,.howto{padding:9px 14px;margin-bottom:8px;font-size:14px}
+ .rknote{margin-top:8px;padding:9px 12px;font-size:13.5px}
+ .lcard{padding:14px 16px}
+ .lcard .lt{font-size:20px;margin-top:8px}
+ .now{margin:10px 0 8px;padding:10px 14px}
+ .gfoot{padding:8px 14px}
+ .gfoot .btn{min-height:40px}
+}
 </style>
 </head>
 <body>
@@ -685,8 +718,12 @@ body.wide .lesson{grid-template-columns:380px minmax(0,1fr)}
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='pclab-v1';
+const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S.done=S.done||{};S.best=S.best||{};S.quiz=S.quiz||{};
+if(!isObj(S))S={};
+/* a damaged record must not stop a lesson from opening */
+['pos','seen','last'].forEach(k=>{if(k in S&&!isObj(S[k]))delete S[k]});
+['done','best','quiz'].forEach(k=>{if(!isObj(S[k]))S[k]={}});
 if(S.posv!==2){S.pos={};S.posv=2}
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
@@ -855,13 +892,13 @@ function boot(){
   if(D.H&&!(D.H.tap&&D.H.psu)){stoast('딸깍… 본체가 아무 반응이 없어요. 전기가 들어오고 있나요?',3400);emit('dead-press');return}
   D.busy=true;pwr.classList.add('on');
   off.className='offscr';off.innerHTML='<div><div class="spin"></div><p>시작하는 중…</p></div>';
-  setTimeout(()=>{D.busy=false;setPower(true);refresh();emit('boot');
+  D.powT=setTimeout(()=>{D.busy=false;setPower(true);refresh();emit('boot');
     if(D.lost){D.lost=false;stoast('강제로 꺼서, 저장하지 않은 메모가 모두 사라졌어요!',4200);emit('lost')}},1400);
 }
 function doOff(kind,lost){
   hidePops();closeAllWins();D.np={text:'',dirty:false,file:null};D.busy=true;
   off.className='offscr';off.innerHTML=`<div><div class="spin"></div><p>${kind==='restart'?'다시 시작하는 중…':'시스템 종료 중…'}</p></div>`;
-  setTimeout(()=>{D.busy=false;setPower(false);emit(kind,{lost});if(kind==='restart')boot()},1300);
+  D.powT=setTimeout(()=>{D.busy=false;setPower(false);emit(kind,{lost});if(kind==='restart')boot()},1300);
 }
 function shutdown(kind){
   hidePops();
@@ -939,7 +976,7 @@ function snapW(w,dir,via){w.min=false;w.max=false;w.snap=dir;geom(w);focusW(w);e
 function buildBody(w,o={}){
   const b=w.el.querySelector('.wb');
   if(w.app==='notepad'){
-    b.innerHTML='<div class="npmenu"><span>파일</span><span>편집</span><span>보기</span><span style="margin-left:auto">저장: Ctrl+S</span></div><textarea class="np" spellcheck="false" aria-label="메모장 글쓰기"></textarea>';
+    b.innerHTML='<div class="npmenu"><span>파일</span><span>편집</span><span>보기</span><button type="button" data-a="saveas">다른 이름으로 저장</button><span style="margin-left:auto">저장: Ctrl+S</span></div><textarea class="np" spellcheck="false" aria-label="메모장 글쓰기"></textarea>';
     const ta=b.querySelector('.np');ta.value=D.np.text;
     ta.addEventListener('input',()=>{D.np.text=ta.value;D.np.dirty=true;npTitle(w);emit('type',{text:ta.value})});
     ta.addEventListener('paste',()=>setTimeout(()=>emit('paste-text',{text:ta.value}),0));
@@ -987,7 +1024,9 @@ function saveAs(after){
     if(loc==='desktop')Object.assign(x,firstFree(id));
     D.np.file=id;dlg.hidden=true;npSaved(x,true);if(after)after();
   };
-  inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape'){e.preventDefault();done(false)}else $('#serr',dlg).textContent=''};
+  /* while Korean is still being composed, wait a moment: a second Enter may follow and must not act twice */
+  let later;
+  inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();clearTimeout(later);if(e.isComposing)later=setTimeout(()=>done(true),60);else done(true)}else if(e.key==='Escape'){e.preventDefault();done(false)}else $('#serr',dlg).textContent=''};
   dlg.onclick=e=>{const b=e.target.closest('button[data-v]');if(b)done(b.dataset.v==='ok')};
 }
 /* browser */
@@ -998,18 +1037,18 @@ const MAILS=[
  {id:'m2',from:'학교 계정 관리팀 <admin@schoo1-help.example>',sub:'[긴급] 1시간 안에 확인하지 않으면 계정이 정지됩니다',body:'계정에 문제가 생겼습니다. 1시간 안에 아래 주소에서 아이디와 비밀번호를 다시 입력하지 않으면 계정이 영구 정지됩니다.',link:['http://schoo1-login.example/verify','지금 확인하기','fake'],phish:true,why:'급하게 재촉하고, 주소가 school이 아니라 schoo1(숫자 1)이에요.'},
  {id:'m3',from:'행운 이벤트 <event@lucky-gift.example>',sub:'축하합니다! 최신 휴대폰에 당첨되셨습니다',body:'첨부한 파일을 열고 이름, 전화번호, 비밀번호를 적어 보내 주세요. 오늘까지만 받습니다!',attach:'당첨확인.exe',phish:true,why:'응모한 적 없는 당첨, 모르는 프로그램(.exe) 첨부, 비밀번호를 달라고 해요.'},
  {id:'m4',from:'학교 도서관 <library@school.example>',sub:'빌린 책 반납일이 3일 남았어요',body:'「아몬드」 반납일이 금요일이에요. 도서관 누리집에서 대출 기간을 늘릴 수 있어요.',link:['https://library.school.example','도서관 누리집','lib'],phish:false}];
-const pwScore=v=>{const k=[/[a-z]/,/[A-Z]/,/[0-9]/,/[^A-Za-z0-9]/].filter(r=>r.test(v)).length;if(!v)return[0,'',''];if(/1234|abcd|qwer|password|0000|1111/i.test(v)||v.length<8)return[1,'약함','너무 짧거나 누구나 떠올리는 글자예요'];if(v.length>=12&&k>=3)return[3,'강함','길고 여러 종류가 섞여 있어요'];return[2,'보통','12자 넘게, 대문자·숫자·기호를 섞어 보세요']};
+const pwScore=v=>{const k=[/[a-z]/,/[A-Z]/,/[0-9]/,/[^A-Za-z0-9]/].filter(r=>r.test(v)).length;if(!v)return[0,'',''];if(/1234|abcd|qwer|password|0000|1111/i.test(v)||v.length<8)return[1,'약함','너무 짧거나 누구나 떠올리는 글자예요'];if(v.length>=12&&k>=3)return[3,'강함','길고 여러 종류가 섞여 있어요'];return[2,'보통','12자 이상으로, 대문자·소문자·숫자·기호 중 세 가지 이상을 섞어 보세요']};
 const SITES={
  notice:{t:'우리 학교 알림장',u:'https://school.example/알림장',bm:'📋 알림장',html:()=>`<h3>우리 학교 알림장</h3>${D.news===2?'<div class="notice"><b>★ 새 글</b> 겨울방학 과제 안내 (방금 올라옴)</div>':''}<div class="notice">12월 셋째 주 방과후 수업 안내</div><div class="notice">겨울방학 도서관 운영 시간</div><div class="notice">컴퓨터실 이용 규칙 다시 보기</div><div class="dlcard">${fileSvg('#e5484d','PDF')}<div style="flex:1"><b>가정통신문.pdf</b><br><small>245KB · 예시 파일</small></div><button type="button" data-a="dl">내려받기</button></div>`},
  mail:{t:'우리 학교 메일',u:'https://mail.school.example',bm:'✉ 학교 메일',html:w=>{const m=MAILS.find(x=>x.id===w.mid);
    if(!m)return`<h3>받은 편지함</h3><p class="mfrom">메일을 하나씩 열어 보고 피싱인지 안전한지 골라요. 링크는 누르기 전에 마우스를 올려 아래 주소부터!</p><div class="mlist">${MAILS.map(x=>`<div class="mrow2${D.mailJ[x.id]!=null?' done':''}" data-a="mail" data-mid="${x.id}"><span>${D.mailJ[x.id]!=null?'✓':'✉'}</span><span><b>${esc(x.sub)}</b><br><small>${esc(x.from)}</small></span></div>`).join('')}</div>`;
    return`<p class="mfrom"><a data-a="go" data-go="mail" style="cursor:pointer">← 받은 편지함</a></p><h3>${esc(m.sub)}</h3><p class="mfrom">보낸 사람: ${esc(m.from)}</p><div class="mbody">${esc(m.body)}${m.link?`<p style="margin:8px 0 0"><a data-a="go" data-go="${m.link[2]}" data-href="${m.link[0]}" data-bad="${m.phish?1:''}">${m.link[1]}</a></p>`:''}${m.attach?`<p style="margin:8px 0 0">📎 <a data-a="attach" data-href="첨부 파일: ${m.attach} (프로그램)" data-bad="1">${m.attach}</a></p>`:''}</div><div class="mjudge"><button type="button" data-a="judge" data-v="1" class="alt">🚩 피싱 신고</button><button type="button" data-a="judge" data-v="0">안전한 메일</button></div>`}},
  learn:{t:'우리 학교 학습터',u:'https://learn.school.example',bm:'📚 학습터',html:()=>D.login?`<h3>우리 학교 학습터</h3><p>🙂 <b>${esc(D.cred.id)}</b> 님이 로그인되어 있어요.</p><div class="mjudge"><button type="button" data-a="go" data-go="pw">비밀번호 바꾸기</button><button type="button" data-a="logout" class="alt">로그아웃</button></div>`
-   :`<h3 style="text-align:center">우리 학교 학습터</h3><div class="lform"><label>아이디<input id="lid" autocomplete="off" spellcheck="false"></label><label>비밀번호<span class="row"><input id="lpw" type="password" autocomplete="off"><button type="button" class="eye" data-a="eye" data-t="lpw">보기</button></span></label><div class="capsw" id="capsw"></div><button type="button" data-a="login">로그인</button></div>`,
+   :`<h3 style="text-align:center">우리 학교 학습터</h3><p class="mfrom">⚠ 연습이에요. 진짜 비밀번호는 쓰지 마세요.</p><div class="lform"><label>아이디<input id="lid" autocomplete="off" spellcheck="false"></label><label>비밀번호<span class="row"><input id="lpw" type="password" autocomplete="off"><button type="button" class="eye" data-a="eye" data-t="lpw">보기</button></span></label><div class="capsw" id="capsw"></div><button type="button" data-a="login">로그인</button></div>`,
    init:(w,p)=>{const i=$('#lid',p),pw=$('#lpw',p);if(!i)return;const up=()=>emit('login-type',{id:i.value,pw:pw.value});[i,pw].forEach(x=>{x.addEventListener('input',up);x.addEventListener('keydown',e=>{capsCheck(e);if(e.key==='Enter')doLogin(w)});x.addEventListener('keyup',capsCheck)})}},
  pw:{t:'비밀번호 바꾸기',u:'https://learn.school.example/비밀번호',bm:'🔑 비밀번호',html:()=>`<h3>비밀번호 바꾸기</h3><p class="mfrom">⚠ 연습이에요. 진짜 비밀번호는 쓰지 마세요.</p><div class="pwbox"><span class="row" style="display:flex;gap:6px"><input id="npw" type="password" autocomplete="off" aria-label="새 비밀번호"><button type="button" class="eye" data-a="eye" data-t="npw">보기</button></span><div class="pwbar"><i id="pwbar"></i></div><div class="mfrom" id="pwmsg">새 비밀번호를 써 보세요</div><div class="capsw" id="capsw"></div><button type="button" data-a="pwset">바꾸기</button></div>`,
    init:(w,p)=>{const i=$('#npw',p);i.addEventListener('input',()=>{const[s,l,m]=pwScore(i.value);const b=$('#pwbar',p);b.style.width=s*33.4+'%';b.style.background=['#eef0fa','#ff6b5b','#f1c95a','#4fbf92'][s];$('#pwmsg',p).textContent=l?`${l} · ${m}`:'새 비밀번호를 써 보세요'});i.addEventListener('keydown',capsCheck);i.addEventListener('keyup',capsCheck)}},
- fake:{t:'우리 학교 계정 확인',u:'http://schoo1-login.example/verify',bad:true,html:()=>`<h3 style="text-align:center">우리 학교 계정 확인</h3><div class="lform"><label>아이디<input autocomplete="off"></label><label>비밀번호<input type="password" autocomplete="off"></label><button type="button" data-a="fakelogin">확인</button></div>`},
+ fake:{t:'우리 학교 계정 확인',u:'http://schoo1-login.example/verify',bad:true,html:()=>`<h3 style="text-align:center">우리 학교 계정 확인</h3><p class="mfrom">⚠ 연습이에요. 진짜 비밀번호는 쓰지 마세요.</p><div class="lform"><label>아이디<input autocomplete="off"></label><label>비밀번호<input type="password" autocomplete="off"></label><button type="button" data-a="fakelogin">확인</button></div>`},
  caught:{t:'가짜 페이지',u:'http://schoo1-login.example/verify',bad:true,html:()=>`<div class="err">${SV.broken}<b>가짜 페이지였어요!</b>주소창을 보세요: <b style="display:inline">schoo1</b>-login.example<br>school이 아니라 schoo1(숫자 1)이에요. 진짜였다면 비밀번호를 빼앗겼을 거예요.<br>이럴 땐 바로 비밀번호를 바꾸고 선생님께 알려요.</div>`},
  lib:{t:'학교 도서관',u:'https://library.school.example',html:()=>`<h3>학교 도서관</h3><div class="notice">「아몬드」 반납일: 금요일</div><div class="notice">대출 기간 늘리기는 로그인한 뒤에 할 수 있어요.</div>`},
  wiki:{t:'한글 - 모두의 백과',u:'https://wiki.example/한글',bm:'📖 모두의 백과',html:()=>`<div class="article"><h3>한글</h3><p class="src">모두의 백과 · 연습용 예시 자료</p><p>훈민정음은 조선의 세종이 1443년에 만들고 1446년에 널리 알린 글자이다.</p><p>훈민정음은 ‘백성을 가르치는 바른 소리’라는 뜻이다.</p><p>오늘날 한글은 자음 14자와 모음 10자를 기본으로 쓴다.</p><p>10월 9일 한글날은 훈민정음을 널리 알린 것을 기념하는 날이다.</p></div>`}};
@@ -1020,7 +1059,7 @@ function renderBr(w){
   w.el.querySelectorAll('.bmarks button').forEach(b=>b.classList.toggle('on',b.dataset.go===w.site));
   const bs=w.el.querySelector('.brstat');bs.innerHTML='';bs.classList.remove('bad');
   if(w.page==='loading'){p.innerHTML='<div class="err"><div class="spin"></div>불러오는 중…</div>';return}
-  if(w.page==='offline'){p.innerHTML=`<div class="err">${SV.offline}<b>인터넷에 연결되어 있지 않아요</b>${D.net.wired?'이 컴퓨터는 랜선으로 연결돼요.<br>본체 뒤 랜선이 꽂혀 있는지 확인해 보세요.':'작업표시줄 오른쪽의 와이파이 아이콘과<br>비행기 모드를 확인해 보세요.'}</div>`;return}
+  if(w.page==='offline'){p.innerHTML=`<div class="err">${SV.offline}<b>인터넷에 연결되어 있지 않아요</b>${D.net.wired?'이 컴퓨터는 랜선으로 연결돼요.<br>본체 뒤 랜선이 꽂혀 있는지 확인해 보세요.':'작업 표시줄 오른쪽의 와이파이 아이콘과<br>비행기 모드를 확인해 보세요.'}</div>`;return}
   if(w.page==='error'){p.innerHTML=`<div class="err">${SV.broken}<b>페이지를 표시할 수 없어요</b>잠깐 문제가 생겼어요. 새로 고침(F5)을 눌러 다시 불러오세요.</div>`;return}
   p.innerHTML=st.html(w);p.scrollTop=0;if(st.init)st.init(w,p);
 }
@@ -1034,13 +1073,13 @@ function brClick(w,e){if(w.app!=='browser')return;const a=e.target.closest('[dat
   if(k==='mail')brGo(w,'mail',a.dataset.mid);
   if(k==='attach'){stoast('모르는 첨부 파일은 열지 않아요! 특히 .exe는 프로그램이에요',3600);emit('attach')}
   if(k==='judge'){const m=MAILS.find(x=>x.id===w.mid);if(!m)return;const said=a.dataset.v==='1',ok=said===m.phish;D.mailJ[m.id]=ok;emit('mail-judge',{id:m.id,phish:m.phish,said,ok});
-    stoast(ok?(m.phish?'맞아요, 피싱이에요! '+m.why:'맞아요, 학교에서 보낸 안전한 메일이에요'):(m.phish?'다시 보세요. '+m.why:'이 메일은 안전해요. 보낸 주소가 school.example이에요'),4600);w.mid=null;renderBr(w)}
+    stoast(ok?(m.phish?'맞아요, 피싱이에요! '+m.why:'맞아요, 학교에서 보낸 안전한 메일이에요'):(m.phish?'다시 보세요. '+m.why:'이 메일은 안전해요. 보낸 주소와 링크 주소가 학교 주소(school.example)이고, 비밀번호를 달라고 하지 않아요'),4600);w.mid=null;renderBr(w)}
   if(k==='fakelogin'){w.site='caught';renderBr(w);emit('phish-fail')}
   if(k==='login')doLogin(w);
   if(k==='logout'){D.login=false;renderBr(w);emit('logout');stoast('로그아웃했어요. 다음 사람이 내 계정을 쓸 수 없어요')}
   if(k==='eye'){const i=$('#'+a.dataset.t,p);if(i){i.type=i.type==='password'?'text':'password';a.textContent=i.type==='password'?'보기':'숨기기';emit('pw-eye')}}
   if(k==='pwset'){if(!D.login){stoast('먼저 로그인해야 비밀번호를 바꿀 수 있어요');return}const v=$('#npw',p).value,[s]=pwScore(v);emit('pw-set',{strong:s===3});
-    if(s<3){stoast('조금 더 길게(12자 넘게), 대문자·숫자·기호를 섞어 보세요',3400);return}
+    if(s<3){stoast('12자 이상으로 길게, 대문자·소문자·숫자·기호 중 세 가지 이상을 섞어 보세요',3800);return}
     ask('비밀번호 저장','이 컴퓨터에 비밀번호를 저장할까요?',[['저장 안 함','no'],['저장','yes']],r=>{emit('pw-save',{save:r==='yes'});stoast(r==='yes'?'여럿이 쓰는 컴퓨터에 저장하면 다음 사람이 내 계정에 들어갈 수 있어요!':'잘했어요. 여럿이 쓰는 컴퓨터에는 저장하지 않아요',3800);w.site='learn';renderBr(w)})}
 }
 wL.addEventListener('pointerover',e=>{const l=e.target.closest('[data-href]');if(!l)return;const we=l.closest('.win'),bs=we&&we.querySelector('.brstat');if(!bs)return;bs.innerHTML='<b>'+esc(l.dataset.href)+'</b>';bs.classList.toggle('bad',!!l.dataset.bad);emit('hover-link',{bad:!!l.dataset.bad,href:l.dataset.href})});
@@ -1195,7 +1234,8 @@ function mountRename(){
   const nm=area&&area.querySelector(`[data-id="${r.id}"] .nm`);if(!nm){D.ren=null;return}
   const ta=document.createElement('textarea');ta.className='rn';ta.rows=2;ta.spellcheck=false;r.ext=(!D.showExt&&F.n[r.id].type==='file'&&ext(F.n[r.id].name))?'.'+ext(F.n[r.id].name):'';ta.value=r.ext?F.n[r.id].name.slice(0,-r.ext.length):F.n[r.id].name;ta.setAttribute('aria-label','새 이름');
   nm.replaceWith(ta);ta.focus();const dot=ta.value.lastIndexOf('.');ta.setSelectionRange(0,F.n[r.id].type==='file'&&dot>0?dot:ta.value.length);
-  ta.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();commitRename(true)}else if(e.key==='Escape'){e.preventDefault();D.ren=null;refresh();sim.focus({preventScroll:true})}});
+  let later;
+  ta.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();clearTimeout(later);if(e.isComposing)later=setTimeout(()=>commitRename(true),60);else commitRename(true)}else if(e.key==='Escape'){e.preventDefault();D.ren=null;refresh();sim.focus({preventScroll:true})}});
   ta.addEventListener('pointerdown',e=>e.stopPropagation());
   ta.addEventListener('blur',()=>commitRename(false));
 }
@@ -1346,6 +1386,7 @@ wL.addEventListener('click',e=>{
   if(k==='up'){const p=F.n[w.folder].parent;if(p&&p!=='root')navTo(w,p,'up')}
   if(k==='ext'){D.showExt=!D.showExt;refresh();emit('ext-show',{on:D.showExt});stoast(D.showExt?'이제 파일 이름 끝에 확장자(.jpg, .pdf …)가 보여요':'확장자를 숨겼어요')}
   if(k==='eject')ejectUsb();
+  if(k==='saveas')saveAs();
   brClick(w,e);
 });
 
@@ -1357,15 +1398,19 @@ let lockOn=false,metaDown=false,metaUsed=false,realAt=0,leftByKey=false;
 const keysLocked=()=>lockOn&&!!document.fullscreenElement;
 const RK=new Set(['l3','l4','l11']); /* shortcut lessons: start with real keys on */
 const needRK=()=>CAN_LOCK&&CUR&&CUR.L&&RK.has(CUR.L.id)&&!keysLocked();
+const startLabel=()=>needRK()?'⛶ 진짜 키로 연습 시작':'▶ 시작하기';
 function rkSync(){const on=keysLocked(),bar=$('#rkbar');if(bar&&bar.hidden===on){bar.hidden=!on;if(typeof fitWork==='function')setTimeout(fitWork,30)}
+  const nx=$('#gnext');if(nx&&CUR&&CUR.L&&CUR.i===0)nx.textContent=startLabel();
   const off=$('#rkoff');if(off){const c=CUR&&CUR.L?cardsOf(CUR.L)[CUR.i]:null;off.hidden=!(needRK()&&c&&c.k!=='intro'&&c.k!=='end')}}
-function renderVK(){vk.innerHTML='<b>화면 키보드</b>'+[...VK,...D.vkx.map(k=>[k])].map(([k,m])=>`<button type="button" class="${m||''}${D.mods.has(k)?' held':''}" data-k="${k}">${k==='Win'?'⊞ Win':k}</button>`).join('')+
+function renderVK(){vk.innerHTML='<b>화면 키보드</b>'+(D.vkset||[...VK,...D.vkx.map(k=>[k])]).map(([k,m])=>`<button type="button" class="${m||''}${D.mods.has(k)?' held':''}" data-k="${k}">${k==='Win'?'⊞ Win':k}</button>`).join('')+
   (CAN_LOCK?`<button type="button" class="vkfull${keysLocked()?' on':''}" data-full>${keysLocked()?'✅ 진짜 키 연습 중<small>Esc 꾹: 나가기</small>':'⛶ 진짜 키로 연습'}</button>`:'')+
-  `<span class="vk-out" id="vkout">${keysLocked()?'진짜 키보드로 눌러 보세요':CAN_LOCK?'⚠ 진짜 Win·Alt 키는 ⛶ 단추를 누른 뒤에':'⚠ Win·Alt 조합은 여기서만 눌러요'}</span>`}
-async function toggleLock(){
+  `<span class="vk-out" id="vkout">${keysLocked()?'진짜 키보드로 눌러 보세요':D.vkset?'Ctrl을 누른 다음 글자를 눌러요':CAN_LOCK?'⚠ 진짜 Win·Alt 키는 ⛶ 단추를 누른 뒤에':'⚠ Win·Alt 조합은 여기서만 눌러요'}</span>`}
+let locking=null; /* two quick presses share one request: a second lock() would make the first one fail */
+function toggleLock(){return locking||(locking=lockToggle().finally(()=>{locking=null}))}
+async function lockToggle(){
   if(keysLocked()){document.exitFullscreen();return}
-  try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});await navigator.keyboard.lock();lockOn=true;toast('이제 진짜 ⊞Win·Alt 키도 연습 화면이 받아요. 나갈 때는 Esc를 꾹 누르세요')}
-  catch(err){lockOn=false;if(document.fullscreenElement)document.exitFullscreen();toast('이 브라우저에서는 진짜 Win·Alt 키를 받을 수 없어요. 화면 키보드로 연습해요')}
+  try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});await navigator.keyboard.lock();lockOn=true;D.lockDenied=false;if(D.vkset){D.vkset=null;vk.hidden=!D.vkKeys}toast('이제 진짜 ⊞Win·Alt 키도 연습 화면이 받아요. 나갈 때는 Esc를 꾹 누르세요')}
+  catch(err){lockOn=false;if(document.fullscreenElement)document.exitFullscreen();D.lockDenied=true;if(D.vkAlt){D.vkset=D.vkAlt;vk.hidden=false}toast(D.vkAlt?'전체 화면을 켤 수 없어요. Ctrl 단축키는 진짜 키보드로 그대로 되고, 화면 키보드로도 돼요':'이 브라우저에서는 진짜 Win·Alt 키를 받을 수 없어요. 화면 키보드로 연습해요',4200)}
   if(!vk.hidden)renderVK();rkSync();sim.focus({preventScroll:true});
 }
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&lockOn){lockOn=false;try{navigator.keyboard.unlock()}catch(e){}}if(!vk.hidden)renderVK();rkSync();setTimeout(()=>{if(typeof fitWork==='function')fitWork();if(CUR&&CUR.sim){D.wins.forEach(geom);renderIcons()}},80)});
@@ -1395,12 +1440,14 @@ function lockScreen(){hidePops();D.locked=true;off.className='offscr lockscr';co
 vk.addEventListener('click',e=>{
   if(e.target.closest('[data-full]')){toggleLock();return}
   const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
-  if(['Win','Shift','Alt'].includes(k)){D.mods.has(k)?D.mods.delete(k):D.mods.add(k);renderVK();return}
-  const combo=[...['Win','Alt','Shift'].filter(m=>D.mods.has(m)),k].join('+');D.mods.clear();renderVK();
+  if(['Ctrl','Win','Shift','Alt'].includes(k)){D.mods.has(k)?D.mods.delete(k):D.mods.add(k);renderVK();return}
+  const combo=[...['Ctrl','Win','Alt','Shift'].filter(m=>D.mods.has(m)),k].join('+');D.mods.clear();renderVK();
   {const o=$('#vkout');o.textContent=combo.replace(/\+/g,' + ')+' 눌렀어요';o.classList.add('hit')}combo_(combo);
 });
 function combo_(c){
   if(!D.power){stoast('컴퓨터가 꺼져 있어요');return}
+  if(c==='Delete'){fileKey('Delete');return}
+  if(/^Ctrl\+[CXVZA]$/.test(c)){fileKey(c.slice(5));return}
   const t=topWin();
   if(c==='Win+←'||c==='Win+→'){if(!t)return stoast('먼저 창을 하나 열어 보세요');snapW(t,c.endsWith('←')?'left':'right','key');return}
   if(c==='Win+↑'){if(!t)return stoast('먼저 창을 하나 열어 보세요');t.max=true;t.snap=null;geom(t);emit('snap',{dir:'up',via:'key'});return}
@@ -1414,8 +1461,8 @@ function combo_(c){
   if(c==='Win+Shift+S'){snipStart();return}
   if(c==='Win+D'){
     if(D.mini&&D.mini.some(w=>D.wins.includes(w)&&w.min)){D.mini.forEach(w=>{if(D.wins.includes(w)){w.min=false;geom(w)}});const t2=D.mini[D.mini.length-1];D.mini=null;if(t2&&D.wins.includes(t2))focusW(t2);emit('show-desktop',{on:false});stoast('창이 다시 돌아왔어요');return}
-    const ws=D.wins.filter(w=>!w.min);if(!ws.length)return stoast('열린 창이 없어요. 이미 바탕화면이에요');
-    D.mini=ws.sort((a,b)=>a.z-b.z);ws.forEach(w=>{w.min=true;geom(w)});refocus();emit('show-desktop',{on:true});stoast('바탕화면이 보여요. ⊞Win + D 를 한 번 더 누르면 창이 돌아와요',3200);return}
+    const ws=D.wins.filter(w=>!w.min);if(!ws.length)return stoast('열린 창이 없어요. 이미 바탕 화면이에요');
+    D.mini=ws.sort((a,b)=>a.z-b.z);ws.forEach(w=>{w.min=true;geom(w)});refocus();emit('show-desktop',{on:true});stoast('바탕 화면이 보여요. ⊞Win + D를 한 번 더 누르면 창이 돌아와요',3200);return}
   if(c==='Win+E'){openWin('explorer',{via:'key'});return}
   if(c==='Win+L'){lockScreen();return}
   if(c==='PrtSc'){flash();stoast('화면 전체를 찍어 클립보드에 넣었어요. 붙여넣기(Ctrl+V)로 쓸 수 있어요');emit('capture',{kind:'full'});return}
@@ -1432,6 +1479,15 @@ snip.addEventListener('pointerup',()=>{if(!sn)return;const w=sn.el.offsetWidth,h
   stoast('캡처 완료! 클립보드에 복사되고 사진 폴더에 저장됐어요',3200);emit('capture',{kind:'area'})});
 
 /* keyboard */
+function fileKey(k){
+  const scope=D.scope,folder=scope==='desktop'?'desktop':(winById(scope)||{}).folder||'desktop',sel=[...D.sel];
+  if(k==='C')clip('copy',sel);
+  else if(k==='X')clip('cut',sel);
+  else if(k==='V')opPaste(folder);
+  else if(k==='Z')opUndo();
+  else if(k==='Delete')opDelete(sel);
+  else if(k==='A'){const list=scope==='desktop'?kids('desktop'):exList(winById(scope)||{folder:'desktop'});D.sel=new Set(list.map(x=>x.id));renderSel();emit('selectall',{n:D.sel.size});stoast(`${D.sel.size}개를 모두 선택했어요`)}
+}
 const inSim=()=>sim.contains(document.activeElement);
 const HG={'ㅁ':'a','ㅊ':'c','ㅍ':'v','ㅌ':'x','ㅋ':'z','ㄴ':'s'};
 const letter=e=>{if(/^Key[A-Z]$/.test(e.code||''))return e.code.slice(3).toLowerCase();const k=(e.key||'').toLowerCase();return HG[k]||(k.length===1?k:'')};
@@ -1442,17 +1498,12 @@ document.addEventListener('keydown',e=>{
   if(!CUR||!CUR.sim||!inSim()||!D.power)return;
   const tg=e.target,inText=tg.matches('input,textarea'),ctrl=e.ctrlKey||e.metaKey,code='Key'+letter(e).toUpperCase();
   if(e.key==='Escape'){if(!snip.hidden){snip.hidden=true;return}hidePops();return}
-  if(inText){if(tg.classList.contains('np')&&ctrl&&code==='KeyS'){e.preventDefault();npSave()}return}
+  if(inText){if(tg.classList.contains('np')&&ctrl&&code==='KeyS'){e.preventDefault();e.shiftKey?saveAs():npSave()}return}
   if(ctrl&&code==='KeyC'){const sl=getSelection(),tx=String(sl||'').trim(),an=sl&&sl.anchorNode&&(sl.anchorNode.nodeType===1?sl.anchorNode:sl.anchorNode.parentElement);if(tx&&an&&an.closest('.brpage,.addr')&&scr.contains(an)){emit('copy-text',{text:tx});stoast('글을 복사했어요. 붙여넣을 곳(메모장)을 누르고 Ctrl+V');return}}
-  const t=topWin(),scope=D.scope,folder=scope==='desktop'?'desktop':(winById(scope)||{}).folder||'desktop';
-  const sel=[...D.sel];
-  if(ctrl&&code==='KeyC'){e.preventDefault();clip('copy',sel)}
-  else if(ctrl&&code==='KeyX'){e.preventDefault();clip('cut',sel)}
-  else if(ctrl&&code==='KeyV'){e.preventDefault();opPaste(folder)}
-  else if(ctrl&&code==='KeyZ'){e.preventDefault();opUndo()}
-  else if(ctrl&&code==='KeyA'){e.preventDefault();const list=scope==='desktop'?kids('desktop'):exList(winById(scope)||{folder:'desktop'});D.sel=new Set(list.map(x=>x.id));renderSel();emit('selectall',{n:D.sel.size});stoast(`${D.sel.size}개를 모두 선택했어요`)}
+  const scope=D.scope,sel=[...D.sel];
+  if(ctrl&&/^Key[CXVZA]$/.test(code)){e.preventDefault();fileKey(code.slice(3))}
   else if(ctrl&&code==='KeyS'){e.preventDefault();stoast('저장은 메모장 안에서 Ctrl+S를 누르세요')}
-  else if(e.key==='Delete'){e.preventDefault();opDelete(sel)}
+  else if(e.key==='Delete'){e.preventDefault();fileKey('Delete')}
   else if(e.key==='F2'){e.preventDefault();if(sel.length===1)startRename(scope,sel[0],'f2');else stoast('이름을 바꿀 폴더를 하나만 클릭해서 선택하세요')}
   else if(e.key==='Enter'){if(sel.length===1)openNode(sel[0],{via:'enter',scope})}
   else if(e.key==='Backspace'&&scope!=='desktop'){const w=winById(scope);if(w&&w.hist.length){w.folder=w.hist.pop();renderEx(w);emit('nav',{folder:w.folder})}}
@@ -1543,6 +1594,7 @@ const mouseDead=e=>{if(!D.H||!D.power||D.H.cab.mouse)return;e.stopImmediatePropa
 
 /* scenario */
 function setup(sc={}){
+  clearTimeout(D.powT); /* a boot or shutdown still running belongs to the previous scene */
   closeAllWins();D.sel.clear();D.scope='desktop';D.ren=null;D.clip=null;dlg.hidden=true;snip.hidden=true;D.mods.clear();D.lost=false;D.busy=false;
   D.np={text:sc.np||'',dirty:false,file:null};D.net=Object.assign({wifi:true,air:false,conn:true,glitch:false,wired:false},sc.net||{});
   D.vkx=Array.isArray(sc.keys)?sc.keys:[];D.showExt=!sc.extHidden;D.sites=sc.sites||null;D.site=sc.site||'notice';D.mailJ={};D.news=0;D.newsOn=!!sc.news;D.login=!!sc.loggedIn;D.cred=sc.cred||{id:'ham2026',pw:'Gim!0315'};D.saveName=sc.saveName||'';D.mini=null;D.caps=false;D.capsSeen=false;D.bt={on:false,paired:false};D.btScene=!!sc.bt;
@@ -1550,15 +1602,17 @@ function setup(sc={}){
   const un=unseed();[].concat(sc.seed||[]).forEach(seed);(sc.trashed||[]).forEach(trashSeed);if(un||sc.seed||sc.trashed||sc.usbFresh){F.undo=[];S.fs=F;persist()}
   rigSetup(sc.rig);sim.classList.toggle('rigon',!!sc.rig);
   tower.hidden=!(sc.tower||sc.usb||sc.rig);tower.classList.toggle('usbm',!!sc.usb&&!sc.rig);usbSlot.hidden=!sc.usb;renderUsb();
-  vk.hidden=!sc.keys;if(sc.keys)renderVK();
+  D.vkKeys=!!sc.keys;D.vkAlt=sc.vk||null;D.vkset=D.lockDenied?D.vkAlt:null;
+  vk.hidden=!(sc.keys||D.vkset);if(!vk.hidden)renderVK();
   if(sc.my)ensureMyFolder();
   setPower(sc.power!==false);refresh();
   if(D.power)(sc.open||[]).forEach(a=>{const o=typeof a==='string'?{a}:a;const w=openWin(o.a,{silent:true,site:o.site,folder:o.folder});
-    if(o.off){w.x=scr.clientWidth-70;geom(w)}if(o.snap){w.snap=o.snap;geom(w)}if(o.min){w.min=true;geom(w);refocus()}});
+    if(o.right){w.x=Math.max(0,scr.clientWidth-w.w-10);geom(w)} /* stays in sight after the other window takes the left half */if(o.off){w.x=scr.clientWidth-70;geom(w)}if(o.snap){w.snap=o.snap;geom(w)}if(o.min){w.min=true;geom(w);refocus()}});
 }
 window.addEventListener('resize',()=>{if(typeof fitWork==='function')fitWork();if(CUR&&CUR.sim){D.wins.forEach(geom);renderIcons()}if(CUR)renderMetro()});
 
 /* ---------- lessons ---------- */
+const FILEKEYS=[['Ctrl','mod'],['C'],['V'],['X'],['Z'],['A'],['Delete']];
 const kb=s=>s.split('+').map(k=>`<kbd>${k}</kbd>`).join('+');
 const VTAG=CAN_LOCK?'<span class="tag v">화면 키보드 · 진짜 키(⛶)</span>':'<span class="tag v">화면 키보드</span>';
 const LES=[
@@ -1567,10 +1621,11 @@ goals:['본체 전원 버튼으로 컴퓨터를 켤 수 있다.','시작 → 전
 rem:`<div class="remember"><h3>오늘 기억할 것</h3>켜기는 본체 버튼 짧게 · 끄기는 시작 → 전원 → 시스템 종료 · 강제 종료는 마지막 수단</div>`,
 mission:{intro:'오늘 할 일 세 줄을 메모장에 쓰고, 저장한 뒤 바르게 끄세요. 다시 켜서 파일이 남아 있는지 확인하면 끝! 강제 종료는 금지!',scene:{tower:true,power:false},tasks:[
  {id:'on',t:'컴퓨터 켜기',on:'boot'},
- {id:'type',t:'메모장에 오늘 할 일 쓰기',on:'type'},
- {id:'save',t:'Ctrl+S로 바탕 화면에 저장하기',on:'save'},
+ {id:'type',t:'메모장에 오늘 할 일 세 줄 쓰기',h:'한 줄을 쓰고 Enter를 눌러 줄을 바꿔요',on:'type',ok:d=>lines(d.text)>=3},
+ {id:'save',t:'Ctrl+S로 바탕 화면에 저장하기',on:'save',ok:d=>d.where==='desktop'&&!!F.n[d.id]&&lines(F.n[d.id].text)>=3,
+  miss:d=>d.where!=='desktop'?`「바탕 화면」에 저장해야 해요. ${SAVEAS}`:'저장은 됐어요. 세 줄을 다 쓴 뒤 Ctrl+S를 다시 눌러요'},
  {id:'shut',t:'시스템 종료로 끄기 (저장 안 한 글 없이)',on:'shutdown',ok:d=>!d.lost},
- {id:'check',t:'다시 켜서 저장한 파일 열어 보기',on:'open',ok:d=>d.ext==='txt'&&!!S.done['l1.mission.shut']}],nofail:'force-off'},
+ {id:'check',t:'다시 켜서 저장한 파일 열어 보기',on:'open',ok:d=>d.ext==='txt'&&!!S.done['l1.mission.shut']&&!!F.n[d.id]&&F.n[d.id].parent==='desktop'&&lines(F.n[d.id].text)>=3}],nofail:'force-off'},
 quiz:[
  {q:'컴퓨터를 끌 때 가장 올바른 방법은?',o:['본체 전원 버튼을 길게 누른다','시작 → 전원 → 시스템 종료','모니터 전원만 끈다','멀티탭 스위치를 끈다'],a:1,w:'시스템 종료는 열린 프로그램과 파일을 먼저 정리한 다음 전원을 끕니다.'},
  {q:'강제 종료를 했을 때 생길 수 있는 일이 아닌 것은?',o:['저장하지 않은 작업이 사라진다','파일이 망가질 수 있다','컴퓨터가 더 빨라진다','업데이트 중이었다면 켜지지 않을 수 있다'],a:2,w:'강제 종료는 컴퓨터를 빠르게 만들지 않아요. 오히려 문제를 만들 수 있어요.'},
@@ -1583,7 +1638,7 @@ quiz:[
 goals:['클릭, 더블클릭, 드래그, 우클릭을 구분해서 쓸 수 있다.','우클릭 메뉴로 새 폴더를 만들 수 있다.','폴더 이름을 두 가지 방법으로 바꿀 수 있다.'],
 rem:`<div class="remember"><h3>오늘 기억할 것</h3>우클릭 = 메뉴 · 드래그 = 이동 · <kbd>F2</kbd> = 이름 바꾸기</div>`,
 mission:{intro:'2분 안에 해 보세요. 여기서 만든 폴더는 「단축키로 빨라지기」에서 다시 써요!',scene:{},tasks:[
- {id:'newf',t:'바탕화면에 새 폴더 만들기',on:'create',ok:d=>d.type==='folder'},
+ {id:'newf',t:'바탕 화면에 새 폴더 만들기',on:'create',ok:d=>d.type==='folder'},
  {id:'name',t:'폴더 이름을 내 이름으로 바꾸기',on:'rename',ok:d=>/^새 폴더/.test(d.old)&&!/^새 폴더/.test(d.name)&&F.n[d.id]&&F.n[d.id].type==='folder'},
  {id:'drag',t:'그 폴더를 드래그해서 다른 자리로 옮기기',on:'icon-move',ok:d=>d.id===S.myFolder}]},
 quiz:[
@@ -1593,26 +1648,26 @@ quiz:[
  {q:'아이콘을 다른 자리로 옮길 때 쓰는 동작은?',o:['더블클릭','드래그','휠','우클릭'],a:1,w:'마우스를 누른 채로 움직이는 드래그로 옮겨요.'},
  {q:'마우스 오른쪽 버튼은 주로 어느 손가락으로 누를까요?',o:['엄지','검지','새끼손가락','중지'],a:3,w:'검지는 왼쪽, 중지는 오른쪽 버튼 위에 둬요.'}]},
 
-{id:'l3',no:3,s:'창',c:'#d9a23a',t:'#faf0dc',d:'#6e4a08',title:'여러 창 다루기',topic:'창 관리',sum:'창 옮기기·크기 조절·화면 나누기, 작업표시줄과 Alt+Tab',
-goals:['창을 옮기고 크기를 바꿀 수 있다.','최소화·최대화·닫기 단추와 작업표시줄을 쓸 수 있다.','창 분할과 창 전환 단축키를 쓸 수 있다.'],
-rem:`<div class="remember"><h3>오늘 기억할 것</h3>제목 표시줄 = 이동 · ${kb('⊞Win+←')} ${kb('⊞Win+→')} = 화면 나누기 · ${kb('⊞Win+D')} = 바탕화면 · ${kb('Alt+Tab')} = 창 바꾸기 · ${kb('Alt+F4')} = 닫기</div>`,
-mission:{intro:'노션 수업 미션 그대로! 1분 안에 해 보세요.',scene:{keys:true},tasks:[
+{id:'l3',no:3,s:'창',c:'#d9a23a',t:'#faf0dc',d:'#6e4a08',title:'여러 창 다루기',topic:'창 관리',sum:'창 옮기기·크기 조절·화면 나누기, 작업 표시줄과 Alt+Tab',
+goals:['창을 옮기고 크기를 바꿀 수 있다.','최소화·최대화·닫기 단추와 작업 표시줄을 쓸 수 있다.','창 분할과 창 전환 단축키를 쓸 수 있다.'],
+rem:`<div class="remember"><h3>오늘 기억할 것</h3>제목 표시줄 = 이동 · ${kb('⊞Win+←')} ${kb('⊞Win+→')} = 화면 나누기 · ${kb('⊞Win+D')} = 바탕 화면 · ${kb('Alt+Tab')} = 창 바꾸기 · ${kb('Alt+F4')} = 닫기</div>`,
+mission:{intro:'인터넷과 메모장을 열어 나란히 놓고, 창을 바꿨다가 닫아 보세요. 목표는 1분!',scene:{keys:true},tasks:[
  {id:'b',t:'인터넷 실행하기',on:'open',ok:d=>d.app==='browser'},
  {id:'n',t:'메모장 실행하기',on:'open',ok:d=>d.app==='notepad'},
- {id:'split',t:'⊞Win + ←, ⊞Win + → 로 두 창을 좌우로 나란히',on:'snap',ok:()=>D.wins.some(w=>w.snap==='left'&&!w.min)&&D.wins.some(w=>w.snap==='right'&&!w.min)},
- {id:'tab',t:'Alt + Tab 으로 창 전환',on:'alttab'},
- {id:'f4',t:'Alt + F4 로 창 닫기',on:'altf4',ok:d=>!!d.app}]},
+ {id:'split',t:'⊞Win + ←, ⊞Win + →로 두 창을 좌우로 나란히',on:'snap',ok:()=>D.wins.some(w=>w.snap==='left'&&!w.min)&&D.wins.some(w=>w.snap==='right'&&!w.min)},
+ {id:'tab',t:'Alt + Tab으로 창 전환',on:'alttab'},
+ {id:'f4',t:'화면 키보드의 Alt → F4로 창 닫기',on:'altf4',ok:d=>!!d.app}]},
 quiz:[
- {q:'창을 옮기려면 어디를 드래그해야 할까요?',o:['창 한가운데','제목 표시줄','작업표시줄','바탕화면'],a:1,w:'창 맨 위의 제목 표시줄을 끌어야 창이 움직여요.'},
- {q:'— (최소화) 단추를 누른 창은 어디로 갔을까요?',o:['지워졌다','작업표시줄로 내려갔다','휴지통에 들어갔다','바탕화면 아이콘이 됐다'],a:1,w:'최소화는 끈 것이 아니에요. 작업표시줄 아이콘을 누르면 다시 나와요.'},
- {q:'창을 화면 왼쪽 절반에 붙이는 단축키는?',o:['Alt + Tab','⊞Win + ←','Alt + F4','Ctrl + ←'],a:1,w:'⊞Win + ← 는 왼쪽, ⊞Win + → 는 오른쪽이에요.'},
+ {q:'창을 옮기려면 어디를 드래그해야 할까요?',o:['창 한가운데','제목 표시줄','작업 표시줄','바탕 화면'],a:1,w:'창 맨 위의 제목 표시줄을 끌어야 창이 움직여요.'},
+ {q:'— (최소화) 단추를 누른 창은 어디로 갔을까요?',o:['지워졌다','작업 표시줄로 내려갔다','휴지통에 들어갔다','바탕 화면 아이콘이 됐다'],a:1,w:'최소화는 끈 것이 아니에요. 작업 표시줄 아이콘을 누르면 다시 나와요.'},
+ {q:'창을 화면 왼쪽 절반에 붙이는 단축키는?',o:['Alt + Tab','⊞Win + ←','Alt + F4','Ctrl + ←'],a:1,w:'⊞Win + ←는 왼쪽, ⊞Win + →는 오른쪽이에요.'},
  {q:'열린 프로그램 사이를 빠르게 오가는 단축키는?',o:['Alt + Tab','Alt + F4','Ctrl + Z','⊞Win + ↓'],a:0,w:'Alt를 누른 채 Tab을 누를 때마다 다음 창으로 바뀌어요.'},
- {q:'창이 너무 많아 바탕화면 파일이 안 보여요. 한 번에 바탕화면을 보는 단축키는?',o:['⊞Win + ↑','⊞Win + D','Alt + F4','Ctrl + A'],a:1,w:'⊞Win + D를 한 번 더 누르면 창이 돌아와요.'}]},
+ {q:'창이 너무 많아 바탕 화면 파일이 안 보여요. 한 번에 바탕 화면을 보는 단축키는?',o:['⊞Win + ↑','⊞Win + D','Alt + F4','Ctrl + A'],a:1,w:'⊞Win + D를 한 번 더 누르면 창이 돌아와요.'}]},
 
 {id:'l4',no:4,s:'단축키',c:'#2a9d72',t:'#e1f5ee',d:'#0f5c44',title:'단축키로 빨라지기',topic:'핵심 단축키',sum:'복사·붙여넣기·잘라내기·되돌리기·전체 선택',
 goals:['복사와 이동의 차이를 말할 수 있다.','Ctrl+C, V, X로 파일을 복사하고 옮길 수 있다.','실수했을 때 Ctrl+Z로 되돌릴 수 있다.'],
 rem:`<div class="remember"><h3>오늘 기억할 것</h3>${kb('Ctrl+C')} 복사 · ${kb('Ctrl+V')} 붙여넣기 · ${kb('Ctrl+X')} 이동 · ${kb('Ctrl+Z')} 실행 취소 · ${kb('Ctrl+A')} 전체 선택</div>`,
-mission:{intro:'1분 미션! 순서는 자유예요. 실수해도 Ctrl+Z가 있어요.',scene:{my:true},tasks:[
+mission:{intro:'1분 미션! 순서는 자유예요. 실수해도 Ctrl+Z가 있어요.',scene:{my:true,vk:FILEKEYS},tasks:[
  {id:'n',t:'새 폴더 만들기',on:'create',ok:d=>d.type==='folder'},
  {id:'c',t:'폴더 복사하기 (Ctrl+C → Ctrl+V)',on:'paste',ok:d=>d.mode==='copy'},
  {id:'x',t:'다른 폴더 안으로 옮기기 (Ctrl+X → Ctrl+V)',on:'paste',ok:d=>d.mode==='move'},
@@ -1624,7 +1679,7 @@ quiz:[
  {q:'폴더를 실수로 지웠어요. 가장 먼저 눌러 볼 키는?',o:['Ctrl+Z','Ctrl+X','Alt+F4','F5'],a:0,w:'실수하면 무조건 Ctrl+Z 먼저!'},
  {q:'폴더 안 파일을 모두 선택하는 키는?',o:['Ctrl+A','Ctrl+S','Ctrl+V','Ctrl+C'],a:0,w:'A는 All(전부)의 A예요.'},
  {q:'"내이름" 폴더를 같은 자리에 복사해서 붙여넣으면 새 폴더의 이름은?',o:['내이름 - 복사본','내이름 (덮어써짐)','내이름2','붙여넣을 수 없다'],a:0,w:'윈도우는 같은 이름이 있으면 뒤에 "- 복사본"을 붙여 줘요.'},
- {q:'휴지통을 비운 뒤에 지운 파일은?',o:['복원하면 돌아온다','Ctrl+Z로 돌아온다','다운로드 폴더로 간다','되살릴 수 없다'],a:3,w:'비우기 전까지만 복원할 수 있어요. 비우기는 신중하게!'},
+ {q:'파일을 지운 다음 휴지통까지 비웠어요. 그 파일은?',o:['복원하면 돌아온다','Ctrl+Z로 돌아온다','다운로드 폴더로 간다','휴지통에서 되살릴 수 없다'],a:3,w:'비우기 전까지만 복원할 수 있어요. 비우기는 신중하게!'},
  {q:'사진 전부를 다른 폴더로 옮길 때 가장 빠른 순서는?',o:['Ctrl+X → Ctrl+A → Ctrl+S','Ctrl+A → Ctrl+X → (옮길 곳에서) Ctrl+V','Ctrl+A → Ctrl+C → Ctrl+Z','하나씩 끌어서 옮기기'],a:1,w:'모두 고르고(A) 잘라 내서(X) 붙여 넣어요(V).'}]},
 
 {id:'l5',no:5,s:'인터넷',c:'#7f77dd',t:'#eeedfe',d:'#3c3489',title:'인터넷이 안 될 때',topic:'인터넷·캡처·다운로드',sum:'연결 점검 순서와 F5, 화면 캡처, 내려받은 파일 찾기',
@@ -1639,8 +1694,8 @@ mission:{intro:'친구 컴퓨터가 또 인터넷이 안 된대요! 고쳐 주�
  {id:'snip',t:'⊞Win + Shift + S 로 정리된 화면 캡처',on:'capture',ok:d=>d.kind==='area'}]},
 quiz:[
  {q:'웹페이지가 안 열릴 때 다시 불러오는 키는?',o:['F2','F5','F12','Esc'],a:1,w:'F5 = 새로 고침. F2는 이름 바꾸기예요.'},
- {q:'화면에서 원하는 부분만 골라 캡처하는 키는?',o:['PrtSc','⊞Win + Shift + S','Ctrl + P','Alt + Tab'],a:1,w:'PrtSc는 화면 전체, ⊞Win + Shift + S는 고른 부분만 찍어요.'},
- {q:'인터넷이 안 될 때 가장 먼저 확인할 것은?',o:['작업표시줄의 와이파이·비행기 모드 상태','전원 버튼 길게 누르기','모니터 밝기','키보드 연결'],a:0,w:'와이파이 아이콘부터 보세요. 비행기 모드가 켜져 있는 경우도 많아요.'},
+ {q:'이 연습 화면에서 원하는 부분만 골라 캡처하는 키는?',o:['PrtSc','⊞Win + Shift + S','Ctrl + P','Alt + Tab'],a:1,w:'⊞Win + Shift + S는 고른 부분만, PrtSc는 화면 전체를 찍어요. 진짜 컴퓨터는 설정에 따라 PrtSc로도 캡처 도구가 열려요.'},
+ {q:'인터넷이 안 될 때 가장 먼저 확인할 것은?',o:['작업 표시줄의 와이파이·비행기 모드 상태','전원 버튼 길게 누르기','모니터 밝기','키보드 연결'],a:0,w:'와이파이 아이콘부터 보세요. 비행기 모드가 켜져 있는 경우도 많아요.'},
  {q:'인터넷에서 내려받은 파일은 기본으로 어디에 저장될까요?',o:['다운로드 폴더','휴지통','사진 폴더','문서 폴더'],a:0,w:'못 찾겠으면 탐색기 → 다운로드, 또는 검색칸을 쓰세요.'},
  {q:'내 컴퓨터도, 옆 친구 컴퓨터도 모두 인터넷이 안 된다면?',o:['내 컴퓨터가 고장났다','학교 인터넷 문제일 수 있으니 선생님께 알린다','강제 종료한다','와이파이 비밀번호를 바꾼다'],a:1,w:'여러 대가 함께 안 되면 내 컴퓨터보다 공유기나 학교망 문제일 가능성이 커요.'},
  {q:'인터넷 창을 ✕로 닫았어요. 인터넷은?',o:['공유기가 꺼졌다','와이파이가 꺼졌다','그대로 연결돼 있다','끊어졌다'],a:2,w:'브라우저는 사이트를 보여 주는 프로그램일 뿐이에요. 다시 열면 돼요.'},
@@ -1652,7 +1707,40 @@ const inSeed=(file,folder)=>{const x=Object.values(F.n).find(n=>n.type==='file'&
 const usbHas=name=>Object.values(F.n).some(x=>x.name===name&&x.id!=='usb'&&driveOf(x.id)==='usb');
 const SORT_FILES=['체험학습 1.jpg','체험학습 2.png','독서 감상문.hwp','가정통신문.pdf',{n:'발표 메모.txt',text:'발표 순서: 1모둠 → 2모둠'},'무료 게임.exe','수업 영상.mp4'];
 const RULE=/^\d{4,6}_[^_\s]+_[^_]+\.txt$/;
-const lines=t=>t.split('\n').filter(l=>l.trim()).length;
+const lines=t=>String(t||'').split('\n').filter(l=>l.trim()).length;
+const snapped=(app,side)=>D.wins.some(w=>w.app===app&&w.snap===side&&!w.min);
+/* report: three or more lines of own text, and a source block (site name, address, date) */
+const DATE=/\d{4}\s*[.\-\/년]\s*\d{1,2}\s*[.\-\/월]\s*\d{1,2}|(^|\D)\d{2}\s*[.\-\/년]\s*\d{1,2}\s*[.\-\/월]\s*\d{1,2}|\d{1,2}\s*월\s*\d{1,2}\s*일|20\d{6}|(^|[^\d.])(1[0-2]|0?[1-9])\s*[\/.\-]\s*(3[01]|[12]\d|0?[1-9])(?!\d)/;
+/* a line that holds only a date, with or without a label: 「본 날짜: 12월 23일」, 「2026년 12월 23일에 봄」 */
+const dateLine=l=>DATE.test(l)&&/^[\s:：()\[\].,·\-~]*((본|접속|확인|검색|방문|열람)\s*)?(날짜|일자|일|날)?[\s:：()\[\]]*((에|에서)?\s*(봄|확인|접속|검색|방문|열람))?[\s().,]*$/.test(l.replace(new RegExp(DATE.source,'g'),' '));
+const srcLine=l=>/wiki\.example|모두의\s*백과/i.test(l)||/^.{0,6}출처(?!.*[다요]\s*[.!?]?\s*$)/.test(l)||dateLine(l);
+function report(t){
+  const ls=String(t||'').split('\n').filter(l=>l.trim());
+  let i=-1,j=-1;ls.forEach((l,k)=>{if(l.includes('출처'))i=k});
+  if(i>=0){ /* the block: 「출처」 lines just above belong to it, and so do the source lines just below */
+    for(let k=i-1;k>=0&&srcLine(ls[k]);k--)if(ls[k].includes('출처'))i=k;
+    for(j=i;j+1<ls.length&&(ls[j+1].includes('출처')||srcLine(ls[j+1]));)j++;
+  }
+  const src=i<0?'':ls.slice(i,j+1).join(' '),body=i<0?ls.length:ls.length-(j-i+1);
+  return{body,parts:[['「출처」',i>=0],['사이트 이름',/모두의\s*백과/.test(src)],['주소',/wiki\.example/i.test(src)],
+    ['본 날짜',DATE.test(src.replace(/10\s*월\s*9\s*일\s*(은|이)?\s*한글날/g,''))]]}; /* 「10월 9일 한글날」 is the article, not the day it was read */
+}
+const srcOK=t=>report(t).parts.every(x=>x[1]);
+const today=()=>{const d=new Date();return`${d.getMonth()+1}월 ${d.getDate()}일`};
+const srcExample=()=>`출처: 모두의 백과, wiki.example/한글, ${today()}`;
+const srcHelp=t=>`<div class="thelp" id="srchelp"><small>출처는 글 맨 아래 줄에 이렇게 써요</small><code>${srcExample()}</code><p>${report(t).parts.map(([n,ok])=>`<span class="${ok?'ok':''}">${ok?'✓':'○'} ${n}</span>`).join('')}</p></div>`;
+const SAVEAS='메모장 위의 「다른 이름으로 저장」을 눌러요';
+function nameMiss(d){
+  const x=F.n[d.id];if(!x)return'';const m=[];
+  if(!RULE.test(x.name))m.push('이름은 「10101_홍길동_한글.txt」처럼 숫자 학번과 이름으로');
+  if(d.where!=='docs')m.push('저장할 곳은 「문서」로');
+  return m.length?`저장은 됐지만 ${m.join(', ')} 해야 해요. ${SAVEAS}`:'';
+}
+function reportMiss(d){
+  const x=F.n[d.id];if(!x)return'';const n=nameMiss(d);if(n)return n;
+  const r=report(x.text),lack=r.parts.filter(p=>!p[1]).map(p=>p[0]);if(r.body<3)lack.unshift(`본문 ${3-r.body}줄 더(Enter로 줄 바꾸기)`);
+  return lack.length?`저장은 됐어요. 보고서에 빠진 것: ${lack.join(', ')}. 채운 뒤 Ctrl+S를 다시 눌러요`:'';
+}
 LES.push(
 {id:'l6',no:6,s:'키보드',c:'#e0699a',t:'#fde8f0',d:'#8a1f4c',title:'키보드와 친해지기',topic:'키보드 기본 사용',sum:'큰 키의 자리, 한/영·Caps Lock·Shift로 원하는 글자 쓰기',
 goals:['Space·Enter·Backspace·Shift·Tab·Esc 키의 자리와 하는 일을 말할 수 있다.','한글과 영어를 한/영 키로 바꿔 쓸 수 있다.','Shift와 Caps Lock으로 대문자와 기호를 쓸 수 있다.'],
@@ -1662,7 +1750,7 @@ mission:{intro:'학습터에 로그인해 보세요. 아이디: <b>ham2026</b> �
  {id:'pw',t:'비밀번호 칸에 Gim!0315 쓰기 (「보기」로 확인)',on:'login-type',ok:d=>d.pw==='Gim!0315'},
  {id:'go',t:'로그인 누르기',on:'login',ok:d=>d.ok}]},
 quiz:[
- {q:'영어 아이디를 쳤는데 ‘ㅗ뭄’처럼 한글이 써져요. 누를 키는?',o:['Caps Lock','Shift','Enter','한/영'],a:3,w:'한/영 키로 입력 언어를 바꿔요.'},
+ {q:'영어 아이디를 쳤는데 ‘ㅗ므’처럼 한글이 써져요. 누를 키는?',o:['Caps Lock','Shift','Enter','한/영'],a:3,w:'한/영 키로 입력 언어를 바꿔요.'},
  {q:'글자가 전부 대문자로만 나와요. 무엇이 켜져 있을까요?',o:['Caps Lock','한/영','Num Lock','Insert'],a:0,w:'Caps Lock을 한 번 누르면 꺼져요.'},
  {q:'느낌표(!) 하나만 쓰려면?',o:['한/영을 누르고 1','Ctrl을 누른 채 1','Shift를 누른 채 1','Caps Lock을 켜고 1'],a:2,w:'키 위칸의 기호는 Shift를 누른 채로 눌러요.'},
  {q:'커서 왼쪽 글자를 지우는 키는?',o:['Esc','Tab','Backspace','Delete'],a:2,w:'Backspace는 왼쪽, Delete는 오른쪽 글자를 지워요.'}]},
@@ -1683,15 +1771,17 @@ quiz:[
 
 {id:'l8',no:8,s:'저장장치',c:'#2e95b8',t:'#e0f3f9',d:'#0d4d63',title:'저장장치와 USB',topic:'메모리·저장장치·USB',sum:'메모리와 저장장치의 차이, 용량 단위, USB로 옮기고 안전하게 꺼내기',
 goals:['메모리와 저장장치의 차이를 말할 수 있다.','KB·MB·GB 크기를 비교할 수 있다.','USB 메모리로 파일을 옮기고 안전하게 꺼낼 수 있다.'],
-rem:`<div class="remember"><h3>오늘 기억할 것</h3>메모리 = 작업대(꺼지면 사라짐) · 저장장치 = 서랍(남음) · KB &lt; MB &lt; GB &lt; TB · USB는 <b>꺼내기</b> 다음에 뽑기</div>`,
+rem:`<div class="remember"><h3>오늘 기억할 것</h3>메모리 = 작업대(꺼지면 내용이 사라짐) · 저장장치 = 서랍(남음) · KB &lt; MB &lt; GB &lt; TB · USB는 <b>꺼내기</b> 다음에 뽑기</div>`,
 mission:{intro:'수행평가 보고서와 가을 소풍 사진을 USB에 담아 가세요. 꺼내기 없이 뽑으면 안 돼요!',scene:{usb:true,usbFresh:true,seed:[{at:'docs',files:['수행평가 보고서.hwp']},{at:'pictures',files:['가을 소풍.jpg']}]},nofail:'usb-yank',nofailMsg:'꺼내기 없이 뽑았어요! 꺼내기 → 뽑기 순서예요',tasks:[
  {id:'in',t:'USB 꽂기',on:'usb-in'},
  {id:'doc',t:'수행평가 보고서를 USB로',on:'paste',ok:()=>usbHas('수행평가 보고서.hwp')},
  {id:'pic',t:'가을 소풍 사진을 USB로',on:'paste',ok:()=>usbHas('가을 소풍.jpg')},
- {id:'ej',t:'안전하게 꺼내기',on:'eject'},
- {id:'out',t:'USB 뽑기',on:'usb-out'}]},
+ {id:'ej',t:'안전하게 꺼내기',on:'eject',ok:()=>usbHas('수행평가 보고서.hwp')&&usbHas('가을 소풍.jpg'),
+  unmiss:()=>usbHas('수행평가 보고서.hwp')&&usbHas('가을 소풍.jpg'),
+  miss:()=>'USB에 아직 담지 않은 파일이 있어요. 뽑았다가 다시 꽂아 마저 담은 뒤 꺼내요'},
+ {id:'out',t:'USB 뽑기',on:'usb-out',ok:()=>!!S.done['l8.mission.ej']}]},
 quiz:[
- {q:'전기가 갑자기 나가면 사라지는 곳은?',o:['클라우드','메모리','하드디스크','USB 메모리'],a:1,w:'메모리는 작업대예요. 저장하지 않은 글은 전기가 꺼지면 사라져요.'},
+ {q:'전원이 꺼지면 넣어 둔 내용이 사라지는 장치는?',o:['클라우드','메모리','하드디스크','USB 메모리'],a:1,w:'메모리는 작업대예요. 저장하지 않은 글은 전원이 꺼지면 사라져요.'},
  {q:'가장 큰 단위는?',o:['KB','모두 같다','GB','MB'],a:2,w:'KB < MB < GB < TB 순서예요.'},
  {q:'USB 메모리를 뽑기 전에 할 일은?',o:['꺼내기','휴지통 비우기','새로 고침','다시 시작'],a:0,w:'“안전하게 꺼냈어요”를 본 다음 뽑아요.'},
  {q:'문서 폴더의 파일을 USB 드라이브로 끌어 놓으면?',o:['이름이 바뀐다','복사된다(원래 파일도 남는다)','이동된다(원래 파일은 사라진다)','지워진다'],a:1,w:'다른 저장장치로 끌면 복사, 같은 저장장치 안에서 끌면 이동이에요.'}]},
@@ -1721,18 +1811,18 @@ mission:{intro:'친구 자리 컴퓨터가 “고장났대요”. 모니터도 �
  {id:'np',t:'메모장을 열고 “다 고쳤다” 쓰기',on:'type',ok:d=>/고쳤/.test(d.text)}]},
 quiz:[
  {q:'본체 앞 전원 버튼을 눌러도 조용해요. 멀티탭은 켜져 있어요. 다음에 볼 곳은?',o:['본체 뒤 파워 스위치','모니터 입력 단추','키보드 선','공유기'],a:0,w:'파워 스위치가 O면 앞 버튼을 눌러도 켜지지 않아요.'},
- {q:'모니터에 “신호 없음”이 떠요. 그래픽카드가 있는 본체라면 모니터 선은 어디에?',o:['메인보드 쪽 HDMI','USB 구멍','분홍 구멍','그래픽카드 쪽 HDMI'],a:3,w:'그래픽카드가 있으면 화면은 그래픽카드로만 나와요.'},
+ {q:'모니터에 “신호 없음”이 떠요. 그래픽카드가 있는 본체라면 모니터 선은 어디에?',o:['메인보드 쪽 HDMI','USB 구멍','분홍 구멍','그래픽카드 쪽 HDMI'],a:3,w:'그래픽카드가 따로 있는 본체는 그래픽카드 쪽 단자부터 꽂아 확인해요.'},
  {q:'이어폰을 꽂았는데 소리가 안 나요. 꽂힌 구멍이 분홍색이에요.',o:['이어폰이 고장났다','초록 구멍으로 옮긴다','볼륨을 끝까지 올린다','컴퓨터를 다시 시작한다'],a:1,w:'분홍은 마이크, 초록이 소리 나오는 곳이에요.'},
  {q:'선이 모두 빠졌을 때 꽂는 순서로 알맞은 것은?',o:['전원 버튼 → 전원선 → USB','USB → 전원 버튼 → 모니터 선','순서는 상관없이 전원 버튼부터','전원선 → 모니터 선 → USB → 전원 버튼'],a:3,w:'선을 다 꽂은 다음 마지막에 전원 버튼을 눌러요.'}]},
 
 {id:'l11',no:11,s:'보고서',c:'#8a6fd1',t:'#f0ebfb',d:'#432a85',title:'자료 찾아 보고서 쓰기',topic:'창 나란히·복사·출처·저장',sum:'자료와 메모장을 나란히, 내 말로 고쳐 쓰고 출처 밝히기, 이름 규칙대로 저장',
 goals:['자료 창과 글쓰기 창을 나란히 놓고 일할 수 있다.','옮긴 자료를 내 말로 고쳐 쓰고 출처를 밝힐 수 있다.','정해진 이름 규칙으로 알맞은 곳에 저장할 수 있다.'],
 rem:`<div class="remember"><h3>오늘 기억할 것</h3>나란히(${kb('⊞Win+←')} ${kb('⊞Win+→')}) → 복사·붙여넣기 → 내 말로 → 출처(이름·주소·날짜) → 규칙대로 저장</div>`,
-mission:{intro:'한글날에 대한 세 줄 보고서를 써서 규칙대로 내 보세요.',scene:{open:[{a:'browser',site:'wiki'},'notepad'],sites:['wiki'],keys:true,saveName:'학번_이름_한글날.txt'},tasks:[
- {id:'split',t:'자료와 메모장 나란히',on:'snap',ok:()=>D.wins.some(w=>w.snap==='left'&&!w.min)&&D.wins.some(w=>w.snap==='right'&&!w.min)},
- {id:'body',t:'자료를 옮기고 내 말로 고쳐 세 줄 넘게 쓰기',on:'type paste-text',ok:d=>lines(d.text)>=3},
- {id:'src',t:'출처(이름·주소·날짜) 쓰기',on:'type paste-text',ok:d=>/출처/.test(d.text)&&/wiki\.example/.test(d.text)},
- {id:'save',t:'학번_이름_과제.txt 규칙으로 문서 폴더에 저장',on:'save',ok:d=>!!F.n[d.id]&&RULE.test(F.n[d.id].name)&&d.where==='docs'}]},
+mission:{intro:'한글날에 대한 보고서를 세 줄 이상 써서 규칙대로 내 보세요.',scene:{open:[{a:'browser',site:'wiki'},{a:'notepad',right:1}],sites:['wiki'],keys:true,saveName:'학번_이름_한글날.txt'},tasks:[
+ {id:'split',t:'자료와 메모장 나란히',on:'snap',ok:()=>snapped('browser','left')&&snapped('notepad','right')||snapped('notepad','left')&&snapped('browser','right')},
+ {id:'body',t:'자료를 옮기고 내 말로 고쳐 본문 세 줄 이상 쓰기',h:()=>`Enter를 눌러 바꾼 줄만 한 줄로 쳐요 · 지금 <em id="bodyn">${report(D.np.text).body}</em>줄`,on:'type paste-text',ok:d=>report(d.text).body>=3},
+ {id:'src',t:'맨 아래에 출처 쓰기 (사이트 이름·주소·본 날짜)',help:1,on:'type paste-text',ok:d=>srcOK(d.text)},
+ {id:'save',t:'학번_이름_과제.txt 규칙으로 「문서」 폴더에 저장',on:'save',ok:d=>!!F.n[d.id]&&!reportMiss(d),miss:reportMiss}]},
 quiz:[
  {q:'자료를 보면서 보고서를 쓸 때 두 창을 나란히 놓는 단축키는?',o:['⊞Win + L','⊞Win + ← / →','Alt + F4','Ctrl + Z'],a:1,w:'한 창은 왼쪽, 한 창은 오른쪽에 붙여요.'},
  {q:'인터넷 글을 그대로 복사해 내 보고서로 내면?',o:['출처만 지우면 된다','글씨체만 바꾸면 된다','표절이 된다','괜찮다'],a:2,w:'내 말로 고쳐 쓰고 출처를 밝혀요.'},
@@ -1741,7 +1831,7 @@ quiz:[
 
 {id:'l12',no:12,s:'점검',c:'#ff6b5b',t:'#ffeceb',d:'#a8321f',title:'고장일까? 스스로 점검',topic:'종합 문제 해결',sum:'증상을 보고 켜져 있나 → 꽂혀 있나 → 설정이 맞나 순서로 원인 찾기',
 goals:['증상을 보고 점검 순서대로 원인을 좁힐 수 있다.','배운 방법으로 화면·파일·인터넷 문제를 스스로 고칠 수 있다.','내가 고칠 수 있는 것과 선생님께 알릴 것을 구별할 수 있다.'],
-rem:`<div class="remember"><h3>오늘 기억할 것</h3>고장의 대부분은 고장이 아니다 · 켜져 있나 → 꽂혀 있나 → 설정이 맞나 · 안 되면 증상과 해 본 일을 말하기</div>`,
+rem:`<div class="remember"><h3>오늘 기억할 것</h3>고장 같아도 간단히 해결될 때가 많다 · 켜져 있나 → 꽂혀 있나 → 설정이 맞나 · 안 되면 증상과 해 본 일을 말하기</div>`,
 mission:{hide:true,symptom:'“모둠 보고서를 열어야 하는데 본체 버튼을 눌러도 꿈쩍도 안 해요! 어제 누가 청소하면서 파일도 정리했대요…”',intro:'',scene:{rig:{psu:false,input:'DP'},power:false,trashed:[{n:'모둠 보고서.txt',orig:'desktop',text:'모둠 보고서\n주제: 우리 동네 문화유산\n1. 조사한 곳\n2. 알게 된 것'}]},tasks:[
  {id:'psu',t:'본체 뒤 파워 스위치를 I로',h:'앞 버튼을 눌러도 조용하다면 전기가 들어오는 길을 따라가 보세요. 본체 뒤도요!',on:'rig',ok:d=>d.psu},
  {id:'on',t:'본체 전원 버튼으로 켜기',h:'파워 스위치를 켰다면 앞의 전원 버튼도 눌러야 해요',on:'boot'},
@@ -1749,9 +1839,9 @@ mission:{hide:true,symptom:'“모둠 보고서를 열어야 하는데 본체 �
  {id:'rs',t:'휴지통에서 「모둠 보고서」 복원',h:'누가 정리했다면… 지운 파일은 어디로 갈까요?',on:'restore',ok:()=>Object.values(F.n).some(x=>x.name==='모둠 보고서.txt'&&x.parent==='desktop')},
  {id:'op',t:'모둠 보고서 열기',h:'되살린 파일을 더블클릭!',on:'open',ok:d=>!!F.n[d.id]&&F.n[d.id].name==='모둠 보고서.txt'}]},
 quiz:[
- {q:'“컴퓨터가 고장났어요!” 가장 먼저 할 일은?',o:['전원 버튼을 길게 눌러 끈다','수리 기사를 부른다','키보드를 여러 번 두드린다','켜져 있는지, 꽂혀 있는지 살펴본다'],a:3,w:'고장의 대부분은 꺼져 있거나 빠져 있거나 설정이 바뀐 거예요.'},
- {q:'쓰던 숙제 창이 갑자기 사라졌어요. 먼저 볼 곳은?',o:['작업표시줄','휴지통','다운로드 폴더','본체 뒤'],a:0,w:'최소화된 창은 작업표시줄에 있어요.'},
- {q:'어제 저장한 파일이 바탕 화면에 없어요. 먼저 볼 곳은?',o:['모니터 입력 단추','멀티탭','휴지통','작업표시줄'],a:2,w:'누가 지웠다면 휴지통에 있을 거예요. 복원하면 돌아와요.'},
+ {q:'“컴퓨터가 고장났어요!” 가장 먼저 할 일은?',o:['전원 버튼을 길게 눌러 끈다','수리 기사를 부른다','키보드를 여러 번 두드린다','켜져 있는지, 꽂혀 있는지 살펴본다'],a:3,w:'고장처럼 보여도 꺼져 있거나 빠져 있거나 설정이 바뀐 경우가 많아요.'},
+ {q:'쓰던 숙제 창이 갑자기 사라졌어요. 먼저 볼 곳은?',o:['작업 표시줄','휴지통','다운로드 폴더','본체 뒤'],a:0,w:'최소화된 창은 작업 표시줄에 있어요.'},
+ {q:'어제 저장한 파일이 바탕 화면에 없어요. 먼저 볼 곳은?',o:['모니터 입력 단추','멀티탭','휴지통','작업 표시줄'],a:2,w:'누가 지웠다면 휴지통에 있을 거예요. 복원하면 돌아와요.'},
  {q:'다 해 봤는데도 안 돼서 선생님께 알릴 때 함께 말하면 좋은 것은?',o:['옆 친구 이름','컴퓨터 산 날짜','증상과 내가 해 본 것','내 비밀번호'],a:2,w:'무엇이 안 되고 무엇을 해 봤는지 알면 빨리 고칠 수 있어요.'}]}
 );
 /* ---------- 알아보기: 손이 먼저 보여 주고, 학생이 똑같이 해 보는 단계 ----------
@@ -1777,55 +1867,56 @@ l2:{scene:{},steps:[
  {id:'newf',t:'메뉴에서 새로 만들기 → 폴더',demo:[['right','empty:.62,.3',1],['sub'],['click','ctx:newf']],on:'create',ok:d=>d.type==='folder'},
  {id:'ren',t:'폴더 이름으로 내 이름을 쓰고 Enter',why:'새 폴더는 만들자마자 이름을 쓸 수 있어요.',demo:[['type','ren','내 이름'],['keys','Enter']],on:'rename'},
  {id:'ren1',t:'그 폴더를 오른쪽 단추로 누르고 「이름 바꾸기」 → 새 이름을 쓰고 Enter',demo:[['right','icon:*folder',1],['click','ctx:ren'],['type','ren|icon:*folder','내 폴더'],['keys','Enter']],on:'rename',ok:d=>d.via==='menu',miss:'잘 바꿨어요! 이번에는 오른쪽 단추 메뉴의 「이름 바꾸기」로 해 봐요'},
- {id:'ren2',t:'폴더를 한 번 누르고 F2 → 새 이름을 쓰고 Enter',why:'F2는 이름 바꾸기 단축키예요. 이름 바꾸는 방법이 두 가지예요.',demo:[['click','icon:*folder'],['keys','F2'],['type','ren|icon:*folder','내 이름'],['keys','Enter']],on:'rename',ok:d=>d.via==='f2',miss:'잘 바꿨어요! 이번에는 폴더를 한 번 누르고 F2 로 해 봐요'},
+ {id:'ren2',t:'폴더를 한 번 누르고 F2 → 새 이름을 쓰고 Enter',why:'F2는 이름 바꾸기 단축키예요. 이름 바꾸는 방법이 두 가지예요.',demo:[['click','icon:*folder'],['keys','F2'],['type','ren|icon:*folder','내 이름'],['keys','Enter']],on:'rename',ok:d=>d.via==='f2',miss:'잘 바꿨어요! 이번에는 폴더를 한 번 누르고 F2로 해 봐요'},
  {id:'open',t:'메모장 아이콘을 두 번 빠르게 눌러 열어요',demo:[['dbl','icon:메모장']],on:'open',ok:d=>d.app==='notepad'}]},
 l3:{scene:{open:['browser','notepad'],keys:true},steps:[
  {id:'mv',t:'창 맨 위 막대(제목 표시줄)를 잡고 끌어 옮겨요',why:'창은 제목 표시줄을 잡아야 옮겨져요.',demo:[['drag','win:notepad',{t:'win:notepad',dx:-150,dy:70}]],on:'win-move'},
  {id:'rz',t:'창 오른쪽 아래 모서리를 잡고 끌어 크기를 바꿔요',why:'모서리에 마우스를 대면 화살표 모양이 바뀌어요.',demo:[['drag','win:notepad .rz[data-d="se"]',{t:'win:notepad .rz[data-d="se"]',dx:70,dy:40}]],on:'win-resize'},
- {id:'min',t:'— 단추를 눌러 창을 작게(최소화) 해요',why:'최소화한 창은 닫힌 게 아니라 작업표시줄에 숨어 있어요.',demo:[['click','win:notepad [data-a="min"]']],on:'win-min'},
- {id:'rest',t:'작업표시줄의 메모장 아이콘을 눌러 다시 꺼내요',demo:[['click','task:notepad']],on:'win-restore'},
+ {id:'min',t:'— 단추를 눌러 창을 작게(최소화) 해요',why:'최소화한 창은 닫힌 게 아니라 작업 표시줄에 숨어 있어요.',demo:[['click','win:notepad [data-a="min"]']],on:'win-min'},
+ {id:'rest',t:'작업 표시줄의 메모장 아이콘을 눌러 다시 꺼내요',demo:[['click','task:notepad']],on:'win-restore'},
  {id:'front',t:'뒤에 있는 인터넷 창의 보이는 곳을 눌러 앞으로 데려와요',demo:[['click','winvis:browser']],on:'win-front',ok:d=>d.app==='browser'},
  {id:'max',t:'□ 단추로 크게 했다가, 한 번 더 눌러 되돌려요',demo:[['click','win:browser [data-a="max"]'],['click','win:browser [data-a="max"]']],on:'win-unmax'},
  {id:'snap',t:'제목 표시줄을 화면 왼쪽 끝까지 끌어 반쪽에 붙여요',demo:[['drag','win:browser',{t:'#screen',x:.004,y:.35}]],on:'snap'},
- {id:'tab',t:'Alt + Tab 으로 다른 창으로 바꿔요',why:'아래 화면 키보드에서 Alt를 누른 다음 Tab을 눌러요.',demo:[['keys','Alt+Tab']],on:'alttab'},
- {id:'ksnap',t:'⊞Win + → 로 지금 창을 오른쪽 반에 붙여요',why:'⊞Win + ← 는 왼쪽 반이에요. 두 창을 나란히 놓을 때 써요.',demo:[['keys','Win+→']],on:'snap',ok:d=>d.via==='key',miss:'잘 붙였어요! 이번에는 ⊞Win + → 키로 해 봐요'},
- {id:'wd',t:'⊞Win + D 로 바탕 화면을 봤다가, 한 번 더 눌러 창을 되찾아요',why:'창을 닫지 않고 바탕 화면만 잠깐 볼 때 써요.',demo:[['keys','Win+D'],['keys','Win+D']],on:'show-desktop',ok:d=>!d.on},
+ {id:'tab',t:'Alt + Tab으로 다른 창으로 바꿔요',why:'아래 화면 키보드에서 Alt를 누른 다음 Tab을 눌러요.',demo:[['keys','Alt+Tab']],on:'alttab'},
+ {id:'ksnap',t:'⊞Win + →로 지금 창을 오른쪽 반에 붙여요',why:'⊞Win + ←는 왼쪽 반이에요. 두 창을 나란히 놓을 때 써요.',demo:[['keys','Win+→']],on:'snap',ok:d=>d.via==='key',miss:'잘 붙였어요! 이번에는 ⊞Win + → 키로 해 봐요'},
+ {id:'wd',t:'⊞Win + D로 바탕 화면을 봤다가, 한 번 더 눌러 창을 되찾아요',why:'창을 닫지 않고 바탕 화면만 잠깐 볼 때 써요.',demo:[['keys','Win+D'],['keys','Win+D']],on:'show-desktop',ok:d=>!d.on},
  {id:'x',t:'✕ 단추를 눌러 창을 닫아요',demo:[['click','win:notepad [data-a="close"]']],on:'win-close'},
- {id:'f4',t:'남은 창은 Alt + F4 로 닫아요',why:'Alt를 누른 다음 F4. 맨 앞 창이 닫혀요.',demo:[['keys','Alt+F4']],on:'altf4',ok:d=>!!d.app}]},
-l4:{scene:{my:true},steps:[
+ {id:'f4',t:'남은 창은 아래 화면 키보드에서 Alt → F4를 눌러 닫아요',why:'맨 앞 창이 닫혀요. 이 단계만은 화면 키보드로 눌러요. 진짜 Alt + F4는 지금 보고 있는 브라우저를 닫을 수 있어요.',demo:[['keys','Alt+F4']],on:'altf4',ok:d=>!!d.app}]},
+l4:{scene:{my:true,vk:FILEKEYS},steps:[
  {info:1,id:'i1',art:'⌨️',h:'단축키 = Ctrl 을 누른 채로 + 글자',t:'C 복사 · V 붙여넣기 · X 잘라내기 · Z 되돌리기 · A 모두 고르기'},
  {id:'sel',t:'내 폴더를 한 번 눌러 골라요',demo:[['click','icon:*folder']],on:'select'},
- {id:'c',t:'Ctrl + C 로 복사해요',why:'복사는 눈에 안 보여요. 컴퓨터가 기억만 해 둬요.',demo:[['click','icon:*folder'],['keys','Ctrl+C']],on:'copy'},
+ {id:'c',t:'Ctrl + C로 복사해요',why:'복사는 눈에 안 보여요. 컴퓨터가 기억만 해 둬요.',demo:[['click','icon:*folder'],['keys','Ctrl+C']],on:'copy'},
  {id:'v',t:'빈 곳을 한 번 누르고 Ctrl + V',why:'“- 복사본”이 하나 생겨요.',demo:[['click','empty:.55,.4'],['keys','Ctrl+V']],on:'paste'},
  {id:'del',t:'복사본을 눌러 고르고 Delete 키로 지워요',demo:[['click','icon:복사본'],['keys','Delete']],on:'delete'},
- {id:'z',t:'Ctrl + Z 로 되살려요',why:'실수했을 때 바로 앞으로 되돌려 줘요.',demo:[['keys','Ctrl+Z']],on:'undo'},
+ {id:'z',t:'Ctrl + Z로 되살려요',why:'실수했을 때 바로 앞으로 되돌려 줘요.',demo:[['keys','Ctrl+Z']],on:'undo'},
  {id:'x',t:'되살린 복사본을 고르고 Ctrl + X (잘라내기)',why:'잘라내기는 옮기기예요. 붙여 넣으면 원래 자리에서 없어져요.',demo:[['click','icon:복사본'],['keys','Ctrl+X']],on:'cut'},
  {id:'mv',t:'내 폴더를 두 번 눌러 열고, 빈 곳을 누른 뒤 Ctrl + V',demo:[['dbl','icon:*folder'],['click',{t:'win:explorer .exitems',x:.9,y:.9}],['keys','Ctrl+V']],on:'paste',ok:d=>d.mode==='move'},
  {id:'del2',t:'폴더 안 복사본을 Delete 로 지우고, 휴지통을 두 번 눌러 열어요',why:'지운 것은 바로 사라지지 않고 휴지통으로 가요.',demo:[['click','xi:복사본'],['keys','Delete'],['dbl','icon:휴지통']],on:'nav',ok:d=>d.folder==='trash'&&kids('trash').length>0},
  {id:'rs',t:'휴지통의 복사본을 오른쪽 단추로 누르고 「복원」',demo:[['right','xi:복사본',1],['click','ctx:restore']],on:'restore'},
- {id:'a',t:'빈 곳을 누르고 Ctrl + A 로 모두 골라요',demo:[['click','empty:.55,.4'],['keys','Ctrl+A']],on:'selectall'},
- {id:'tx',txt:1,t:'글자에서도 똑같아요: 위 상자에서 Ctrl + A → Ctrl + C, 아래 상자에 Ctrl + V',demo:[['click','#t1'],['keys','Ctrl+A'],['keys','Ctrl+C'],['click','#t2'],['keys','Ctrl+V']],on:'text',ok:d=>d.k==='v'&&d.f==='t2'}]},
+ {id:'a',t:'빈 곳을 누르고 Ctrl + A로 모두 골라요',demo:[['click','empty:.55,.4'],['keys','Ctrl+A']],on:'selectall'},
+ {id:'tx',txt:1,t:'글자에서도 똑같아요: 위 상자에서 Ctrl + A → Ctrl + C, 아래 상자에 Ctrl + V',demo:[['click','#t1'],['keys','Ctrl+A'],['keys','Ctrl+C'],['click','#t2'],['keys','Ctrl+V']],on:'text',ok:d=>d.k==='v'&&d.f==='t2'&&!!d.src&&d.src.some(x=>d.v.includes(x)),
+  miss:d=>d.k==='v'&&d.f==='t2'?'위 상자에서 Ctrl + A → Ctrl + C를 먼저 하고, 아래 상자에서 Ctrl + V를 눌러요':''}]},
 l5:{scene:{open:['browser'],net:{wifi:true,air:true,conn:false},keys:true,my:true},steps:[
  {info:1,id:'i1',art:'📶',h:'인터넷이 안 되면 순서대로',t:'① 비행기 모드·와이파이 확인 → ② 다시 연결 → ③ F5로 새로 고침. 모두 해도 안 되면 선생님께!'},
- {id:'tray',t:'작업표시줄 오른쪽 네트워크 아이콘을 눌러요',demo:[['click','#traybtn']],on:'tray-open'},
+ {id:'tray',t:'작업 표시줄 오른쪽 네트워크 아이콘을 눌러요',demo:[['click','#traybtn']],on:'tray-open'},
  {id:'air',t:'「비행기 모드」를 눌러 꺼요',why:'비행기 모드가 켜져 있으면 와이파이가 모두 끊겨요.',demo:[['click','#traybtn',1],['click','tray:air']],on:'airplane-off'},
  {id:'conn',t:'School-WiFi 옆 「연결」을 눌러요',demo:[['click','#traybtn',1],['click','tray:conn']],on:'connect'},
- {id:'f5',t:'인터넷 창을 누르고 F5 로 새로 고쳐요',why:'열어 둔 화면은 저절로 바뀌지 않아요. F5로 다시 불러와요.',demo:[['click','winvis:browser'],['keys','F5']],on:'refresh',ok:d=>d.ok},
+ {id:'f5',t:'인터넷 창을 누르고 F5로 새로 고쳐요',why:'열어 둔 화면은 저절로 바뀌지 않아요. F5로 다시 불러와요.',demo:[['click','winvis:browser'],['keys','F5']],on:'refresh',ok:d=>d.ok},
  {id:'dl',t:'가정통신문의 「내려받기」를 눌러요',why:'내려받은 파일은 다운로드 폴더에 들어가요.',demo:[['click','win:browser [data-a="dl"]']],on:'download'},
- {id:'nav',t:'작업표시줄에서 파일 탐색기를 열고 왼쪽 「다운로드」를 눌러요',why:'내려받은 파일은 여기에 들어 있어요.',demo:[['click','task:explorer'],['click','nav:downloads']],on:'nav',ok:d=>d.folder==='downloads'},
+ {id:'nav',t:'작업 표시줄에서 파일 탐색기를 열고 왼쪽 「다운로드」를 눌러요',why:'내려받은 파일은 여기에 들어 있어요.',demo:[['click','task:explorer'],['click','nav:downloads']],on:'nav',ok:d=>d.folder==='downloads'},
  {id:'srch',t:'탐색기 위쪽 검색 칸에 「통신」을 써요',why:'이름 일부만 써도 파일을 찾아 줘요.',demo:[['type','win:explorer .exsearch','통신']],on:'search'},
  {id:'cut',t:'가정통신문을 한 번 눌러 고르고 Ctrl + X (잘라내기)',why:'잘라내기는 옮기기예요. 붙여 넣으면 다운로드 폴더에서 없어져요.',demo:[['click','xi:가정통신문'],['keys','Ctrl+X']],on:'cut'},
  {id:'mv',t:'바탕 화면의 내 폴더를 두 번 눌러 열고, 빈 곳을 누른 뒤 Ctrl + V',why:'내려받은 파일은 내 폴더로 옮겨 두면 다시 찾기 쉬워요.',demo:[['dbl','icon:*folder'],['click',{t:'win:explorer .exitems',x:.9,y:.9}],['keys','Ctrl+V']],on:'paste',ok:d=>d.mode==='move'},
- {id:'prt',t:'화면 키보드의 PrtSc 로 화면 전체를 찍어요',why:'찍은 화면은 클립보드에 들어가서 Ctrl + V로 붙여 넣을 수 있어요.',demo:[['keys','PrtSc']],on:'capture',ok:d=>d.kind==='full',miss:'이번에는 화면 키보드의 PrtSc 로 화면 전체를 찍어요'},
+ {id:'prt',t:'화면 키보드의 PrtSc로 화면 전체를 찍어요',why:'찍은 화면은 클립보드에 들어가서 Ctrl + V로 붙여 넣을 수 있어요.',demo:[['keys','PrtSc']],on:'capture',ok:d=>d.kind==='full',miss:'이번에는 화면 키보드의 PrtSc로 화면 전체를 찍어요'},
  {id:'cap',t:'⊞Win + Shift + S 를 누르고, 찍을 곳을 끌어요',why:'원하는 부분만 사진처럼 찍혀요. 아래 화면 키보드로 눌러요.',demo:[['keys','Win+Shift+S'],['drag',{t:'#screen',x:.3,y:.25},{t:'#screen',x:.7,y:.6}]],on:'capture',ok:d=>d.kind==='area',miss:'이번에는 ⊞Win + Shift + S 로 원하는 곳만 찍어요'}]},
 l6:{scene:{open:['notepad']},steps:[
  {info:1,id:'i1',art:'⌨️',h:'F와 J의 작은 돌기',t:'왼손 검지는 F, 오른손 검지는 J. 손끝으로 돌기를 찾으면 화면을 보면서도 칠 수 있어요.'},
  {id:'kf',kf:1,t:'아래 키 찾기 상자를 누르고, 나온 키를 진짜 키보드에서 찾아 눌러요',why:'Space, Enter, Backspace, Shift, Tab, Esc, ↑, Caps Lock 여덟 개예요.',demo:[['click','#kfbox'],['keys','Space']],on:'keyfind',ok:d=>d.n>=KF.length},
  {id:'ko',t:'메모장을 누르고 한글로 내 이름을 써요',why:'영어가 나오면 한/영 키를 한 번 눌러요.',demo:[['type','ta','김하늘']],on:'type',ok:d=>/[가-힣]{2,}/.test(d.text)},
- {id:'en',t:'한/영 키를 누르고 영어로 ham 을 써요',why:'같은 키도 한글 상태면 ‘ㅗ뭄’, 영어 상태면 ‘ham’이 나와요.',demo:[['keys','한/영'],['type','ta','ham']],on:'type',ok:d=>/ham/i.test(d.text)},
- {id:'sh',t:'Shift 를 누른 채로 g → 대문자 G',why:'대문자나 키 위칸 기호 하나는 Shift를 누른 채로 눌러요.',demo:[['keys','Shift+G']],on:'type',ok:d=>/G/.test(d.text)},
- {id:'cap',t:'Caps Lock 을 켜고 HI 를 써요',why:'Caps Lock을 켜면 계속 대문자가 나와요.',demo:[['keys','Caps Lock'],['type','ta','HI']],on:'type caps',ok:()=>D.capsSeen&&/HI/.test(D.np.text)},
- {id:'off',t:'Caps Lock 을 한 번 더 눌러 꺼요',why:'비밀번호가 자꾸 틀리면 Caps Lock부터 확인해요.',demo:[['keys','Caps Lock']],on:'caps',ok:d=>!d.on},
+ {id:'en',t:'한/영 키를 누르고 영어로 ham 을 써요',why:'같은 키도 한글 상태면 ‘ㅗ므’, 영어 상태면 ‘ham’이 나와요.',demo:[['keys','한/영'],['type','ta','ham']],on:'type',ok:d=>/ham/i.test(d.text)},
+ {id:'sh',t:'Shift를 누른 채로 g → 대문자 G',why:'대문자나 키 위칸 기호 하나는 Shift를 누른 채로 눌러요.',demo:[['keys','Shift+G']],on:'type',ok:d=>/G/.test(d.text)},
+ {id:'cap',t:'Caps Lock을 켜고 HI 를 써요',why:'Caps Lock을 켜면 계속 대문자가 나와요.',demo:[['keys','Caps Lock'],['type','ta','HI']],on:'type caps',ok:()=>D.capsSeen&&/HI/.test(D.np.text)},
+ {id:'off',t:'Caps Lock을 한 번 더 눌러 꺼요',why:'비밀번호가 자꾸 틀리면 Caps Lock부터 확인해요.',demo:[['keys','Caps Lock']],on:'caps',ok:d=>!d.on},
  {id:'bs',t:'Backspace 로 마지막 글자를 지워요',why:'Backspace는 커서 왼쪽, Delete는 오른쪽 글자를 지워요.',demo:[['click','ta'],['keys','Backspace']],on:'type',ok:d=>d.text.length<(CUR.plen||0)}]},
 l7:{scene:{seed:{folder:'정리할 파일',files:SORT_FILES},extHidden:true,open:['explorer']},steps:[
  {id:'open',t:'「정리할 파일」 폴더를 두 번 빠르게 눌러 열어요',demo:[['dbl','xi:정리할 파일']],on:'nav open',ok:d=>!!F.n[d.folder]&&F.n[d.folder].name==='정리할 파일'},
@@ -1836,23 +1927,23 @@ l7:{scene:{seed:{folder:'정리할 파일',files:SORT_FILES},extHidden:true,open
  {id:'nf',t:'폴더 안 빈 곳을 오른쪽 단추 → 새로 만들기 → 폴더',demo:[['right',{t:'win:explorer .exitems',x:.9,y:.9},1],['sub'],['click','ctx:newf']],on:'create',ok:d=>d.type==='folder'},
  {id:'nm',t:'새 폴더 이름을 「사진」으로 쓰고 Enter',demo:[['type','ren','사진'],['keys','Enter']],on:'rename',ok:d=>/^사진/.test(d.name)},
  {id:'mv',t:'사진 파일(.jpg)을 끌어 「사진」 폴더 위에 놓아요',why:'폴더 위에 놓으면 그 안으로 옮겨져요.',demo:[['drag','xi:체험학습 1','xi:사진']],on:'paste move-into',ok:()=>inSeed('체험학습 1.jpg','사진')||inSeed('체험학습 2.png','사진')},
- {id:'exe',t:'「무료 게임.exe」를 열어 보고 「실행 안 함」',why:'.exe는 프로그램이에요. 누가 만들었는지 모르면 열지 않아요.',demo:[['dbl','xi:무료 게임'],['click','dlg:실행 안 함']],on:'exe',ok:d=>!d.run},
+ {id:'exe',t:'「무료 게임.exe」는 열지 말고, 한 번 눌러 고른 뒤 Delete로 지워요',why:'.exe는 프로그램이에요. 누가 만들었는지 모르면 열지 않아요. 벌써 지웠다면 Ctrl + Z로 되살려 다시 해 봐요.',demo:[['click','xi:무료 게임'],['keys','Delete']],on:'delete',ok:d=>d.ids.some(id=>F.n[id]&&F.n[id].name==='무료 게임.exe')},
  {id:'up',t:'↑ 단추로 한 단계 위로 올라가요',demo:[['click','win:explorer [data-a="up"]']],on:'nav',ok:d=>d.via==='up'}]},
 l8:{scene:{usb:true,usbFresh:true,seed:{at:'docs',files:['수행평가 보고서.hwp']},open:[{a:'explorer',folder:'docs'}]},steps:[
- {info:1,id:'i1',art:'🗄️',h:'메모리는 작업대, 저장장치는 서랍',t:'메모리는 꺼지면 사라지고, 하드디스크·USB 같은 저장장치는 꺼져도 남아요. 크기는 KB < MB < GB < TB.'},
+ {info:1,id:'i1',art:'🗄️',h:'메모리는 작업대, 저장장치는 서랍',t:'메모리에 있던 내용은 꺼지면 사라지고, 하드디스크·USB 같은 저장장치는 꺼져도 남아요. 크기는 KB < MB < GB < TB.'},
  {id:'in',t:'본체의 「USB 메모리 꽂기」를 눌러요',demo:[['click','#usbslot button']],on:'usb-in'},
  {id:'cp',t:'보고서를 끌어 왼쪽 「USB 드라이브 (D:)」에 놓아요',why:'다른 저장장치로 끌면 “복사”돼요. 원래 파일도 그대로 남아요.',demo:[['drag','xi:수행평가 보고서','nav:usb']],on:'paste',ok:d=>d.mode==='copy'&&driveOf(d.dest)==='usb'},
  {id:'see',t:'「USB 드라이브 (D:)」를 눌러 들어갔는지 봐요',why:'아래 줄에서 남은 공간도 읽어 봐요.',demo:[['click','nav:usb']],on:'nav',ok:d=>d.folder==='usb'},
- {id:'ej',t:'작업표시줄의 USB 아이콘 → 「꺼내기」',why:'꺼내기 전에 뽑으면 옮기던 파일이 망가질 수 있어요.',demo:[['click','#usbtray'],['click','dlg:꺼내기']],on:'eject'},
+ {id:'ej',t:'작업 표시줄의 USB 아이콘 → 「꺼내기」',why:'꺼내기 전에 뽑으면 옮기던 파일이 망가질 수 있어요.',demo:[['click','#usbtray'],['click','dlg:꺼내기']],on:'eject'},
  {id:'out',t:'「USB 메모리 뽑기」로 뽑아요',demo:[['click','#usbslot button']],on:'usb-out'}]},
 l9:{scene:{open:[{a:'browser',site:'mail'}],sites:['mail','learn'],keys:['L'],loggedIn:true},steps:[
  {id:'hov',t:'「[긴급]」 메일을 열고, 링크에 마우스를 올리기만 해요',why:'누르지 말고 올리기만! 창 아래 줄에 진짜 주소가 보여요.',demo:[['click','win:browser [data-mid="m2"]'],['hover','win:browser [data-href]']],on:'hover-link',ok:d=>d.bad},
  {id:'rep',t:'「🚩 피싱 신고」를 눌러요',demo:[['click','win:browser [data-a="judge"][data-v="1"]']],on:'mail-judge',ok:d=>d.id==='m2'&&d.ok},
  {info:1,id:'i1',art:'🎣',h:'피싱의 신호',t:'급하게 재촉해요 · 주소가 이상해요(schoo1) · 너무 좋은 일 · 모르는 첨부 파일'},
- {id:'pw',t:'학습터 → 비밀번호 바꾸기에서 강한 비밀번호로 바꿔요',why:'12자 넘게, 대문자·소문자·숫자·기호를 섞어요. 연습용 글자만 써요!',demo:[['click','win:browser [data-go="learn"]'],['click','win:browser [data-go="pw"]'],['type','#npw','Haneul!Book2026#'],['click','win:browser [data-a="pwset"]']],on:'pw-set',ok:d=>d.strong},
+ {id:'pw',t:'학습터 → 비밀번호 바꾸기에서 강한 비밀번호로 바꿔요',why:'12자 이상으로 길게, 대문자·소문자·숫자·기호 중 세 가지 이상을 섞어요. 연습용 글자만 써요!',demo:[['click','win:browser [data-go="learn"]'],['click','win:browser [data-go="pw"]'],['type','#npw','Haneul!Book2026#'],['click','win:browser [data-a="pwset"]']],on:'pw-set',ok:d=>d.strong},
  {id:'ns',t:'「비밀번호를 저장할까요?」에는 「저장 안 함」',why:'여럿이 쓰는 컴퓨터에 저장하면 다음 사람이 내 계정에 들어가요.',demo:[['click','dlg:저장 안 함']],on:'pw-save',ok:d=>!d.save},
  {id:'out',t:'「로그아웃」을 눌러요',demo:[['click','win:browser [data-a="logout"]']],on:'logout'},
- {id:'lock',t:'⊞Win + L 로 화면을 잠가요',why:'잠깐 자리를 비울 때 써요. 화면을 누르면 다시 들어와요.',demo:[['keys','Win+L']],on:'lock'}]},
+ {id:'lock',t:'아래 화면 키보드에서 ⊞Win → L을 눌러 화면을 잠가요',why:'자리를 비울 때 써요. 화면을 누르면 다시 들어와요. 진짜 키보드로 누르면 지금 쓰는 컴퓨터가 잠겨요.',demo:[['keys','Win+L']],on:'lock'}]},
 l10:{scene:{rig:{tap:false,psu:false,monOn:false,input:'DP',cab:{monpow:null,hdmi:null,mouse:null,head:'aud-p'}},power:false,bt:true},steps:[
  {id:'tap',t:'책상 아래 멀티탭 스위치를 켜요',why:'모두 조용하면 멀티탭부터! 발로 건드려 꺼지는 일이 많아요.',demo:[['click','[data-rig="tap"]']],on:'rig',ok:d=>d.tap},
  {id:'psu',t:'「뒤에서 보기」 → 파워 스위치를 I 로',why:'I = 켜짐, O = 꺼짐.',demo:[['click','[data-rv="back"]',1],['click','[data-rig="psu"]']],on:'rig',ok:d=>d.psu},
@@ -1867,19 +1958,22 @@ l10:{scene:{rig:{tap:false,psu:false,monOn:false,input:'DP',cab:{monpow:null,hdm
  {id:'ei',t:'빠진 이어폰 선을 초록 구멍에 끌어 꽂아요',demo:[['drag','[data-cab="head"]','[data-port="aud-g"]']],on:'rig',ok:d=>d.cab.head==='aud-g'},
  {id:'snd',t:'「앞에서 보기」 → 「🔊 소리 확인」',demo:[['click','[data-rv="front"]',1],['click','[data-rig="sound"]']],on:'sound',ok:d=>d.ok},
  {id:'bt',t:'네트워크 아이콘 → 블루투스를 켜고 「무선 이어폰 연결」',why:'선이 없는 이어폰은 블루투스로 연결해요.',demo:[['click','#traybtn',1],['click','tray:bt'],['click','tray:btpair']],on:'bt-pair'}]},
-l11:{scene:{open:[{a:'browser',site:'wiki'},'notepad'],sites:['wiki'],keys:true,saveName:'학번_이름_한글.txt'},steps:[
- {id:'left',t:'자료 창을 누르고 ⊞Win + ← 로 왼쪽에 붙여요',demo:[['click','winvis:browser'],['keys','Win+←']],on:'snap',ok:d=>d.dir==='left'},
- {id:'right',t:'메모장을 누르고 ⊞Win + → 로 오른쪽에 붙여요',why:'자료를 보면서 쓰기 좋아요.',demo:[['click','winvis:notepad'],['keys','Win+→']],on:'snap',ok:()=>D.wins.some(w=>w.snap==='left'&&!w.min)&&D.wins.some(w=>w.snap==='right'&&!w.min)},
+l11:{scene:{open:[{a:'browser',site:'wiki'},{a:'notepad',right:1}],sites:['wiki'],keys:true,saveName:'학번_이름_한글.txt'},steps:[
+ {id:'left',t:'자료 창을 누르고 ⊞Win + ←로 왼쪽에 붙여요',demo:[['click','winvis:browser'],['keys','Win+←']],on:'snap',ok:()=>snapped('browser','left'),
+  miss:'자료가 있는 인터넷 창을 먼저 눌러 앞으로 가져온 뒤 ⊞Win + ←를 눌러요'},
+ {id:'right',t:'메모장을 누르고 ⊞Win + →로 오른쪽에 붙여요',why:'자료를 보면서 쓰기 좋아요.',demo:[['click','winvis:notepad'],['keys','Win+→']],on:'snap',ok:()=>snapped('browser','left')&&snapped('notepad','right'),
+  miss:'자료 창은 왼쪽, 메모장은 오른쪽에 있어야 해요. 메모장을 누르고 ⊞Win + →를 눌러요'},
  {id:'cp',t:'자료에서 한 문장을 끌어서 고르고 Ctrl + C',why:'글자 위에서 누른 채로 끌면 파랗게 골라져요.',demo:[['drag',{t:'win:browser .article p:not(.src)',x:.02,y:.3},{t:'win:browser .article p:not(.src)',x:.96,y:.75}],['keys','Ctrl+C']],on:'copy-text'},
  {id:'pv',t:'메모장을 누르고 Ctrl + V',demo:[['click','ta'],['keys','Ctrl+V']],on:'paste-text'},
  {info:1,id:'i1',art:'✍️',h:'그대로 베끼면 표절',t:'옮긴 문장은 내 말로 고쳐 쓰고, 맨 아래에 출처(사이트 이름·주소·본 날짜)를 적어요.'},
- {id:'save',t:'Ctrl + S → 이름은 학번_이름_한글.txt, 저장할 곳은 「문서」',why:'이름 규칙을 지키면 누구의 무슨 과제인지 바로 알 수 있어요.',demo:[['click','ta'],['keys','Ctrl+S'],['type','#simdlg input','10101_홍길동_한글.txt'],['click','dlg:문서'],['click','dlg:저장']],on:'save',ok:d=>!!F.n[d.id]&&RULE.test(F.n[d.id].name)&&d.where==='docs'}]},
+ {id:'src',t:'글 끝에서 Enter를 누르고, 출처를 한 줄로 써요',why:'사이트 이름, 주소, 본 날짜 세 가지가 들어가요. 주소는 인터넷 창 위 칸에, 날짜는 오른쪽 아래 시계에 있어요.',help:1,demo:[['click','ta'],['type','ta',srcExample()]],on:'type paste-text',ok:d=>srcOK(d.text)},
+ {id:'save',t:'Ctrl + S → 이름은 학번_이름_한글.txt, 저장할 곳은 「문서」',why:'이름 규칙을 지키면 누구의 무슨 과제인지 바로 알 수 있어요.',demo:[['click','ta'],['keys','Ctrl+S'],['type','#simdlg input','10101_홍길동_한글.txt'],['click','dlg:문서'],['click','dlg:저장']],on:'save',ok:d=>!!F.n[d.id]&&!nameMiss(d),miss:nameMiss}]},
 l12:{scene:{rig:{monOn:false},net:{wifi:true,air:true,conn:false},open:['browser',{a:'notepad',min:true}],trashed:[{n:'독서 감상문.txt',orig:'desktop',text:'독서 감상문\n어린 왕자를 읽고'}]},steps:[
- {info:1,id:'i1',art:'🔍',h:'고장의 대부분은 고장이 아니에요',t:'① 켜져 있나 → ② 꽂혀 있나 → ③ 설정이 맞나. 이 순서로 살펴봐요.'},
+ {info:1,id:'i1',art:'🔍',h:'고장 같아도 간단히 해결될 때가 많아요',t:'① 켜져 있나 → ② 꽂혀 있나 → ③ 설정이 맞나. 이 순서로 살펴봐요.'},
  {id:'mon',t:'화면이 까매요 → 모니터 불빛부터 보고 「⏻ 모니터」',demo:[['hover','#monled'],['click','#monpw']],on:'rig',ok:d=>d.monPow},
- {id:'np',t:'쓰던 창이 사라졌어요 → 작업표시줄의 메모장을 눌러요',why:'최소화한 창은 작업표시줄에 숨어 있어요.',demo:[['click','task:notepad']],on:'win-restore'},
+ {id:'np',t:'쓰던 창이 사라졌어요 → 작업 표시줄의 메모장을 눌러요',why:'최소화한 창은 작업 표시줄에 숨어 있어요.',demo:[['click','task:notepad']],on:'win-restore'},
  {id:'net',t:'인터넷이 안 돼요 → 네트워크 아이콘 → 비행기 모드 끄고 「연결」',why:'비행기 모드가 켜져 있으면 와이파이가 모두 끊겨요.',demo:[['click','#traybtn',1],['click','tray:air'],['click','tray:conn']],on:'connect'},
- {id:'f5',t:'알림장 창을 누르고 F5 로 새로 고쳐요',why:'인터넷을 다시 연결해도 열어 둔 화면은 저절로 바뀌지 않아요.',demo:[['click','winvis:browser'],['keys','F5']],on:'refresh',ok:d=>d.ok},
+ {id:'f5',t:'알림장 창을 누르고 F5로 새로 고쳐요',why:'인터넷을 다시 연결해도 열어 둔 화면은 저절로 바뀌지 않아요.',demo:[['click','winvis:browser'],['keys','F5']],on:'refresh',ok:d=>d.ok},
  {id:'bin',t:'파일이 없어졌어요 → 휴지통을 두 번 눌러 열어요',demo:[['dbl','icon:휴지통']],on:'nav open',ok:d=>d.folder==='trash'},
  {id:'rs',t:'파일을 오른쪽 단추로 누르고 「복원」',why:'복원하면 원래 있던 자리로 돌아가요.',demo:[['right','xi:독서 감상문',1],['click','ctx:restore']],on:'restore'},
  {info:1,id:'i2',art:'🙋',h:'그래도 안 되면 선생님께',t:'무슨 증상이 있었고, 무엇을 해 봤는지 말하면 훨씬 빨리 고칠 수 있어요.'}]}
@@ -1983,7 +2077,7 @@ function renderMetro(){
 
 /* ---------- page toast ---------- */
 let tTimer;
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.add('hide'),2400)}
+function toast(m,ms=2400){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.add('hide'),ms)}
 
 /* ---------- emit / tasks ---------- */
 let CUR=null,timerIv=null;
@@ -1991,19 +2085,28 @@ function learnEmit(type,d){
   const L=CUR.L,c=cardsOf(L)[CUR.i];if(!c||c.k!=='learn'||c.s.info)return;
   if(CUR.lok){CUR.lbuf.push([type,d]);return}
   const s=c.s,hit=s.on.split(' ').includes(type);let ok=false;try{ok=hit&&(!s.ok||s.ok(d))}catch(e){ok=false}
-  if(!ok){if(hit&&s.miss)stoast(s.miss,3400);return} /* right action, other way: say which way this card asks for */
+  if(!ok){ /* right action, other way: say which way this card asks for */
+    const m=hit&&(typeof s.miss==='function'?s.miss(d):s.miss);
+    if(m){stoast(m,3400);const el=$('#lmiss');if(el){el.textContent=m;el.hidden=false;reveal(el)}}
+    return}
   S.done[kp(L,'learn')+s.id]=Date.now();persist();CUR.lok=true;CUR.lbuf=[];ghStop();
   const lc=$('#gbody .lcard');if(lc)lc.classList.add('done');renderSteps();
   const i=CUR.i;setTimeout(()=>{if(CUR&&CUR.L===L&&CUR.i===i)go(i+1)},1300);
 }
 function emit(type,d={}){
   if(GHMUTE||!CUR||!CUR.L)return;
+  if(type==='type'||type==='paste-text'){const bn=$('#bodyn');if(bn)bn.textContent=report(d.text).body;const h=$('#srchelp');if(h)h.outerHTML=srcHelp(d.text);
+    else if(CUR.tab==='mission'&&/출처/.test(d.text)&&CUR.L.mission.tasks.some(t=>t.help&&!S.done[kp(CUR.L,'mission')+t.id]))renderPanel()}
   if(CUR.tab==='learn'){learnEmit(type,d);return}
   if(CUR.tab!=='mission')return;
   const L=CUR.L,set=L[CUR.tab],p=kp(L,CUR.tab);let hit=false;
-  for(const t of set.tasks){if(S.done[p+t.id])continue;if(t.on.split(' ').includes(type)&&(!t.ok||t.ok(d))){S.done[p+t.id]=Date.now();hit=t}}
+  const was=CUR.note&&CUR.note.msg;
+  for(const t of set.tasks){if(S.done[p+t.id]||!t.on.split(' ').includes(type))continue;
+    if(!t.ok||t.ok(d)){S.done[p+t.id]=Date.now();hit=t}
+    else if(t.miss){const m=t.miss(d);if(m)CUR.note={id:t.id,msg:m,off:t.unmiss}}}
+  if(CUR.note&&(CUR.note.off&&CUR.note.off()||(CUR.note.id?S.done[p+CUR.note.id]:hit)))CUR.note=null;
   if(CUR.tab==='mission'&&set.nofail===type&&!CUR.warned){CUR.warned=true;toast(set.nofailMsg||'미션 중에는 강제 종료 금지! 시스템 종료로 끄세요')}
-  if(!hit)return;
+  if(!hit){if((CUR.note&&CUR.note.msg)!==was)renderPanel();return}
   const[a,b]=cnt(L,CUR.tab);
   if(CUR.tab==='mission'&&a===b&&CUR.t0){const el=Date.now()-CUR.t0;S.last=S.last||{};S.last[L.id]=el;if(!S.best[L.id]||el<S.best[L.id])S.best[L.id]=el;CUR.t0=null}
   persist();renderPanel();renderMetro();
@@ -2012,24 +2115,28 @@ function emit(type,d={}){
   if(a===b&&cs[i]&&cs[i].k==='mission'){const to=cs.findIndex(x=>x.k==='quiz');if(to>0)setTimeout(()=>{if(CUR&&CUR.L===L&&CUR.i===i)go(to)},2600)}
 }
 const fmt=ms=>{const s=Math.round(ms/1000);return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+/* on short screens the newest hint can sit below the fold of the card: scroll the card, not the page */
+function reveal(el){const g=$('#gbody');if(!el||!g)return;const d=el.getBoundingClientRect().bottom-g.getBoundingClientRect().bottom;if(d>0)g.scrollTop+=d+10}
 function renderPanel(){
   const box=$('#tbox');if(!box||!CUR.L)return;const L=CUR.L,tab=CUR.tab,set=L[tab],p=kp(L,tab);
   const[a,b]=cnt(L,tab),first=set.tasks.find(t=>!S.done[p+t.id]),last=(S.last||{})[L.id],best=S.best[L.id];let n=0;
+  const note=CUR.note?`<p class="tnote">${CUR.note.msg}</p>`:'',help=set.tasks.some(t=>t.help&&!S.done[p+t.id]&&(t===first||/출처/.test(D.np.text||'')))?srcHelp(D.np.text):'',time=CUR.t0?fmt(Date.now()-CUR.t0):a===b?fmt(last||0):'0:00';
   if(set.hide&&a<b){
-    box.innerHTML=`<p class="gk">미션</p><h2 class="gh">스스로 점검해 봐요<span class="timer" id="timer">0:00</span></h2><div class="symptom"><small>친구의 말</small><b>${set.symptom}</b><p>할 일 목록은 없어요. <b style="display:inline;font-size:inherit">켜져 있나 → 꽂혀 있나 → 설정이 맞나</b> 순서로 살펴보세요.</p></div>`+
+    box.innerHTML=`<p class="gk">미션</p><h2 class="gh">스스로 점검해 봐요<span class="timer" id="timer">${time}</span></h2>${note}<div class="symptom"><small>친구의 말</small><b>${set.symptom}</b><p>할 일 목록은 없어요. <b style="display:inline;font-size:inherit">켜져 있나 → 꽂혀 있나 → 설정이 맞나</b> 순서로 살펴보세요.</p></div>`+
     `<div class="meter"><i style="width:${a/b*100}%"></i></div><div class="cnt"><span>찾아서 고친 문제 ${a} / ${b}</span>${best?`<span>최고 기록 ${fmt(best)}</span>`:''}</div>`+
     `<ol class="tasks">${set.tasks.filter(t=>S.done[p+t.id]).map(t=>`<li class="ok"><span class="dot">✓</span><b>${t.t}</b></li>`).join('')}</ol>`+
     `<div class="mrow"><button class="btn ghost" type="button" id="again">다시 도전</button><button class="btn ghost" type="button" id="peek">살짝 힌트</button></div>`;
-    $('#peek').onclick=()=>toast(first.h||'화면, 본체 앞, 본체 뒤, 작업표시줄을 차례로 살펴보세요');
-    $('#again').onclick=()=>{set.tasks.forEach(t=>delete S.done[p+t.id]);persist();CUR.warned=false;setup(set.scene);CUR.t0=Date.now();renderPanel();renderSteps();sim.focus({preventScroll:true})};
+    $('#peek').onclick=()=>toast(first.h||'화면, 본체 앞, 본체 뒤, 작업 표시줄을 차례로 살펴보세요');
+    $('#again').onclick=()=>{set.tasks.forEach(t=>delete S.done[p+t.id]);persist();CUR.warned=false;CUR.note=null;setup(set.scene);CUR.t0=Date.now();renderPanel();renderSteps();sim.focus({preventScroll:true})};
     return}
-  box.innerHTML=`<p class="gk">미션</p><h2 class="gh">이제 손 없이 혼자 해 봐요${tab==='mission'?`<span class="timer" id="timer">${a===b?fmt(last||0):'0:00'}</span>`:''}</h2><p class="lead2">${set.intro}</p>`+
+  box.innerHTML=`<p class="gk">미션</p><h2 class="gh">이제 손 없이 혼자 해 봐요${tab==='mission'?`<span class="timer" id="timer">${time}</span>`:''}</h2><p class="lead2">${set.intro}</p>`+
   `<div class="meter"><i style="width:${a/b*100}%"></i></div><div class="cnt"><span>${a} / ${b} 완료</span>${tab==='mission'&&best?`<span>최고 기록 ${fmt(best)}</span>`:''}</div>`+
-  (first?`<div class="now"><small>지금 할 일 · ${set.tasks.indexOf(first)+1}번</small><b>${first.t}</b>${first.h?`<span>${first.h}</span>`:''}</div>`
-        :`<div class="now done"><small>미션 성공!</small><b>걸린 시간 ${fmt(last||0)} · 곧 확인하기로 넘어가요</b></div>`)+
+  (first?`<div class="now"><small>지금 할 일 · ${set.tasks.indexOf(first)+1}번</small><b>${first.t}</b>${first.h?`<span>${typeof first.h==='function'?first.h():first.h}</span>`:''}</div>`
+        :`<div class="now done"><small>미션 성공!</small><b>걸린 시간 ${fmt(last||0)} · 곧 확인하기로 넘어가요</b></div>`)+note+help+
   `<ol class="tasks">${set.tasks.map(t=>{const ok=S.done[p+t.id];n++;return(t.g?`<li class="grp">${t.g}</li>`:'')+`<li class="${ok?'ok':''}${t===first?' cur':''}"><span class="dot">${ok?'✓':n}</span><b>${t.t}</b></li>`}).join('')}</ol>`+
   `<div class="mrow"><button class="btn ghost" type="button" id="again">${tab==='mission'?'다시 도전':'처음부터 다시'}</button></div>`;
-  $('#again').onclick=()=>{set.tasks.forEach(t=>delete S.done[p+t.id]);persist();CUR.warned=false;setup(set.scene);CUR.t0=tab==='mission'?Date.now():null;renderPanel();renderSteps();sim.focus({preventScroll:true})};
+  $('#again').onclick=()=>{set.tasks.forEach(t=>delete S.done[p+t.id]);persist();CUR.warned=false;CUR.note=null;setup(set.scene);CUR.t0=tab==='mission'?Date.now():null;renderPanel();renderSteps();sim.focus({preventScroll:true})};
+  reveal($('#srchelp')||$('#tbox .tnote'));
 }
 
 /* ---------- ghost hand: shows the action on the practice computer, then waits for the student ---------- */
@@ -2091,7 +2198,10 @@ async function ghKeysOp(combo,alive){
   caps.forEach(c=>c.classList.remove('dn'));await ghSleep(250);ghKeys.classList.remove('on');await ghSleep(250)}
 async function ghTypeOp(p,text,alive){ghKeysAt('⌨ <span class="gtx"></span>',{x:p.x,y:p.y+26});const t=$('.gtx',ghKeys);
   for(const ch of text){if(!alive())return;t.textContent+=ch;await ghSleep(120)}await ghSleep(700);ghKeys.classList.remove('on');await ghSleep(200)}
-async function ghGlide(p,q,ms,alive){ghHand.style.transitionDuration='0ms';const t0=performance.now();
+async function ghGlide(p,q,ms,alive){ghHand.style.transitionDuration='0ms';
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ /* show only where to start and where to end */
+    ghPath.setAttribute('d',`M${p.x},${p.y} L${q.x},${q.y}`);await ghSleep(ms);if(!alive())return;ghHand.style.transform=`translate(${q.x}px,${q.y}px)`;GS.at=q;await ghSleep(600);return}
+  const t0=performance.now();
   while(alive()){const k=Math.min(1,(performance.now()-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,x=p.x+(q.x-p.x)*e,y=p.y+(q.y-p.y)*e;
     ghHand.style.transform=`translate(${x}px,${y}px)`;ghPath.setAttribute('d',`M${p.x},${p.y} L${x},${y}`);GS.at={x,y};if(k>=1)break;await new Promise(r=>requestAnimationFrame(r))}}
 function ghReal(k,a,p){GHMUTE=true;try{
@@ -2141,7 +2251,7 @@ addEventListener('scroll',()=>{if(GS.ops)ghReplay()},{passive:true});
 /* ---------- pages ---------- */
 const app=$('#app'),park=$('#park');
 function parkSim(){if(sim.parentElement!==park)park.appendChild(sim)}
-function fitWork(){const w=$('.lesson');if(!w)return;const top=w.getBoundingClientRect().top+scrollY;w.style.height=Math.max(560,innerHeight-top-4)+'px'}
+function fitWork(){const w=$('.lesson');if(!w)return;const top=w.getBoundingClientRect().top+scrollY;w.style.height=Math.max(470,innerHeight-top-4)+'px'}
 function homePage(){
   if(typeof ghStop==='function')ghStop();document.body.classList.remove('wide');
   CUR={L:null,tab:'home',sim:true};parkSim();clearInterval(timerIv);
@@ -2168,14 +2278,18 @@ function homePage(){
 function lessonPage(i,start){
   const L=LES[i],cs=cardsOf(L);clearInterval(timerIv);parkSim();ghStop();document.body.classList.add('wide');
   CUR={L,i:0,scene:null,tab:null,sim:true,lok:false,lbuf:[]};S.pos=S.pos||{};
-  let idx=start?cs.findIndex(c=>c.k===(start==='practice'?'learn':start)):(S.pos[L.id]||0);if(idx<0||idx>=cs.length)idx=0;
+  let idx=start?cs.findIndex(c=>c.k===(start==='practice'?'learn':start)):(S.pos[L.id]||0);if(!Number.isInteger(idx)||idx<0||idx>=cs.length)idx=0;
   if(start)history.replaceState(null,'','#'+L.id);
   app.innerHTML=`<div class="wrap"><div class="lesson"><section class="guide" aria-label="안내 카드"><nav class="gsteps" id="gsteps" aria-label="단계"></nav><button type="button" class="rkoff" id="rkoff" hidden>⛶ 진짜 키 연습이 꺼져 있어요 · 다시 켜기</button><div class="gbody" id="gbody"></div><div class="gfoot"><button class="btn ghost" type="button" id="gprev">‹ 이전</button><span class="pos" id="gpos"></span><button class="btn" type="button" id="gnext">다음 ›</button></div></section><div class="wsim"><div id="slot"></div></div></div></div>`;
   fitWork();$('#slot').appendChild(sim);
   $('#gsteps').onclick=e=>{const b=e.target.closest('[data-g]');if(b)go(cs.findIndex(c=>groupOf(c)===+b.dataset.g))};
   $('#gprev').onclick=()=>go(CUR.i-1);
   $('#rkoff').onclick=()=>{if(needRK())toggleLock()};
-  $('#gnext').onclick=()=>{if(CUR.i<cs.length-1)go(CUR.i+1);else location.hash=nextLessonHash(L)};
+  /* on the start card this is the start button: it turns the real keys on first where the lesson needs them */
+  let quietUntil=0; /* a double click on the start button must not skip the first step */
+  $('#gnext').onclick=async()=>{if(Date.now()<quietUntil)return;const i=CUR.i;
+    if(i===0){quietUntil=Infinity;try{if(needRK())await toggleLock()}finally{quietUntil=Date.now()+600}if(CUR.L!==L||CUR.i!==i)return}
+    if(i<cs.length-1)go(i+1);else location.hash=nextLessonHash(L)};
   timerIv=setInterval(()=>{const t=$('#timer');if(t&&CUR.t0)t.textContent=fmt(Date.now()-CUR.t0)},500);
   go(idx,true);window.scrollTo({top:0});
 }
@@ -2191,7 +2305,12 @@ function go(i,first){
   persist();
   if(CUR.scene!==want){CUR.scene=CUR.tab=want;CUR.warned=false;
     if(want==='learn'){GHMUTE=true;try{setup(L.learn.scene)}finally{GHMUTE=false}CUR.t0=null}
-    else{setup(L[want].scene);const[a,b]=cnt(L,want);CUR.t0=want==='mission'&&a<b?Date.now():null}}
+    else{setup(L[want].scene);CUR.note=null;CUR.fresh=true;let[a,b]=cnt(L,want);
+      /* the practice computer is new, so an unfinished mission starts over too */
+      if(want==='mission'&&a&&a<b){L.mission.tasks.forEach(t=>delete S.done[kp(L,'mission')+t.id]);persist();a=0;CUR.note={id:null,msg:'연습 컴퓨터가 처음 상태로 돌아와서, 미션도 처음부터 해요'}}
+      CUR.t0=want==='mission'&&a<b?Date.now():null}}
+  /* time spent on quiz cards before the mission card is first seen does not count */
+  if(c.k==='mission'&&CUR.fresh){CUR.fresh=false;const[a,b]=cnt(L,'mission');if(!a&&b)CUR.t0=Date.now()}
   CUR.plen=D.np?D.np.text.length:0;
   renderCard();renderMetro();
   if(c.k==='learn'&&!c.s.info){ghStart(c.s.demo);for(const[t,d]of buf)learnEmit(t,d)}
@@ -2200,34 +2319,35 @@ function go(i,first){
 const ghKeyHtml=s=>(s.demo||[]).filter(o=>o[0]==='keys').map(o=>o[1].split('+').map(k=>`<kbd>${k==='Win'?'⊞Win':k}</kbd>`).join('+')).join('<span style="color:var(--mute)">→</span>');
 function renderCard(){
   const L=CUR.L,cs=cardsOf(L),c=cs[CUR.i],gb=$('#gbody'),last=CUR.i===cs.length-1;
-  if(c.k==='intro')gb.innerHTML=`<div class="title"><span class="badge">${L.k}</span><p>${L.tr.ic} ${L.tr.name} ${L.k} · ${L.topic}</p></div><h1>${L.title}</h1><div class="goalcard"><b>이번 수업이 끝나면</b><ul>${L.goals.map(g=>`<li>${g}</li>`).join('')}</ul></div><div class="howto"><b>이렇게 공부해요</b><ol><li>오른쪽 화면에 손이 나와서 먼저 보여 줘요</li><li>보고 나서 똑같이 해 봐요</li><li>해내면 저절로 다음으로 넘어가요</li></ol></div>${needRK()?`<p class="rknote">이 수업은 ⊞Win·Alt 같은 진짜 단축키를 써요. 아래 단추를 누르면 화면이 꽉 차고, 진짜 키보드로 연습해요. 나갈 때는 <b>Esc</b>를 꾹 누르면 돼요.</p><button class="btn lg lgo" type="button" id="lstart">⛶ 진짜 키로 연습 시작</button>`:`<button class="btn lg lgo" type="button" id="lstart">▶ 시작하기</button>`}`;
+  if(c.k==='intro')gb.innerHTML=`<div class="title"><span class="badge">${L.k}</span><p>${L.tr.ic} ${L.tr.name} ${L.k} · ${L.topic}</p></div><h1>${L.title}</h1><div class="goalcard"><b>이번 수업이 끝나면</b><ul>${L.goals.map(g=>`<li>${g}</li>`).join('')}</ul></div><div class="howto"><b>이렇게 공부해요</b><ol><li>오른쪽 화면에 손이 나와서 먼저 보여 줘요</li><li>보고 나서 똑같이 해 봐요</li><li>해내면 저절로 다음으로 넘어가요</li></ol></div>${needRK()?`<p class="rknote">이 수업은 ⊞Win·Alt 같은 진짜 단축키를 써요. 아래 단추를 누르면 화면이 꽉 차고, 진짜 키보드로 연습해요. 나갈 때는 <b>Esc</b>를 꾹 누르면 돼요.</p>`:''}`;
   else if(c.k==='learn'){const st=L.learn.steps,acts=st.filter(s=>!s.info),s=c.s,n=acts.indexOf(s)+1,
       dots=`<div class="ldots" aria-hidden="true">${st.map((x,j)=>`<i class="${j===c.j?'on':S.done[kp(L,'learn')+x.id]?'ok':''}"></i>`).join('')}</div>`;
     if(s.info)gb.innerHTML=`<p class="gk">알아 두기</p><div class="linfo"><div class="lart">${s.art}</div><h2>${s.h}</h2><p>${s.t}</p></div><button class="btn lg lgo" type="button" id="lok">알겠어요 ›</button>${dots}`;
-    else{const keys=ghKeyHtml(s);gb.innerHTML=`<p class="gk">알아보기 · ${n} / ${acts.length}</p><div class="lcard"><span class="lno">${n}</span><h2 class="lt">${s.t}</h2>${s.why?`<p class="lwhy">${s.why}</p>`:''}${keys?`<div class="lkeys">${keys}</div>`:''}</div><div class="lgood">✓ 잘했어요!</div>${s.kf?'<div class="keyfind ltry"><div class="kfbox" id="kfbox" tabindex="0" role="button" aria-label="키 찾기 상자"></div></div>':''}${s.txt?'<div class="txtlab ltry"><div><label for="t1">원문 상자</label><textarea id="t1">컴퓨터와 친해지는 가장 빠른 방법은 단축키를 손에 익히는 것이다.</textarea></div><div><label for="t2">옮겨 쓰기 상자</label><textarea id="t2" placeholder="여기에 Ctrl+V"></textarea></div></div>':''}<p class="lhint">👉 ${s.kf?'손이 가리키는 상자를 누르고 키보드에서 찾아요':s.txt?'손이 가리키는 상자에서 똑같이 해 보세요':'오른쪽 화면의 손을 보고 똑같이 해 보세요'}</p>${dots}<div class="mrow"><button class="btn ghost" type="button" id="lreplay">▶ 다시 보여 주기</button></div>`}}
+    else{const keys=ghKeyHtml(s);gb.innerHTML=`<p class="gk">알아보기 · ${n} / ${acts.length}</p><div class="lcard"><span class="lno">${n}</span><h2 class="lt">${s.t}</h2>${s.why?`<p class="lwhy">${s.why}</p>`:''}${keys?`<div class="lkeys">${keys}</div>`:''}${s.help?srcHelp(D.np.text):''}</div><div class="lgood">✓ 잘했어요!</div><p class="lmiss" id="lmiss" hidden></p>${s.kf?'<div class="keyfind ltry"><div class="kfbox" id="kfbox" tabindex="0" role="button" aria-label="키 찾기 상자"></div></div>':''}${s.txt?'<div class="txtlab ltry"><div><label for="t1">원문 상자</label><textarea id="t1">컴퓨터와 친해지는 가장 빠른 방법은 단축키를 손에 익히는 것이다.</textarea></div><div><label for="t2">옮겨 쓰기 상자</label><textarea id="t2" placeholder="여기에 Ctrl+V"></textarea></div></div>':''}<p class="lhint">👉 ${s.kf?'손이 가리키는 상자를 누르고 키보드에서 찾아요':s.txt?'손이 가리키는 상자에서 똑같이 해 보세요':'오른쪽 화면의 손을 보고 똑같이 해 보세요'}</p>${dots}<div class="mrow"><button class="btn ghost" type="button" id="lreplay">▶ 다시 보여 주기</button></div>`}}
   else if(c.k==='mission')gb.innerHTML='<div id="tbox"></div>';
   else if(c.k==='quiz')gb.innerHTML=quizCard(L,c.i);
   else gb.innerHTML=endCard(L);
   gb.scrollTop=0;
   if(c.k==='mission')renderPanel();
-  if(c.k==='intro')$('#lstart').onclick=async()=>{if(needRK())await toggleLock();go(CUR.i+1)};
   rkSync();
   if(c.k==='learn'){const b=$('#lok');if(b)b.onclick=()=>go(CUR.i+1);const r=$('#lreplay');if(r)r.onclick=()=>{ghReplay();sim.focus({preventScroll:true})}}
   if(c.k==='learn'&&$('#kfbox'))initKeyfind();
-  if(c.k==='learn')$$('#t1,#t2',gb).forEach(ta=>ta.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&/^[acvxz]$/.test(letter(e)))setTimeout(()=>emit('text',{k:letter(e),f:ta.id}),0)}));
+  if(c.k==='learn')$$('#t1,#t2',gb).forEach(ta=>ta.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&/^[acvxz]$/.test(letter(e)))setTimeout(()=>emit('text',{k:letter(e),f:ta.id,v:(($('#t2')||{}).value||''),src:[($('#t1')||{}).defaultValue,($('#t1')||{}).value].map(x=>(x||'').trim()).filter(Boolean)}),0)}));
   if(c.k==='quiz'){const ans=S.quiz[L.id]||{};
     $$('[data-o]',gb).forEach(b=>b.onclick=()=>{ans[c.i]=+b.dataset.o;S.quiz[L.id]=ans;persist();renderCard();renderSteps();
       if(ans[c.i]===L.quiz[c.i].a){const i=CUR.i;setTimeout(()=>{if(CUR&&CUR.L===L&&CUR.i===i)go(i+1)},1500)}});
     const r=$('#qretry');if(r)r.onclick=()=>{delete ans[c.i];if(Object.keys(ans).length)S.quiz[L.id]=ans;else delete S.quiz[L.id];persist();renderCard();renderSteps()}}
   $('#gpos').textContent=`${CUR.i+1} / ${cs.length}`;
   $('#gprev').classList.toggle('hide',CUR.i===0);
-  const n=nextIn(L);$('#gnext').textContent=last?(n?`다음: ${n.title} →`:'처음 화면 →'):'다음 ›';
+  const n=nextIn(L);$('#gnext').textContent=c.k==='intro'?startLabel():last?(n?`다음: ${n.title} →`:'처음 화면 →'):'다음 ›';
+  reveal($('#srchelp')||$('#tbox .tnote'));
 }
 function quizCard(L,i){const q=L.quiz[i],a=(S.quiz[L.id]||{})[i];
   return`<p class="gk">확인하기 ${i+1} / ${L.quiz.length}</p><h2 class="gh">${q.q}</h2><div class="opts">${q.o.map((o,j)=>`<button type="button" data-o="${j}" class="${a!=null?(j===q.a?'right':j===a?'wrong':''):''}" ${a!=null?'disabled':''}>${o}</button>`).join('')}</div>`+
   (a!=null?`<p class="why${a===q.a?'':' no'}"><b>${a===q.a?'정답!':'아쉬워요.'}</b> ${q.w}</p><div class="mrow"><button class="btn ghost" type="button" id="qretry">이 문제 다시 풀기</button></div>`:'')}
 function endCard(L){const[a,b]=learnCnt(L),[c,d]=cnt(L,'mission'),q=S.quiz[L.id]||{},right=L.quiz.filter((x,i)=>q[i]===x.a).length,rem=L.rem||'';
-  return`<p class="gk">정리</p><h2 class="gh">${L.title}, 다 했어요</h2><div class="stats"><div><small>알아보기</small><b>${a}/${b}</b></div><div><small>${c===d?'미션 최고 기록':'미션'}</small><b>${c===d?fmt(S.best[L.id]||0):`${c}/${d}`}</b></div><div><small>확인 문제</small><b>${right}/${L.quiz.length}</b></div></div>${rem}`}
+  const all=TABS.every(([k])=>stepDone(L,k));
+  return`<p class="gk">정리</p><h2 class="gh">${L.title}${all?', 다 했어요':''}</h2>${all?'':'<p class="lead2">아직 남은 것이 있어요. 위의 알아보기·미션·확인하기를 눌러 이어서 해요.</p>'}<div class="stats"><div><small>알아보기</small><b>${a}/${b}</b></div><div><small>${c===d?'미션 최고 기록':'미션'}</small><b>${c===d?fmt(S.best[L.id]||0):`${c}/${d}`}</b></div><div><small>확인 문제</small><b>${right}/${L.quiz.length}</b></div></div>${rem}`}
 const KF=[['Space','Space','가장 긴 키'],['Enter NumpadEnter','Enter','오른쪽의 큰 키'],['Backspace','Backspace','Enter 위, ← 표시'],['ShiftLeft ShiftRight','Shift','왼쪽·오른쪽 아래에 하나씩'],['Tab','Tab','왼쪽, Q 옆'],['Escape','Esc','맨 왼쪽 위'],['ArrowUp','↑','오른쪽 아래 화살표 묶음'],['CapsLock','Caps Lock','A 왼쪽']];
 function initKeyfind(){const box=$('#kfbox');let i=0;
   const show=(msg,hit)=>{box.classList.toggle('hit',!!hit);const t=KF[i];box.innerHTML=t?`<small>${msg||'이 상자를 한 번 누른 다음, 진짜 키보드에서 찾아 누르세요'}</small><kbd>${t[1]}</kbd><small>힌트: ${t[2]} · ${i+1} / ${KF.length}</small>`:'<small>여덟 개 모두 찾았어요! 👏</small><kbd>✓</kbd>'};show();
@@ -2237,21 +2357,35 @@ function initKeyfind(){const box=$('#kfbox');let i=0;
 /* ---------- records modal ---------- */
 const modal=$('#modal'),mbox=$('#mbox');
 function openRec(){
-  mbox.innerHTML=`<h2>내 기록</h2>${TRACKS.map(T=>`<h3 class="rech">${T.ic} ${T.name}</h3>`+T.les.map(L=>{const[a,b]=learnCnt(L),[c,d]=cnt(L,'mission'),q=S.quiz[L.id],qs=q?L.quiz.filter((x,i)=>q[i]===x.a).length:null;
+  mbox.innerHTML=`<button type="button" class="mx" data-m="close" aria-label="닫기">✕</button><h2 id="mtitle">내 기록</h2>${TRACKS.map(T=>`<h3 class="rech">${T.ic} ${T.name}</h3>`+T.les.map(L=>{const[a,b]=learnCnt(L),[c,d]=cnt(L,'mission'),q=S.quiz[L.id],qs=q?L.quiz.filter((x,i)=>q[i]===x.a).length:null;
     return`<div class="rec" style="--ct:${L.t};--cd:${L.d}"><span class="badge">${L.k}</span><div><b>${L.title}</b><p>알아보기 ${a}/${b} · 미션 ${c}/${d}${S.best[L.id]?` (최고 ${fmt(S.best[L.id])})`:''} · 확인 문제 ${qs==null?'아직':qs+'/'+L.quiz.length}</p></div></div>`}).join('')).join('')}
   <div class="mrow"><button class="btn ghost" type="button" data-m="fs">연습 컴퓨터 파일만 처음처럼</button><button class="btn ghost" type="button" data-m="all" style="color:var(--c1)">모두 지우기</button><button class="btn" type="button" data-m="close">닫기</button></div><p class="caption">기록과 연습 파일(내가 쓴 이름·글 포함)은 이 브라우저에만 남아요. 여럿이 같이 쓰는 컴퓨터라면 수업이 끝날 때 「모두 지우기」를 눌러 주세요.</p><p class="caption" id="mmsg"></p>`;
-  modal.hidden=false;mbox.querySelector('[data-m=close]').focus();
+  mbox.setAttribute('role','dialog');mbox.setAttribute('aria-modal','true');mbox.setAttribute('aria-labelledby','mtitle');
+  modal.hidden=false;mbox.scrollTop=0;mbox.querySelector('.mx').focus({preventScroll:true});
 }
+function closeRec(){modal.hidden=true;$('#recBtn').focus({preventScroll:true})}
 modal.addEventListener('click',e=>{
-  if(e.target===modal){modal.hidden=true;return}
+  if(e.target===modal){closeRec();return}
   const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
-  if(m==='close'){modal.hidden=true;return}
+  if(m==='close'){closeRec();return}
   if(!b.dataset.sure){b.dataset.sure=1;b.textContent='한 번 더 누르면 지워져요';return}
   if(m==='fs'){F=freshFS();S.fs=F;delete S.myFolder}
-  if(m==='all'){F=freshFS();S={done:{},best:{},quiz:{},fs:F}}
-  persist();modal.hidden=true;route();toast(m==='all'?'모든 기록을 지웠어요':'연습 컴퓨터 파일을 처음처럼 되돌렸어요');
+  if(m==='all'){F=freshFS();S={done:{},best:{},quiz:{},fs:F};try{localStorage.removeItem(KEY)}catch(e){}}
+  persist();
+  /* check what is really stored before saying it worked */
+  let left=null;try{left=localStorage.getItem(KEY)}catch(e){}
+  const failed=left!==null&&left!==JSON.stringify(S);
+  closeRec();route();
+  toast(failed?'브라우저 저장이 막혀 있어 지우지 못했어요. 브라우저 설정에서 이 사이트의 데이터를 삭제해 주세요':m==='all'?'모든 기록을 지웠어요':'연습 컴퓨터 파일을 처음처럼 되돌렸어요',failed?8000:2400);
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)modal.hidden=true});
+document.addEventListener('keydown',e=>{
+  if(modal.hidden)return;
+  if(e.key==='Escape'){closeRec();return}
+  if(e.key!=='Tab')return;
+  const f=$$('button',mbox),first=f[0],last=f[f.length-1],out=!mbox.contains(document.activeElement);
+  if(e.shiftKey&&(out||document.activeElement===first)){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&(out||document.activeElement===last)){e.preventDefault();first.focus()}
+});
 $('#recBtn').onclick=openRec;
 
 /* ---------- router ---------- */
@@ -2259,6 +2393,7 @@ function route(){
   const h=location.hash.slice(1),m0=/^l(\d+)(?:-(practice|mission|quiz))?$/.exec(h),m=m0&&LES[+m0[1]-1]?m0:null;
   const L=m?LES[+m[1]-1]:null,rs=document.documentElement.style;
   rs.setProperty('--c',L?L.c:'#3d8bd9');rs.setProperty('--ct',L?L.t:'#e5f0fb');rs.setProperty('--cd',L?L.d:'#0c447c');
+  if(keysLocked()&&!(L&&RK.has(L.id)))document.exitFullscreen();
   if(m)lessonPage(+m[1]-1,m[2]||null);else homePage();
   renderMetro();
 }
